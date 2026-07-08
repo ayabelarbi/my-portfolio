@@ -83,7 +83,7 @@ const Navbar = ({ darkMode, setDarkMode }) => {
           <NavLink href="#education">Education</NavLink>
         </NavItems>
         <ButtonContainer>
-          <GitHubButton href={Bio.github} target='display'>GitHub profile</GitHubButton>
+          <GitHubButton href="#contact">Contact Me</GitHubButton>
         </ButtonContainer>
         {isOpen && (
           <MobileMenu isOpen={isOpen}>
@@ -128,11 +128,10 @@ const Navbar = ({ darkMode, setDarkMode }) => {
               Education
             </MobileLink>
             <GitHubButton
-              href={Bio.github}
-             
-              
+              href="#contact"
+              onClick={() => { setIsOpen(!isOpen); }}
             >
-              Github Profile
+              Contact Me
             </GitHubButton>
           </MobileMenu>
         )}

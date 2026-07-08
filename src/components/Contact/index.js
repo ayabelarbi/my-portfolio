@@ -1,9 +1,5 @@
-import React from 'react'
+import React, { useState } from 'react'
 import styled from 'styled-components'
-import { useRef } from 'react';
-import emailjs from '@emailjs/browser';
-import Snackbar from '@mui/material/Snackbar';
-
 
 const Container = styled.div`
 display: flex;
@@ -55,8 +51,7 @@ const Desc = styled.div`
     }
 `;
 
-
-const ContactForm = styled.form`
+const ContactForm = styled.div`
   width: 95%;
   max-width: 600px;
   display: flex;
@@ -104,63 +99,99 @@ const ContactInputMessage = styled.textarea`
   }
 `
 
-const ContactButton = styled.input`
+const ContactButton = styled.a`
   width: 100%;
   text-decoration: none;
   text-align: center;
   background: hsla(271, 100%, 50%, 1);
   background: linear-gradient(225deg, hsla(271, 100%, 50%, 1) 0%, hsla(294, 100%, 50%, 1) 100%);
-  background: -moz-linear-gradient(225deg, hsla(271, 100%, 50%, 1) 0%, hsla(294, 100%, 50%, 1) 100%);
-  background: -webkit-linear-gradient(225deg, hsla(271, 100%, 50%, 1) 0%, hsla(294, 100%, 50%, 1) 100%);
   padding: 13px 16px;
   margin-top: 2px;
   border-radius: 12px;
   border: none;
+  color: #fff;
+  font-size: 18px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  &:hover {
+    transform: scale(1.02);
+    opacity: 0.9;
+  }
+`
+
+const Divider = styled.div`
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  width: 95%;
+  max-width: 600px;
+  margin-top: 24px;
+  color: ${({ theme }) => theme.text_secondary};
+  font-size: 14px;
+  &::before, &::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: ${({ theme }) => theme.text_secondary + '44'};
+  }
+`
+
+const CalendlyCard = styled.a`
+  width: 95%;
+  max-width: 600px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  background-color: ${({ theme }) => theme.card};
+  padding: 20px 32px;
+  border-radius: 16px;
+  box-shadow: rgba(23, 92, 230, 0.15) 0px 4px 24px;
+  margin-top: 12px;
+  text-decoration: none;
   color: ${({ theme }) => theme.text_primary};
   font-size: 18px;
   font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  border: 1.5px solid transparent;
+  &:hover {
+    border-color: ${({ theme }) => theme.primary};
+    transform: translateY(-2px);
+  }
 `
 
-
+const CalendlyEmoji = styled.span`
+  font-size: 24px;
+`
 
 const Contact = () => {
+  const [name, setName] = useState('');
+  const [email, setEmail] = useState('');
+  const [subject, setSubject] = useState('');
+  const [message, setMessage] = useState('');
 
-  const [open, setOpen] = React.useState(false);
-  const form = useRef();
-
-  const handleSubmit = (e) => {
-    e.preventDefault();
-    emailjs.sendForm('service_yvzvjxl', 'template_slcahkr', form.current, 'UEzkduLGFPp-sX8Ui')
-      .then((result) => {
-        setOpen(true);
-        form.current.reset();
-      }, (error) => {
-        console.log(error.text);
-      });
-  }
-
-
+  const mailto = `mailto:aya.belarbi16@gmail.com?subject=${encodeURIComponent(subject || 'Contact from Portfolio')}&body=${encodeURIComponent(`From: ${name} (${email})\n\n${message}`)}`;
 
   return (
     <Container id="contact">
       <Wrapper>
         <Title>Contact</Title>
         <Desc>Feel free to reach out to me for any questions or opportunities!</Desc>
-        <ContactForm ref={form} onSubmit={handleSubmit}>
-          <ContactTitle>Email Me ☀️</ContactTitle>
-          <ContactInput placeholder="Your Email" name="from_email" />
-          <ContactInput placeholder="Your Name" name="from_name" />
-          <ContactInput placeholder="Subject" name="subject" />
-          <ContactInputMessage placeholder="Message" rows="4" name="message" />
-          <ContactButton type="submit" value="Send" />
+        <CalendlyCard href="https://calendly.com/ayabelarbi/interview-meeting" target="_blank" rel="noopener noreferrer">
+          <CalendlyEmoji>☕</CalendlyEmoji>
+          Let's chat — book a call
+        </CalendlyCard>
+        <Divider>or</Divider>
+        <ContactForm>
+          <ContactTitle>Email Me</ContactTitle>
+          <ContactInput placeholder="Your Name" value={name} onChange={(e) => setName(e.target.value)} />
+          <ContactInput placeholder="Your Email" value={email} onChange={(e) => setEmail(e.target.value)} />
+          <ContactInput placeholder="Subject" value={subject} onChange={(e) => setSubject(e.target.value)} />
+          <ContactInputMessage placeholder="Message" rows="4" value={message} onChange={(e) => setMessage(e.target.value)} />
+          <ContactButton href={mailto}>Send</ContactButton>
         </ContactForm>
-        <Snackbar
-          open={open}
-          autoHideDuration={6000}
-          onClose={()=>setOpen(false)}
-          message="Email sent successfully!"
-          severity="success"
-        />
       </Wrapper>
     </Container>
   )

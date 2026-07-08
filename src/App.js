@@ -7,6 +7,7 @@ import styled from "styled-components";
 
 import NavBar from "./components/NavBar";
 import HeroSection from "./components/HeroSection";
+import HeroBgAnimation from "./components/HeroBgAnimation";
 import Skills from "./components/Skills";
 import Experience from "./components/Experience";
 import Education from "./components/Education";
@@ -25,6 +26,35 @@ const Body = styled.div`
   overflow-x: hidden;
 `;
 
+const HeroWrapper = styled.div`
+  position: relative;
+  min-height: 100vh;
+  overflow: hidden;
+  background: ${({ theme }) => theme.card_light};
+
+  &::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 150px;
+    background: linear-gradient(to bottom, transparent, ${({ theme }) => theme.bg});
+    z-index: 2;
+    pointer-events: none;
+  }
+`;
+
+const MatrixBg = styled.div`
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 0;
+  filter: blur(0.8px);
+`;
+
 const Wrapper = styled.div`
   background: linear-gradient(
       38.73deg,
@@ -38,6 +68,7 @@ const Wrapper = styled.div`
     );
   width: 100%;
   clip-path: polygon(0 0, 100% 0, 100% 100%, 30% 98%, 0 100%);
+  padding-bottom: 60px;
 `;
 
 function App() {
@@ -49,9 +80,14 @@ function App() {
     <ThemeProvider theme={darkMode ? darkTheme : lightTheme}>
       <Router>
         <Analytics />
-        <NavBar darkMode={darkMode} setDarkMode={setDarkMode} />
-        <Body>
+        <HeroWrapper>
+          <MatrixBg>
+            <HeroBgAnimation darkMode={darkMode} />
+          </MatrixBg>
+          <NavBar darkMode={darkMode} setDarkMode={setDarkMode} />
           <HeroSection />
+        </HeroWrapper>
+        <Body>
           <Wrapper>
             <Skills />
             <Experience darkMode={darkMode} setDarkMode={setDarkMode}/>
