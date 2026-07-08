@@ -1,5 +1,5 @@
 import React from 'react'
-import { HeroContainer, HeroLeftContainer, HeroInnerContainer, TextLoop, Title, Span, SubTitle, Tagline, ResumeButton, SocialLinks, SocialLink } from './HeroStyle'
+import { HeroContainer, HeroLeftContainer, HeroInnerContainer, TextLoop, Title, Span, SubTitle, ResumeButton, SocialLinks, SocialLink } from './HeroStyle'
 import Typewriter from 'typewriter-effect';
 import { Bio } from '../../data/constants';
 import GitHubIcon from '@mui/icons-material/GitHub';

@@ -158,15 +158,6 @@ export const SubTitle = styled.div`
   }
 `;
 
-export const Tagline = styled.div`
-  font-family: 'Chakra Petch', sans-serif;
-  font-size: 16px;
-  font-weight: 500;
-  font-style: italic;
-  color: ${({ theme }) => theme.primary};
-  margin-bottom: 42px;
-  letter-spacing: 0.5px;
-`;
 
 export const ResumeButton = styled.a`
     -webkit-appearance: button;
