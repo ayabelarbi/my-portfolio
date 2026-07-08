@@ -1,6 +1,5 @@
 
 import React from 'react'
-import styled from 'styled-components'
 import Timeline from '@mui/lab/Timeline';
 import TimelineItem from '@mui/lab/TimelineItem';
 import TimelineSeparator from '@mui/lab/TimelineSeparator';
@@ -9,7 +8,7 @@ import TimelineContent from '@mui/lab/TimelineContent';
 import TimelineDot from '@mui/lab/TimelineDot';
 import ExperienceCard from '../Cards/ExperienceCard';
 import { experiences } from '../../data/constants';
-import { Container, Wrapper, Title, Desc,TIme, TimelineSection } from './ExperienceStyledComponent';
+import { Container, Wrapper, Title, Desc, TimelineSection } from './ExperienceStyledComponent';
 
 
 const Experience = ({darkMode, setDarkMode}) => {

@@ -77,11 +77,16 @@ export const Top = styled.div`
 export const Image = styled.img`
     height: 70px;
     width: 70px;
-    border-radius: 10px;
+    border-radius: 50%;
     margin-top: 4px;
+    object-fit: contain;
+    padding: 6px;
+    background: ${({ theme }) => theme.card || '#fff'};
+    border: 1px solid ${({ theme }) => theme.text_secondary + '33'};
     @media only screen and (max-width: 768px){
         height: 50px;
         width: 50px;
+        padding: 4px;
     }
 `
 
@@ -105,6 +110,10 @@ export const Company = styled.div`
     font-size: 14px;
     font-weight: 500;
     color: ${({ theme }) => theme.text_secondary + 99};
+    text-decoration: none;
+    &:hover {
+        color: #306EE8;
+    }
     @media only screen and (max-width: 768px){
         font-size: 12px;
     }

@@ -1,10 +1,4 @@
 import logoBlack from "../assets/logo-black.png";
-import logoWhite from "../assets/logo-white.png";
-import theme from "../themes/default";
-
-function getLogo(theme) {
-  return theme === "dark" ? logoWhite : logoBlack;
-}
 
 export const Bio = {
   name: "Aya B.",
@@ -18,7 +12,7 @@ export const Bio = {
     "I'm a self-learner, passionate and curious to dig deeper and expand my knowledge. With a positive attitude and a growth mindset, I am ready to make meaningful contributions and achieve great things.",
   github: "https://github.com/ayabelarbi",
   resume:
-    "https://drive.google.com/file/d/109etQsnslsvfjRL8hH6WCgcvD05bsQLR/view?usp=sharing",
+    "https://drive.google.com/file/d/1EolufK_uhHULNfvuD67BJoKB1Jsh1UA2/view?usp=sharing",
   linkedin: "https://www.linkedin.com/in/aya-belarbi/",
   twitter: "https://twitter.com/0xaya_",
 };
@@ -177,7 +171,8 @@ export const experiences = [
     id: indexXP,
     img: "https://assets.coingecko.com/coins/images/662/large/logo_square_simple_300px.png",
     role: "Frontend Engineer",
-    company: "Gnosis",
+    link: "https://gnosis.io/",
+    company: "GNOSIS",
     date: "January 2026 - July 2026",
     desc: [
       "Built and shipped user-facing features for Gnosis App, a new money app, using SvelteKit 2, Svelte 5 (runes) and a mobile-first, content-shift-free UX.",
@@ -199,8 +194,9 @@ export const experiences = [
   },
   {
     id: indexXP + 1,
-    img: "https://media.licdn.com/dms/image/v2/D4D0BAQF_k9Ra2xTnvw/company-logo_200_200/B4DZp34DiHGgAI-/0/1762947775025/vechain_foundation_logo?e=1765411200&v=beta&t=29tzhRmJqFKnJGxFKe5nxKbsUZ9DUee1iqvXXml9xrM",
+    img: "https://s3.coinmarketcap.com/static-gravity/image/155fb79b0da040e7a5433e479b5ba3a6.png",
     role: "Full-stack blockchain engineer",
+    link: "https://vechain.org/",
     company: "VeChain",
     date: "September 2024 - September 2025",
     desc: [
@@ -223,6 +219,7 @@ export const experiences = [
     img: "https://images.mirror-media.xyz/publication-images/avONu0b7FO0sj8jcs7xzM.png?height=4283&width=4283",
     role: "Full-stack engineer",
     company: "DUSA Labs",
+    link: "https://dusa.io/",
     date: "September 2023 - September 2024",
     desc: [
       "Integrating front-end and enhancing user interaction. Participating in and architecting internal projects to enhance user incentives. Creating content on social media and on the protocol documentation. Integrating Dusa on Defi Llama.",
@@ -240,6 +237,7 @@ export const experiences = [
     img: logoBlack,
     role: "Full-stack blockchain engineer",
     company: "Freelancing",
+    link: "#contact",
     date: "July 2021 - Present",
     desc: "Engineered and optimized smart contracts in Solidity. Executed front-end development with JavaScript libraries. Managed AWS infrastructure, and integrated MPC wallet APIs. Developed full-stack DApps, specialized in ECDSA cryptography for security, and enhanced user interfaces with Vue.js for increased application performance.",
     skills: [
@@ -257,7 +255,7 @@ export const experiences = [
   },
   {
     id: indexXP + 4,
-    img: "https://violet-competitive-emu-409.mypinata.cloud/ipfs/QmeTZshxrdR2p5znL1J4rFkHVeQA4u8Bn1ZZzRpmoJDHKz",
+    img: "https://d2pasa6bkzkrjd.cloudfront.net/_resize/consensushongkong202/partner/500/site/consensushongkong202/images/userfiles/partners/7f64e416a5c0168ac98ea99f2078a88c.png",
     role: "Lead of H.E.R DAO France",
     company: "H.E.R DAO",
     date: "October 2022 - December 2024",
@@ -280,9 +278,10 @@ export const experiences = [
   },
   {
     id: indexXP + 5,
-    img: "https://violet-competitive-emu-409.mypinata.cloud/ipfs/QmPvFeAKQXDSYQxqmwsrtFnGjpLRVE3vxjy96UPut4prok",
+    img: "https://yt3.googleusercontent.com/TZHnSSZcsCsmNjIrUbFqHzLagN-DBpanoOMtGO2zykAIlNxJQhQfjuIELSmTVH4G8xcMJ1x2=s900-c-k-c0x00ffffff-no-rj",
     role: "Vice President of Kryptosphere at Sorbonne University  ",
     company: "KRYPTOSPHERE",
+    link: "https://www.kryptosphere.org/en/",
     date: "May 2023 - May 2024",
     desc: "Spearheaded blockchain initiatives at the university by establishing Kryptosphere at Sorbonne University. Led educational conference about blockchain and cryptocurrencies.",
     doc: "https://violet-competitive-emu-409.mypinata.cloud/ipfs/QmdGoZsx6JQ2MKs7RqU3Kwx5BYNPJaPqQyveBb9vS1KTns",
@@ -310,8 +309,9 @@ export const education = [
   },
   {
     id: 1,
-    img: "https://logosandtypes.com/wp-content/uploads/2023/02/sorbonne-university.svg",
+    img: "https://yt3.googleusercontent.com/TZHnSSZcsCsmNjIrUbFqHzLagN-DBpanoOMtGO2zykAIlNxJQhQfjuIELSmTVH4G8xcMJ1x2=s900-c-k-c0x00ffffff-no-rj",
     school: "Sorbonne University's Faculty of Science & Engineering, Paris",
+    link: "https://www.sorbonne-universite.fr/",
     date: "Sept 2019 - June 2023",
     desc: " Acquired foundational knowledge in network architecture and software engineering paradigms. Honed skills in complex problem analysis, leading to the formulation of robust software solutions. Integrated ethical philosophy with computing principles, scrutinizing the societal impacts of science and technology..",
     degree: "Bachelor degree in Computer Science & Philosophy 2022",

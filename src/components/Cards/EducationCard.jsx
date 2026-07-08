@@ -75,10 +75,13 @@ const Top = styled.div`
 
 const Image = styled.img`
     height: 50px;
+    width: 50px;
     border-radius: 10px;
     margin-top: 4px;
+    object-fit: contain;
     @media only screen and (max-width: 768px){
         height: 40px;
+        width: 40px;
     }
 `
 
@@ -93,6 +96,10 @@ const Name = styled.div`
     font-size: 18px;
     font-weight: 600;
     color: ${({ theme }) => theme.text_primary + 99};
+    text-decoration: none;
+    &:hover {
+        color: #306EE8;
+    }
     @media only screen and (max-width: 768px){
         font-size: 14px;
     }
@@ -133,7 +140,14 @@ const EducationCard = ({ education }) => {
             <Top>
                 <Image src={education.img} />
                 <Body>
-                    <Name>{education.school}</Name>
+                    <Name
+                        as={education.link ? "a" : "div"}
+                        href={education.link}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                    >
+                        {education.school}
+                    </Name>
                     <Degree>{education.degree}</Degree>
                     <Date>{education.date}</Date>
                 </Body>

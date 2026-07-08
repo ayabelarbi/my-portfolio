@@ -1,9 +1,8 @@
 import React, { useState } from "react";
-import styled from "styled-components";
 import logoB from "../../assets/logo-black.png";
 import logoW from "../../assets/logo-white.png";
 import { FaBars } from "react-icons/fa";
-import { useTheme } from "styled-components";
+
 import WbSunnyIcon from "@mui/icons-material/WbSunny";
 import ModeNightIcon from "@mui/icons-material/ModeNight";
 
@@ -30,13 +29,12 @@ console.log('Bio.github', Bio.github)
 
 const Navbar = ({ darkMode, setDarkMode }) => {
   const [isOpen, setIsOpen] = useState(false);
-  const theme = useTheme();
 
   return (
     <Nav>
       <NavbarContainer>
         <NavLogo to="/">
-          <a
+          <div
             style={{
               display: "flex",
               alignItems: "center",
@@ -68,7 +66,7 @@ const Navbar = ({ darkMode, setDarkMode }) => {
             <SwitchThemeButton onClick={() => setDarkMode(!darkMode)}>
               {darkMode ? <WbSunnyIcon /> : <ModeNightIcon />}
             </SwitchThemeButton>
-          </a>
+          </div>
         </NavLogo>
         <MobileIcon>
           <FaBars
