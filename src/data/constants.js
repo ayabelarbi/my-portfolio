@@ -117,7 +117,8 @@ export const skills = [
       },
       {
         name: "Foundry",
-        image: "https://github.com/foundry-rs/.github/raw/main/profile/logo.png",
+        image:
+          "https://github.com/foundry-rs/.github/raw/main/profile/logo.png",
       },
       {
         name: "Hardhat",
@@ -170,15 +171,41 @@ export const skills = [
   },
 ];
 
-const indexXP = 6;
+const indexXP = 7;
 export const experiences = [
   {
     id: indexXP,
+    img: "https://assets.coingecko.com/coins/images/662/large/logo_square_simple_300px.png",
+    role: "Frontend Engineer",
+    company: "Gnosis",
+    date: "January 2026 - July 2026",
+    desc: [
+      "Built and shipped user-facing features for Gnosis App, a new money app, using SvelteKit 2, Svelte 5 (runes) and a mobile-first, content-shift-free UX.",
+      "Integrated the Circles protocol for several features: invitation links, referral program and reputation score.",
+      "Contributed to the gamification features, onboarding flows among others UI/UX improvements.",
+    ],
+    skills: [
+      "SvelteKit",
+      "Svelte 5",
+      "TypeScript",
+      "Tailwind CSS",
+      "Vite",
+      "Web3",
+      "Circles SDK",
+      "ERC-4337",
+      "UI Animation",
+      "AI engineering",
+    ],
+  },
+  {
+    id: indexXP + 1,
     img: "https://media.licdn.com/dms/image/v2/D4D0BAQF_k9Ra2xTnvw/company-logo_200_200/B4DZp34DiHGgAI-/0/1762947775025/vechain_foundation_logo?e=1765411200&v=beta&t=29tzhRmJqFKnJGxFKe5nxKbsUZ9DUee1iqvXXml9xrM",
     role: "Full-stack blockchain engineer",
     company: "VeChain",
     date: "September 2024 - September 2025",
-  desc: ["Working across smart contracts, frontend applications, and developer tooling within the VeChain ecosystem. Building upgradeable contracts, integrating authentication frameworks, and delivering scalable dApps."],
+    desc: [
+      "Working across smart contracts, frontend applications, and developer tooling within the VeChain ecosystem. Building upgradeable contracts, integrating authentication frameworks, and delivering scalable dApps.",
+    ],
     skills: [
       "DAOs",
       "Smart Contracts",
@@ -192,14 +219,14 @@ export const experiences = [
     ],
   },
   {
-    id: indexXP + 1,
+    id: indexXP + 2,
     img: "https://images.mirror-media.xyz/publication-images/avONu0b7FO0sj8jcs7xzM.png?height=4283&width=4283",
     role: "Full-stack engineer",
     company: "DUSA Labs",
     date: "September 2023 - September 2024",
-  desc: [
+    desc: [
       "Integrating front-end and enhancing user interaction. Participating in and architecting internal projects to enhance user incentives. Creating content on social media and on the protocol documentation. Integrating Dusa on Defi Llama.",
-    ],   
+    ],
     skills: [
       "Blockchain",
       "Smart Contracts",
@@ -209,7 +236,7 @@ export const experiences = [
     ],
   },
   {
-    id: indexXP + 2,
+    id: indexXP + 3,
     img: logoBlack,
     role: "Full-stack blockchain engineer",
     company: "Freelancing",
@@ -229,7 +256,7 @@ export const experiences = [
     ],
   },
   {
-    id: indexXP + 3,
+    id: indexXP + 4,
     img: "https://violet-competitive-emu-409.mypinata.cloud/ipfs/QmeTZshxrdR2p5znL1J4rFkHVeQA4u8Bn1ZZzRpmoJDHKz",
     role: "Lead of H.E.R DAO France",
     company: "H.E.R DAO",
@@ -252,7 +279,7 @@ export const experiences = [
     ],
   },
   {
-    id: indexXP + 4,
+    id: indexXP + 5,
     img: "https://violet-competitive-emu-409.mypinata.cloud/ipfs/QmPvFeAKQXDSYQxqmwsrtFnGjpLRVE3vxjy96UPut4prok",
     role: "Vice President of Kryptosphere at Sorbonne University  ",
     company: "KRYPTOSPHERE",
@@ -261,7 +288,7 @@ export const experiences = [
     doc: "https://violet-competitive-emu-409.mypinata.cloud/ipfs/QmdGoZsx6JQ2MKs7RqU3Kwx5BYNPJaPqQyveBb9vS1KTns",
   },
   {
-  id: indexXP + 5,
+    id: indexXP + 6,
     img: "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABwAAAAcCAMAAABF0y+mAAAAllBMVEVHcEzP4eG91dW81dXP4eHB2NjF2trR4uLb6enK3t6fw8Oyzs7K3t7A2Ni+1tasy8vB2NicwMDL3t6uzMzZ5+epyMi10dHW5eXA2Ni81dXX5uaixcXL39+jxcXJ3d2yzs7U4+Pe6uqKtbWBsLDF2tqqycnM39+hxMS30dHT4+Oxzs6lxsa91dWewsLa6OiXvb2KtbXj7u7MUayGAAAAJHRSTlMAg64VOuqTIgZ2YutgLEilnjxO/dV99fO928eV8NLI1Pa2u0m8CNBQAAABJUlEQVQokZWS13LCMBBF17ZkI9u4YDokpKg34P9/LiKTYdzywH1QO7M7u3cF8IISgCr/hy228bKR2fT9d228p/5jwgrBtoc42il695PQUjNpKQ+RlC4meSv8gMrfVT1XDcFcKeX9cb5aFB0V55zMwjb/ziIr7ZQktXDX2y3PMKvGLBdCOLPfdvlKn0bsFJhoEtjLDs5fQ1YbY9gKIKNWwvptwDaMdR0KhzWlY7hkTMoQB5+hkRh2cR9emJNp2I/BBZpkPOqxKiQ1dZkGWzlFEFHUg7FgGmumpbX7MJHduZ/1IEyHMtKk5DGsSPXtW2An9PPWKjxo5N2J4sksXQ5gKZ35e9loOTY2lc61wfqNYAWCsUqsr7erMwWZfpEgRNKUoFn0un4AWG8b9JKZLPwAAAAASUVORK5CYII=",
     role: "Solidity Educator",
     company: "Leadership and Community Engagement",
@@ -330,7 +357,8 @@ export const projects = [
     tags: ["React Js", "MongoDb", "Node Js", "Express Js", "Javascript"],
     category: "web app",
     github: "https://github.com/ayabelarbi/BirdyApp",
-    webapp: "https://violet-competitive-emu-409.mypinata.cloud/ipfs/QmNk5PMvaLsR2rsgtgELtqjVEXn7gvPW4eMjR7zr6ptswG",
+    webapp:
+      "https://violet-competitive-emu-409.mypinata.cloud/ipfs/QmNk5PMvaLsR2rsgtgELtqjVEXn7gvPW4eMjR7zr6ptswG",
     member: [
       {
         name: "Aya B.",
