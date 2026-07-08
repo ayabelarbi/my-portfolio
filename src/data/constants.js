@@ -5,11 +5,12 @@ export const Bio = {
   roles: [
     "Full Stack Developer",
     "Blockchain Engineer",
-    "Frontend Developer",
+    "Frontend Engineer",
     "Programmer",
+    "Engineer",
   ],
   description:
-    "I'm a self-learner, passionate and curious to dig deeper and expand my knowledge. With a positive attitude and a growth mindset, I am ready to make meaningful contributions and achieve great things.",
+    "Driven by a growth mindset and a positive attitude, I am ready to make meaningful contributions and achieve great things.",
   github: "https://github.com/ayabelarbi",
   resume:
     "https://drive.google.com/file/d/1EolufK_uhHULNfvuD67BJoKB1Jsh1UA2/view?usp=sharing",
@@ -77,7 +78,8 @@ export const skills = [
       {
         name: "Express Js",
         image:
-          "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTP46CpCUJFglJg8KwkaFgkXfzp8TFSaMl5q_DRJK5gnw&s=10"},
+          "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTP46CpCUJFglJg8KwkaFgkXfzp8TFSaMl5q_DRJK5gnw&s=10",
+      },
       {
         name: "Python",
         image:

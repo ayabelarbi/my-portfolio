@@ -26,10 +26,15 @@ const HeroBgAnimation = ({ darkMode }) => {
     const dpr = window.devicePixelRatio || 1;
 
     let columns, drops, fontSize;
+    let lastWidth = 0;
 
     const resize = () => {
       const w = canvas.parentElement.offsetWidth;
       const h = canvas.parentElement.offsetHeight;
+
+      const widthChanged = w !== lastWidth;
+      lastWidth = w;
+
       canvas.width = w * dpr;
       canvas.height = h * dpr;
       canvas.style.width = w + 'px';
@@ -37,8 +42,14 @@ const HeroBgAnimation = ({ darkMode }) => {
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
       fontSize = 15;
-      columns = Math.floor(w / fontSize);
-      drops = Array.from({ length: columns }, () => Math.random() * -(h / fontSize));
+      const newColumns = Math.floor(w / fontSize);
+
+      if (widthChanged || !drops) {
+        columns = newColumns;
+        drops = Array.from({ length: columns }, () => Math.random() * -(h / fontSize));
+      } else {
+        columns = newColumns;
+      }
 
       const bg = darkModeRef.current ? DARK_BG : LIGHT_BG;
       ctx.fillStyle = bg;

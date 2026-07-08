@@ -52,7 +52,7 @@ const MatrixBg = styled.div`
   right: 0;
   bottom: 0;
   z-index: 0;
-  filter: blur(0.8px);
+  filter: blur(0px);
 `;
 
 const Wrapper = styled.div`
