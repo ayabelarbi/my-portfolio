@@ -77,7 +77,6 @@ export default function Shell({ children }: { children: React.ReactNode }) {
               </span>
             </div>
             <div className="tools">
-              {pathname === "/" && edit && <span className="hint muted" style={{ fontSize: 13 }}>{L.hint}</span>}
               {pathname === "/" && (
                 <button className={`tb rearrange ${edit ? "on" : ""}`} aria-pressed={edit} onClick={() => setEdit(!edit)}>
                   <IconGrid />{edit ? L.done : L.rearr}
