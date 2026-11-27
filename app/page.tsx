@@ -1,5 +1,5 @@
-import Portfolio from "@/components/Portfolio";
+import Bento from "@/components/Bento";
 
 export default function Home() {
-  return <Portfolio />;
+  return <Bento />;
 }
