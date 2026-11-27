@@ -1,53 +1,51 @@
-### `npm start`
+# Aya Belarbi — Portfolio
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+Bento portfolio built with **Next.js 16 (React 19, TypeScript)**. No database, no API key: it deploys to Vercel as a static site.
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+Features: flip cards, "Selected work" carousel, Experience / Education folders, drag-and-drop rearranging (desktop), 4 colour themes, EN / FR, mobile layout, live Paris clock, [Thinking Orbs](https://libraries.dev/orbs) status indicator.
 
-### `npm run build`
+## Run it locally
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+```bash
+npm install
+npm run dev        # http://localhost:3000
+```
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+## Deploy on Vercel
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+1. Push this folder to a new GitHub repository.
+2. On [vercel.com](https://vercel.com) → **Add New… → Project** → import the repository.
+3. Keep the defaults (Framework: Next.js) → **Deploy**.
 
-### `npm run eject`
+Every push to `main` then redeploys automatically. Add your domain in **Project → Settings → Domains**.
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+## Edit the content
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+Everything you will want to change is in **`lib/content.ts`**:
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+| What | Where |
+|---|---|
+| Email, LinkedIn, GitHub, App Store link | `LINKS` |
+| Avatar, Memoji at laptop, event photo, App Store screenshot | `IMAGES` (files go in `/public`) |
+| Carousel screens | `SLIDES` → add `image: "/work/samara-1.jpg"` (files in `/public/work`) |
+| All texts, in English and French | `T.en` / `T.fr` |
+| Tech tab of the Skills card | `TECH_DOCK` |
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+Empty values show a placeholder (`[Memoji]`, `[Event photo]`…) or hide the button, so the site never breaks while you fill it in.
 
-## Learn More
+The CVs are served from `/public/cv/` — replace the two PDFs to update them.
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+## Where things live
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+```
+app/layout.tsx        page <head>: title, description, fonts
+app/globals.css       themes (colours), layout, responsive rules, animations
+components/Portfolio.tsx  the bento: cards, flip, carousel, rearrange, sub-views
+lib/content.ts        all the content
+public/               CVs, images
+```
 
-### Analyzing the Bundle Size
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
-
-### Making a Progressive Web App
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
-
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+Notes
+- Layout changes made with **Rearrange** are not saved: reloading brings the default layout back. Theme and language are remembered.
+- Rearranging is hidden on touch screens and narrow windows.
+- Animations are turned off for visitors who ask for reduced motion.
