@@ -350,7 +350,7 @@ function Front(p: FrontProps) {
         <div className="face">
           <div className="stickers">
             <span className="stk" style={{ left: "4%", top: "6%", transform: "rotate(-6deg)" }}>FULL·STACK</span>
-            <span className="stk" style={{ right: "6%", top: "4%", transform: "rotate(5deg)", background: "var(--ink)", color: "var(--page)" }}>0 → 1</span>
+            <span className="stk" style={{ right: "6%", top: "4%", transform: "rotate(5deg)", background: "var(--ink)", color: "var(--page)" }}>MVP → PROD</span>
             <div className="serif stk-word">aya <i className="accent">builds</i></div>
             <span className="stk" style={{ left: "2%", bottom: "8%", transform: "rotate(4deg)" }}>SVELTE</span>
             <span className="stk" style={{ left: "30%", bottom: 0, transform: "rotate(-3deg)" }}>NEXT.JS</span>
@@ -369,8 +369,13 @@ function Back({ id, L, onFlip }: { id: TileId; L: Dict; onFlip: () => void }) {
       {id === "hello" && (
         <>
           <div className="lab">{L.about}</div>
-          <div style={{ marginTop: "auto", fontSize: 18, lineHeight: 1.5 }}>{L.aboutText}</div>
-          <div style={{ fontSize: 14, opacity: 0.75 }}>{L.aboutPh}</div>
+          <div className="about-text">{L.aboutText}</div>
+          <div style={{ fontSize: 14, opacity: 0.7 }}>{L.aboutPh}</div>
+          <dl className="facts">
+            {L.facts.map(([k, v]) => (
+              <div key={k}><dt>{k}</dt><dd>{v}</dd></div>
+            ))}
+          </dl>
         </>
       )}
       {id === "shipped" && (

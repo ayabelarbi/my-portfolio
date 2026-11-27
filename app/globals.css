@@ -110,6 +110,13 @@ button { font-family: inherit; }
   .face.flush { padding: 0; }
 }
 
+/* About (back of Hello) */
+.about-text { margin-top: 10px; font-size: 20px; line-height: 1.45; }
+.facts { margin: auto 0 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 20px; padding-top: 16px; border-top: 1px solid rgba(255, 255, 255, 0.18); }
+.facts dt { font-size: 11px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; opacity: 0.65; }
+.facts dd { margin: 3px 0 0; font-size: 16px; font-weight: 600; }
+@media (max-width: 860px) { .about-text { font-size: 14px; margin-top: 4px; } .facts { gap: 10px 14px; padding-top: 10px; } .facts dd { font-size: 14px; } }
+
 /* Carousel */
 .slide { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; transition: opacity 1.1s ease, transform 4.5s ease-out; }
 .slide .ph { width: 60%; height: 62%; border-radius: 18px; border-color: rgba(255, 255, 255, 0.5); color: #fff; }
