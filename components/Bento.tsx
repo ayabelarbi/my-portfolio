@@ -7,20 +7,19 @@ import { useShell } from "./Shell";
 import Avatar from "./Avatar";
 import { Folder, IconArrow, IconGitHub, IconLinkedIn, IconMail, Img } from "./ui";
 
-type TileId = "hello" | "folders" | "shipped" | "me" | "work" | "socials" | "clock" | "skills" | "community" | "stickers";
+type TileId = "hello" | "folders" | "contact" | "work" | "shipped" | "clock" | "skills" | "community" | "stickers";
 type SkillTab = "product" | "tech" | "ai";
 
 /** Default order of the bento. Reloading the page brings it back. */
-const BASE: TileId[] = ["hello", "folders", "shipped", "me", "work", "socials", "clock", "skills", "community", "stickers"];
+const BASE: TileId[] = ["hello", "folders", "contact", "work", "shipped", "clock", "skills", "community", "stickers"];
 
 /** w/h = desktop span (4 columns), mw/mh = mobile span (2 columns), back = card can flip. */
 const SPANS: Record<TileId, { w: number; h: number; mw: number; mh: number; back: boolean }> = {
   hello: { w: 2, h: 2, mw: 2, mh: 2, back: true },
   folders: { w: 1, h: 2, mw: 2, mh: 1, back: false },
-  shipped: { w: 1, h: 1, mw: 1, mh: 1, back: true },
-  me: { w: 1, h: 1, mw: 1, mh: 1, back: false },
+  contact: { w: 1, h: 2, mw: 2, mh: 1, back: false },
   work: { w: 2, h: 2, mw: 2, mh: 2, back: false },
-  socials: { w: 1, h: 1, mw: 1, mh: 1, back: false },
+  shipped: { w: 1, h: 1, mw: 1, mh: 1, back: true },
   clock: { w: 1, h: 1, mw: 1, mh: 1, back: false },
   skills: { w: 2, h: 1, mw: 2, mh: 2, back: true },
   community: { w: 2, h: 1, mw: 2, mh: 2, back: true },
@@ -153,11 +152,20 @@ function Front({ id, c, onFlip }: { id: TileId; c: FaceCtx; onFlip: () => void }
           <div className="muted" style={{ fontSize: 14 }}>iOS · App Store</div>
         </div>
       );
-    case "me":
+    case "contact":
       return (
-        <div className="face me-face">
-          <div className="lab">{L.meLab}</div>
-          <Avatar className="me-avatar" />
+        <div className="face contact-face">
+          <div className="contact-top">
+            <div className="lab">{L.meLab}</div>
+            <div className="serif contact-title">{L.sayHello}</div>
+            <div className="soc-row">
+              <a className="soc" href={LINKS.linkedin} target="_blank" rel="noreferrer" aria-label="LinkedIn"><IconLinkedIn /></a>
+              <a className="soc" href={LINKS.github} target="_blank" rel="noreferrer" aria-label="GitHub"><IconGitHub /></a>
+              <a className="soc" href={`mailto:${LINKS.email}`} aria-label={`Email ${LINKS.email}`}><IconMail /></a>
+            </div>
+            <a className="contact-mail" href={`mailto:${LINKS.email}`}>{LINKS.email}</a>
+          </div>
+          <Avatar className="contact-avatar" />
         </div>
       );
     case "work": {
@@ -185,17 +193,6 @@ function Front({ id, c, onFlip }: { id: TileId; c: FaceCtx; onFlip: () => void }
         </div>
       );
     }
-    case "socials":
-      return (
-        <div className="face">
-          <div className="lab">{L.sayHello}</div>
-          <div className="soc-row">
-            <a className="soc" href={LINKS.linkedin} target="_blank" rel="noreferrer" aria-label="LinkedIn"><IconLinkedIn /></a>
-            <a className="soc" href={LINKS.github} target="_blank" rel="noreferrer" aria-label="GitHub"><IconGitHub /></a>
-            <a className="soc" href={`mailto:${LINKS.email}`} aria-label={`Email ${LINKS.email}`}><IconMail /></a>
-          </div>
-        </div>
-      );
     case "clock":
       return (
         <div className="face strong">
