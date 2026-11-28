@@ -49,13 +49,21 @@ button { font-family: inherit; }
 .menu { position: absolute; top: 52px; right: 0; z-index: 20; min-width: 160px; padding: 6px; border-radius: 16px; background: var(--panel); box-shadow: 0 12px 32px rgba(0, 0, 0, 0.16); display: flex; flex-direction: column; gap: 2px; animation: pop 0.25s ease both; }
 .menu button { display: flex; justify-content: space-between; align-items: center; min-height: 40px; padding: 0 12px; border: none; border-radius: 10px; background: transparent; color: var(--ink); cursor: pointer; font: 600 14px "Inter Tight", sans-serif; }
 .menu button[aria-checked="true"] { background: var(--soft); }
-@media (hover: none), (max-width: 860px) { .rearrange, .hint { display: none !important; } }
+.menu.align-left { right: auto; left: 0; }
+@media (max-width: 860px) {
+  .tools { gap: 6px; }
+  .tb.rearrange { width: 44px; padding: 0; }
+  .tb.rearrange .tb-label { display: none; }
+}
 
 /* ---------- Panel & grid ---------- */
 .panel { background: var(--panel); border-radius: 32px; padding: 18px; transition: background-color 0.5s; }
 .grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-auto-rows: 200px; grid-auto-flow: dense; gap: 16px; }
 .cell { grid-column: span var(--w); grid-row: span var(--h); perspective: 1400px; border-radius: 24px; min-width: 0; animation: pop 0.6s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
 .cell.over { box-shadow: 0 0 0 3px var(--accent); }
+.cell.sel { box-shadow: 0 0 0 3px var(--accent); z-index: 2; }
+.cell.sel .wg { animation: none !important; transform: scale(1.03); }
+.grid.editing .cell { cursor: pointer; }
 @media (max-width: 860px) {
   .page { padding: 14px 12px 32px; }
   .panel { border-radius: 24px; padding: 10px; }

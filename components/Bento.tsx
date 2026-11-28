@@ -47,6 +47,7 @@ export default function Bento() {
   const [order, setOrder] = useState<TileId[]>(BASE);
   const [flipped, setFlipped] = useState<Partial<Record<TileId, boolean>>>({});
   const [over, setOver] = useState<TileId | null>(null);
+  const [sel, setSel] = useState<TileId | null>(null);
   const [slide, setSlide] = useState(0);
   const [skillTab, setSkillTab] = useState<SkillTab>("product");
   const drag = useRef<TileId | null>(null);
@@ -58,28 +59,41 @@ export default function Bento() {
     return () => clearInterval(id);
   }, []);
 
+  useEffect(() => { if (!edit) setSel(null); }, [edit]);
+
   const flip = (id: TileId) => { if (!edit) setFlipped((f) => ({ ...f, [id]: !f[id] })); };
+  const swap = (a: TileId, b: TileId) => setOrder((o) => {
+    const n = [...o];
+    const i = n.indexOf(a), j = n.indexOf(b);
+    [n[i], n[j]] = [b, a];
+    return n;
+  });
+  // Rearrange mode: tap a card, then another one to swap them (works with a finger too).
+  const onTap = (e: React.MouseEvent, id: TileId) => {
+    if (!edit) return;
+    e.preventDefault();
+    e.stopPropagation();
+    if (!sel) setSel(id);
+    else if (sel === id) setSel(null);
+    else { swap(sel, id); setSel(null); }
+  };
   const onDrop = (e: DragEvent, id: TileId) => {
     e.preventDefault();
     const from = drag.current;
     setOver(null);
     if (!from || from === id) return;
-    setOrder((o) => {
-      const n = [...o];
-      const a = n.indexOf(from), b = n.indexOf(id);
-      [n[a], n[b]] = [id, from];
-      return n;
-    });
+    swap(from, id);
+    setSel(null);
   };
 
   const ctx: FaceCtx = { L, time, slide, setSlide, skillTab, setSkillTab, dark: THEMES[theme].dark };
 
   return (
-    <div className="grid">
+    <div className={`grid ${edit ? "editing" : ""}`}>
       {order.map((id, i) => {
         const s = SPANS[id];
         const style = { "--w": s.w, "--h": s.h, "--mw": s.mw, "--mh": s.mh, animationDelay: `${i * 0.05}s` } as CSSProperties;
-        const cls = ["cell", s.back && "fl", TEASE.includes(id) && "tease", over === id && "over"].filter(Boolean).join(" ");
+        const cls = ["cell", s.back && "fl", TEASE.includes(id) && "tease", over === id && "over", sel === id && "sel"].filter(Boolean).join(" ");
         return (
           <div
             key={id}
@@ -90,6 +104,7 @@ export default function Bento() {
             onDragOver={(e) => { if (!edit) return; e.preventDefault(); if (over !== id) setOver(id); }}
             onDrop={(e) => onDrop(e, id)}
             onDragEnd={() => { drag.current = null; setOver(null); }}
+            onClickCapture={(e) => onTap(e, id)}
           >
             <div className={`wg ${edit ? "wiggle" : ""}`}>
               <div className={`flip ${flipped[id] ? "flipped" : ""}`}>

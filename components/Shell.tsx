@@ -1,11 +1,11 @@
 "use client";
 
-import { createContext, useContext, useEffect, useState } from "react";
+import { createContext, useContext, useEffect, useLayoutEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { ThinkingOrb } from "thinking-orbs";
 import { LINKS, T, THEMES, type Dict, type Lang, type ThemeKey } from "@/lib/content";
-import { IconGlobe, IconGrid } from "./ui";
+import { IconCheck, IconGlobe, IconGrid } from "./ui";
 
 type Ctx = {
   theme: ThemeKey;
@@ -27,6 +27,8 @@ export default function Shell({ children }: { children: React.ReactNode }) {
   const [theme, setTheme] = useState<ThemeKey>("ivoire");
   const [lang, setLang] = useState<Lang>("en");
   const [langOpen, setLangOpen] = useState(false);
+  const [menuLeft, setMenuLeft] = useState(false);
+  const globe = useRef<HTMLButtonElement>(null);
   const [edit, setEdit] = useState(false);
   const pathname = usePathname();
   const L = T[lang];
@@ -49,6 +51,13 @@ export default function Shell({ children }: { children: React.ReactNode }) {
     try { localStorage.setItem("theme", theme); } catch {}
   }, [theme]);
   useEffect(() => { setEdit(false); }, [pathname]);
+
+  // Open the language menu on the side where it fits on screen.
+  useLayoutEffect(() => {
+    if (!langOpen || !globe.current) return;
+    const r = globe.current.getBoundingClientRect();
+    setMenuLeft(r.right < 180);
+  }, [langOpen]);
 
   // Close the language menu on outside click / Escape.
   useEffect(() => {
@@ -78,16 +87,16 @@ export default function Shell({ children }: { children: React.ReactNode }) {
             </div>
             <div className="tools">
               {pathname === "/" && (
-                <button className={`tb rearrange ${edit ? "on" : ""}`} aria-pressed={edit} onClick={() => setEdit(!edit)}>
-                  <IconGrid />{edit ? L.done : L.rearr}
+                <button className={`tb rearrange ${edit ? "on" : ""}`} aria-pressed={edit} aria-label={edit ? L.done : L.rearr} onClick={() => setEdit(!edit)}>
+                  {edit ? <IconCheck /> : <IconGrid />}<span className="tb-label">{edit ? L.done : L.rearr}</span>
                 </button>
               )}
               <div className="menu-wrap">
-                <button className="tb icon" aria-haspopup="menu" aria-expanded={langOpen} aria-label={L.langLabel} onClick={() => setLangOpen(!langOpen)}>
+                <button ref={globe} className="tb icon" aria-haspopup="menu" aria-expanded={langOpen} aria-label={L.langLabel} onClick={() => setLangOpen(!langOpen)}>
                   <IconGlobe />
                 </button>
                 {langOpen && (
-                  <div className="menu" role="menu">
+                  <div className={`menu ${menuLeft ? "align-left" : ""}`} role="menu">
                     {([["en", "English"], ["fr", "Français"]] as [Lang, string][]).map(([g, n]) => (
                       <button key={g} role="menuitemradio" aria-checked={g === lang} onClick={() => { setLang(g); setLangOpen(false); }}>
                         {n}<span>{g === lang ? "✓" : ""}</span>
