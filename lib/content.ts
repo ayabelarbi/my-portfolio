@@ -10,7 +10,7 @@ export const LINKS = {
   email: "aya.belarbi16@gmail.com",
   linkedin: "https://www.linkedin.com/in/aya-belarbi/",
   github: "https://github.com/ayabelarbi",
-  samaraAppStore: "https://apps.apple.com/fr/app/samara-stories-read-arabic/id6798348257?l=en-GB",
+  samaraAppStore: "https://apps.apple.com/ci/app/samara-stories-lire-larabe/id6798348257",
   vebetterdao: "https://governance.vebetterdao.org/",
   kryptospherePost:
     "https://www.linkedin.com/posts/aya-be_apr%C3%A8s-des-mois-dattente-de-pr%C3%A9paration-share-7176883028336484352-md-p/",
@@ -20,16 +20,17 @@ export const LINKS = {
 /** Images. Put files in /public and write their path, e.g. "/community.jpg". Empty = placeholder. */
 export const IMAGES = {
   communityPhoto: "", // TODO: photo of the Bitcoin round table at Sorbonne
-  samaraScreenshot: "", // TODO: App Store screenshot (Experience page)
+  samaraScreenshot: "/work/samara-welcome.webp", // Samara welcome screen (Experience page)
 };
 
 /**
  * "Selected work" carousel — one slide per project.
  * `id` must match an experience below: clicking the slide opens /experience#id.
  * Add an `image` (in /public/work) to replace the placeholder.
+ * `phone: true` shows a phone screenshot whole, centred, instead of filling the slide.
  */
-export const SLIDES: { id: ExperienceId; label: string; caption: string; bg: string; image?: string }[] = [
-  { id: "samara", label: "Samara Stories — App Store", caption: "SAMARA STORIES · iOS · 2026", bg: "#3B2A1E" },
+export const SLIDES: { id: ExperienceId; label: string; caption: string; bg: string; image?: string; phone?: boolean }[] = [
+  { id: "samara", label: "Samara Stories — welcome screen", caption: "SAMARA STORIES · iOS · 2026", bg: "#06080F", image: "/work/samara-welcome.webp", phone: true },
   { id: "gnosis", label: "Gnosis App — onboarding", caption: "GNOSIS APP · FINTECH · 2026", bg: "#13302A" },
   { id: "vebetter", label: "VeBetterDAO — marketplace", caption: "VEBETTERDAO · WEB3 · 2024–25", bg: "#1C3320" },
   { id: "dusa", label: "Dusa Labs — trading", caption: "DUSA LABS · DEFI · 2023–24", bg: "#251D3A" },
