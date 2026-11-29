@@ -13,7 +13,8 @@ export default function Projects() {
   const filters: [Filter, string][] = [["all", L.pAll], ["hackathon", L.pHack], ["mvp", L.pMvp], ["side", L.pSide]];
   const kindLabel: Record<ProjectKind, string> = { hackathon: L.pHack, mvp: L.pMvp, side: L.pSide };
   const count = (f: Filter) => (f === "all" ? PROJECTS.length : PROJECTS.filter((p) => p.kind === f).length);
-  const shown = PROJECTS.filter((p) => filter === "all" || p.kind === filter);
+  const byDate = [...PROJECTS].sort((a, b) => (b.date || "").localeCompare(a.date || ""));
+  const shown = byDate.filter((p) => filter === "all" || p.kind === filter);
 
   return (
     <>

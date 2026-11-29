@@ -56,9 +56,11 @@ export const PROJECTS: {
   award?: { en: string; fr: string }; where?: string;
   text: { en: string; fr: string }; tags?: string[];
   link?: { href: string; kind: "project" | "code" | "video" };
+  /** Sort key only (YYYY-MM-DD, newest first on the page). Leave empty if unknown: the card goes last. */
+  date?: string;
 }[] = [
   {
-    id: "fuzionzk", kind: "hackathon", title: "Fuzion ZK", where: "ETHDam", year: "2023",
+    id: "fuzionzk", date: "2023-05-21", kind: "hackathon", title: "Fuzion ZK", where: "ETHDam", year: "2023",
     award: { en: "Best integration & use case", fr: "Meilleure intégration & use case" },
     text: {
       en: "Swap tokens at the best rate without exposing your data: 1inch Fusion meets Railgun's zero-knowledge privacy, gasless on Polygon.",
@@ -67,7 +69,7 @@ export const PROJECTS: {
     link: { href: "https://taikai.network/cryptocanal/hackathons/ethdam/projects/clhxbydpd114475401y9p5pw6ksx/idea", kind: "project" },
   },
   {
-    id: "buzz", kind: "hackathon", title: "Buzz", where: "ETHGlobal Brussels", year: "2024",
+    id: "buzz", date: "2024-07-12", kind: "hackathon", title: "Buzz", where: "ETHGlobal Brussels", year: "2024",
     award: { en: "2 sponsor prizes", fr: "2 prix partenaires" },
     text: {
       en: "A reputation score for DeFi wallets. Real users earn NFTs as they level up from DeFi Explorer to DeFi Degen; bots and fake wallets get flagged.",
@@ -76,7 +78,7 @@ export const PROJECTS: {
     link: { href: "https://ethglobal.com/showcase/buzz-kvzt0", kind: "project" },
   },
   {
-    id: "parity", kind: "hackathon", title: "Parity", where: "ETHGlobal Paris", year: "2023",
+    id: "parity", date: "2023-07-21", kind: "hackathon", title: "Parity", where: "ETHGlobal Paris", year: "2023",
     award: { en: "Finalist · UMA prize", fr: "Finaliste · prix UMA" },
     text: {
       en: "Glassdoor, but decentralised and truly private: check salaries and review employers anonymously, thanks to zero-knowledge proofs.",
@@ -85,7 +87,7 @@ export const PROJECTS: {
     link: { href: "https://ethglobal.com/showcase/parity-b6mkg", kind: "project" },
   },
   {
-    id: "atomik", kind: "hackathon", title: "AtomiK", where: "ETHBarcelona", year: "2023",
+    id: "atomik", date: "2023-07-09", kind: "hackathon", title: "AtomiK", where: "ETHBarcelona", year: "2023",
     award: { en: "Best Privacy ZK project", fr: "Meilleur projet Privacy ZK" },
     text: {
       en: "A decentralised exchange that uses privacy tech to swap assets safely between two blockchains.",
@@ -94,7 +96,7 @@ export const PROJECTS: {
     link: { href: "https://devfolio.co/projects/atomik-6808", kind: "project" },
   },
   {
-    id: "nftlife", kind: "hackathon", title: "NFT Life", where: "WomenHack Lisbon", year: "2022",
+    id: "nftlife", date: "2022-10-01", kind: "hackathon", title: "NFT Life", where: "WomenHack Lisbon", year: "2022",
     award: { en: "2nd place", fr: "2e place" },
     text: {
       en: "A marketplace where hackathon code is bought and sold as NFTs, so builders keep ownership of their work.",
@@ -110,7 +112,7 @@ export const PROJECTS: {
     },
   },
   {
-    id: "blockchain-c", kind: "side", title: "Blockchain voting", where: "Sorbonne", year: "2020", tags: ["C", "Proof of Work"],
+    id: "blockchain-c", date: "2020-06-01", kind: "side", title: "Blockchain voting", where: "Sorbonne", year: "2020", tags: ["C", "Proof of Work"],
     text: {
       en: "A proof-of-work blockchain written from scratch in C, to run electronic votes.",
       fr: "Une blockchain en proof of work codée de zéro en C, pour organiser des votes électroniques.",
@@ -118,7 +120,7 @@ export const PROJECTS: {
     link: { href: "https://github.com/ayabelarbi/BlockchainElectronicVoting", kind: "code" },
   },
   {
-    id: "grinding-grans", kind: "side", title: "Grinding Grans", where: "17Mars", year: "2023", tags: ["Front-end", "NFT"],
+    id: "grinding-grans", date: "2023-06-01", kind: "side", title: "Grinding Grans", where: "17Mars", year: "2023", tags: ["Front-end", "NFT"],
     text: {
       en: "End-of-bachelor internship at the motion design agency 17Mars: I built the prototype designs of an art marketplace, including the purchase of digitised artworks as NFTs.",
       fr: "Stage de fin de licence à l'agence de motion design 17Mars : intégration des maquettes d'une marketplace d'art, jusqu'à l'achat d'œuvres numérisées en NFT.",
@@ -126,8 +128,12 @@ export const PROJECTS: {
     link: { href: "https://www.youtube.com/watch?v=-avpz00Oavc", kind: "video" },
   },
   {
-    id: "social", kind: "side", title: "A social network", where: "Sorbonne", year: "", tags: ["Web"],
-    text: { en: "", fr: "" },
+    id: "birdy", date: "2023-05-06", kind: "side", title: "Birdy", where: "Sorbonne", year: "2023", tags: ["React", "Express", "MongoDB"],
+    text: {
+      en: "My first social network: users follow each other, post, like and comment.",
+      fr: "Mon premier réseau social : on s'abonne à d'autres utilisateurs, on publie, on like et on commente.",
+    },
+    link: { href: "https://github.com/ayabelarbi/BirdyApp", kind: "code" },
   },
 ];
 
