@@ -24,7 +24,7 @@ export default function Projects() {
         <span className="muted" style={{ fontSize: 13 }}>{L.projYears}</span>
       </div>
       <div className="p-filters" role="group" aria-label={L.projects}>
-        {filters.map(([f, label]) => (
+        {filters.filter(([f]) => count(f) > 0).map(([f, label]) => (
           <button key={f} aria-pressed={filter === f} onClick={() => setFilter(f)}>{label}<span>{count(f)}</span></button>
         ))}
       </div>
