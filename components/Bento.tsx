@@ -22,7 +22,7 @@ const SPANS: Record<TileId, { w: number; h: number; mw: number; mh: number; back
   projects: { w: 1, h: 1, mw: 1, mh: 1, back: false },
   clock: { w: 1, h: 1, mw: 1, mh: 1, back: false },
   skills: { w: 2, h: 1, mw: 2, mh: 2, back: true },
-  community: { w: 2, h: 1, mw: 2, mh: 2, back: true },
+  community: { w: 2, h: 1, mw: 2, mh: 2, back: false },
   stickers: { w: 2, h: 1, mw: 2, mh: 1, back: false },
 };
 const TEASE: TileId[] = ["hello", "skills"];
@@ -252,16 +252,16 @@ function Front({ id, c, onFlip }: { id: TileId; c: FaceCtx; onFlip: () => void }
     case "community":
       return (
         <div className="face flush">
-          {flipLayer}
+          <Link className="tilelink" href="/community" aria-label={`${L.comm}: ${L.commMore}`} />
+          <span className="work-go" aria-hidden="true"><IconArrow /></span>
           <Img src={IMAGES.communityPhoto} label={L.commPhoto} className="comm-photo" />
           <div className="comm-shade" />
           <div className="comm-text">
             <div style={{ display: "flex", flexWrap: "wrap", gap: 6 }}>
-              <span className="pill">{L.comm}</span>
-              <span className="pill accent-bg">{L.commBadge}</span>
+              <span className="pill accent-bg">{L.comm}</span>
             </div>
             <div className="serif comm-title">{L.commTitle}</div>
-            <div style={{ fontSize: 13, opacity: 0.85 }}>{L.commSub}</div>
+            <div style={{ fontSize: 13, opacity: 0.85 }}>{L.commMore}</div>
           </div>
         </div>
       );
@@ -303,18 +303,6 @@ function Back({ id, L, onFlip }: { id: TileId; L: Dict; onFlip: () => void }) {
           <div><b>{L.skP}</b> — {L.skPText}</div>
           <div><b>{L.skT}</b> — {L.skTText}</div>
         </div>
-      )}
-      {id === "community" && (
-        <>
-          <div className="lab">{L.vol}</div>
-          <div className="vol-grid">
-            <span>{L.v1} <span style={{ opacity: 0.7 }}>· 2022–24</span></span>
-            <span>{L.v2} <span style={{ opacity: 0.7 }}>· 2024</span></span>
-            <a className="vol-link" href={LINKS.refugeePost} target="_blank" rel="noreferrer">{L.v3} <span style={{ opacity: 0.7, whiteSpace: "nowrap" }}>· 2022 ↗</span></a>
-            <span>{L.v4} <span style={{ opacity: 0.7 }}>· 2021</span></span>
-          </div>
-          <a href={LINKS.kryptospherePost} target="_blank" rel="noreferrer" style={{ fontSize: 13, fontWeight: 600, textDecoration: "none" }}>{L.post}</a>
-        </>
       )}
     </div>
   );

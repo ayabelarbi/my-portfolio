@@ -49,6 +49,49 @@ export const GNOSIS_FLOW: { image: string; wide?: boolean; en: string; fr: strin
 
 export type ExperienceId = "samara" | "gnosis" | "vebetter" | "dusa" | "freelance";
 
+/** Community & volunteering (/community). Empty text → a placeholder is shown, fill it in. */
+export const COMMUNITY: {
+  id: string; org: string | { en: string; fr: string }; years: string; big?: boolean; image?: string;
+  role: { en: string; fr: string }; text: { en: string; fr: string }; impact?: { en: string; fr: string };
+  link?: { href: string; en: string; fr: string };
+}[] = [
+  {
+    id: "herdao", org: "H.E.R DAO", years: "2022–24", big: true,
+    role: { en: "Lead, France", fr: "Responsable France" },
+    text: {
+      en: "I led the French chapter of H.E.R DAO, a community that brings more women into tech and Web3.",
+      fr: "J'ai dirigé l'antenne française de H.E.R DAO, une communauté qui fait entrer plus de femmes dans la tech et le Web3.",
+    },
+    impact: { en: "", fr: "" },
+  },
+  {
+    id: "kryptosphere", org: "Kryptosphere Sorbonne", years: "2024", image: "/work/kryptosphere-bitcoin.webp",
+    role: { en: "Co-founder", fr: "Cofondatrice" },
+    text: {
+      en: "Organised the first Bitcoin conference at Sorbonne Université (March 2024), with Michel Khazzaka, Pierre Schweitzer and Ryan Thibaut.",
+      fr: "Organisation de la première conférence Bitcoin à Sorbonne Université (mars 2024), avec Michel Khazzaka, Pierre Schweitzer et Ryan Thibaut.",
+    },
+    link: { href: LINKS.kryptospherePost, en: "See the post ↗", fr: "Voir le post ↗" },
+  },
+  {
+    id: "refugees", org: { en: "Coding for refugee women", fr: "Code pour femmes réfugiées" }, years: "2022",
+    role: { en: "Volunteer teacher", fr: "Professeure bénévole" },
+    text: {
+      en: "I volunteered to teach code to refugee women, to give them a path to independence.",
+      fr: "J'ai enseigné le code bénévolement à des femmes réfugiées, pour leur ouvrir un chemin vers l'indépendance.",
+    },
+    link: { href: LINKS.refugeePost, en: "See the post ↗", fr: "Voir le post ↗" },
+  },
+  {
+    id: "ethcc", org: "EthCC", years: "2021",
+    role: { en: "Volunteer", fr: "Bénévole" },
+    text: {
+      en: "Volunteer at EthCC in Paris, the largest Ethereum conference in Europe.",
+      fr: "Bénévole à l'EthCC à Paris, la plus grande conférence Ethereum d'Europe.",
+    },
+  },
+];
+
 export type ProjectKind = "hackathon" | "mvp" | "side";
 
 /** Hackathons, MVPs and side projects (/projects). Empty text → a placeholder is shown, fill it in. */
@@ -174,13 +217,16 @@ export const T = {
     clockSub: "GMT+1 · quick replies",
     comm: "Community",
     commBadge: "Co-founder",
-    commTitle: "Bitcoin conference",
+    commTitle: "Community & impact",
     commSub: "Sorbonne Université · March 2024 · with Michel Khazzaka & Pierre Schweitzer",
+    commMore: "H.E.R DAO · Kryptosphere · Coding for refugee women · EthCC",
+    commImpact: "[Your impact: members, events, partnerships, results…]",
+    commYears: "Volunteering, communities & talks",
     commPhoto: "[Event photo]",
     skills: "Skills",
     tProduct: "Product",
     tTech: "Tech",
-    tAi: "AI · new",
+    tAi: "AI",
     skP: "Product",
     skPText:
       "product discovery & user interviews, redesign of critical user journeys (onboarding, referral), UX/UI, prioritization & product trade-offs, launching from MVP to production, growth & acquisition.",
@@ -301,13 +347,16 @@ export const T = {
     clockSub: "GMT+1 · réponse rapide",
     comm: "Communauté",
     commBadge: "Cofondatrice",
-    commTitle: "Conférence Bitcoin",
+    commTitle: "Communauté & impact",
     commSub: "Sorbonne Université · mars 2024 · avec Michel Khazzaka & Pierre Schweitzer",
+    commMore: "H.E.R DAO · Kryptosphere · Code pour femmes réfugiées · EthCC",
+    commImpact: "[Ton impact : membres, événements, partenariats, résultats…]",
+    commYears: "Bénévolat, communautés & talks",
     commPhoto: "[Photo de l'événement]",
     skills: "Compétences",
     tProduct: "Produit",
     tTech: "Tech",
-    tAi: "IA · nouveau",
+    tAi: "IA",
     skP: "Produit",
     skPText:
       "product discovery & entretiens utilisateurs, refonte de parcours critiques (onboarding, parrainage), UX/UI, priorisation & arbitrages produit, lancement du MVP à la production, growth & acquisition.",
