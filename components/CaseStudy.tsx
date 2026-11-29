@@ -7,6 +7,7 @@ const ROMAN = ["I", "II", "III", "IV", "V", "VI"];
 
 export type CaseChapter = { title: string; line: string; detail: string };
 export type CaseData = {
+  kicker?: string;
   headline: string;
   tags: string[];
   category: string;
@@ -51,6 +52,7 @@ export default function CaseStudy({
   return (
     <section id={id} className={`case2 ${className}`} aria-label={title}>
       <div className="case2-top">
+        <span className="lab case2-kicker">{data.kicker || "\u00a0"}</span>
         <h2 className="case2-headline">{data.headline}</h2>
         <div className="case2-tags">{data.tags.map((t) => <span key={t}>{t}</span>)}</div>
       </div>

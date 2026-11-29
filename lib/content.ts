@@ -34,7 +34,7 @@ export const IMAGES = {
  */
 export const SLIDES: { id: ExperienceId; label: string; caption: string; bg: string; image?: string; phone?: boolean; icon?: boolean }[] = [
   { id: "samara", label: "Samara Stories — app icon", caption: "SAMARA STORIES · iOS · 2026", bg: "linear-gradient(160deg, #D9C8B0 0%, #A8957C 60%, #6E604F 100%)", image: "/work/samara-icon.webp", icon: true },
-  { id: "gnosis", label: "Gnosis App — invite a friend", caption: "GNOSIS APP · FINTECH · 2026", bg: "#F6F1EC", image: "/work/gnosis-invites.webp", phone: true },
+  { id: "gnosis", label: "Gnosis App — welcome screen", caption: "GNOSIS APP · FINTECH · 2026", bg: "linear-gradient(160deg, #14105A 0%, #3A2BB8 45%, #FF6A2B 100%)", image: "/work/gnosis-welcome.webp", phone: true },
   { id: "vebetter", label: "VeBetterDAO — marketplace", caption: "VEBETTERDAO · WEB3 · 2024–25", bg: "#1C3320" },
   { id: "dusa", label: "Dusa Labs — trading", caption: "DUSA LABS · DEFI · 2023–24", bg: "#251D3A" },
 ];
@@ -263,6 +263,7 @@ export const T = {
     gnoLab: "Frontend & product engineer · Jan – Jul 2026",
     gnoText: "A money app built on the Circles protocol: create your own money, join communities, spend with a Visa card.",
     samCase: {
+      kicker: "Rationale",
       headline: "Learn 1,000 words through reading and spaced repetition, and become fluent in any language.",
       tags: ["#iOS", "#MobileApp", "#GEO/SEO", "#ReactNative", "#Supabase"],
       category: "EdTech · iOS app",
@@ -393,6 +394,7 @@ export const T = {
     gnoLab: "Ingénieure frontend & produit · janv. – juil. 2026",
     gnoText: "Une app de paiement sur le protocole Circles : créer sa propre monnaie, rejoindre des communautés, payer avec une carte Visa.",
     samCase: {
+      kicker: "Raison d'être",
       headline: "Acquérir 1 000 mots de vocabulaire par la lecture et la répétition espacée, pour devenir fluide dans n'importe quelle langue.",
       tags: ["#iOS", "#MobileApp", "#GEO/SEO", "#ReactNative", "#Supabase"],
       category: "EdTech · App iOS",

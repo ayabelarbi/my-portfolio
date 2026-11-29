@@ -36,6 +36,7 @@ function Detail({ title, lab, text, cat, bg, link, visual }: {
   return (
     <section className="case2 in-tab">
       <div className="case2-top">
+        <span className="lab case2-kicker">{"\u00a0"}</span>
         <h2 className="case2-headline">{text}</h2>
         <div className="case2-tags"><span>{cat}</span></div>
       </div>

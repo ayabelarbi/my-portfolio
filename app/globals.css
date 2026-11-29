@@ -330,7 +330,7 @@ button { font-family: inherit; }
 
 /* Same frame for every experience: the block keeps its size across tabs and chapters */
 .case2-top { display: flex; flex-direction: column; justify-content: flex-start; gap: 14px; }
-@media (min-width: 861px) { .case2-top { min-height: 138px; } .case2-top .case2-headline { min-height: 2.3em; max-width: 1140px; } }
+@media (min-width: 861px) { .case2-top { min-height: 166px; } .case2-top .case2-headline { min-height: 2.3em; max-width: 1140px; } }
 @media (min-width: 861px) {
   .case2-row { height: 660px; }
   .case2-demo { min-height: 0; }
@@ -374,3 +374,6 @@ button { font-family: inherit; }
   .c-card.big .p-title { font-size: 38px; }
   .c-img { width: 150px; align-self: flex-start; }
 }
+.case2-top { gap: 10px; }
+.case2-kicker { color: var(--accent); margin-bottom: -2px; }
+@media (max-width: 860px) { .case2-kicker:empty, .case2-top .case2-kicker { min-height: 0; } }
