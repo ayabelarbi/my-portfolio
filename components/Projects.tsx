@@ -31,12 +31,16 @@ export default function Projects() {
       <div className="sub-grid" key={filter}>
         {shown.map((p, j) => {
           const text = p.text[lang];
-          const meta = [p.where, p.year].filter(Boolean).join(" · ");
+          const where = p.where && (p.whereUrl
+            ? <a href={p.whereUrl} target="_blank" rel="noreferrer" className="p-where">{p.where}</a>
+            : p.where);
           return (
             <div key={p.id} className="sub p-card" style={{ animationDelay: `${j * 0.05}s` }}>
               <div className="p-top">
                 <span className="lab">{kindLabel[p.kind]}</span>
-                {meta && <span className="muted" style={{ fontSize: 13 }}>{meta}</span>}
+                {(p.where || p.year) && (
+                  <span className="muted" style={{ fontSize: 13 }}>{where}{p.where && p.year ? " · " : ""}{p.year}</span>
+                )}
               </div>
               <span className="serif p-title">{p.title}</span>
               {p.award && <span className="p-award">{p.award[lang]}</span>}

@@ -160,8 +160,8 @@ export function Experience() {
 export function Education() {
   const { L } = useShell();
   const items = [
-    { lab: "2023 — 2025 · La Défense", title: L.esilv, school: "ESILV — Léonard de Vinci", chips: L.esilvChips },
-    { lab: "2019 — 2023 · Paris", title: L.sorb, school: L.sorbSchool, chips: L.sorbChips },
+    { lab: "2023 — 2025 · La Défense", title: L.esilv, school: "ESILV — Léonard de Vinci", chips: L.esilvChips, url: "" },
+    { lab: "2019 — 2023 · Paris", title: L.sorb, school: L.sorbSchool, chips: L.sorbChips, url: LINKS.sorbonne },
   ];
   return (
     <>
@@ -171,7 +171,9 @@ export function Education() {
           <div key={it.title} className="sub" style={{ minHeight: 300, animationDelay: `${j * 0.08}s` }}>
             <span className="lab">{it.lab}</span>
             <span className="serif" style={{ fontSize: 36, lineHeight: 1.02 }}>{it.title}</span>
-            <span style={{ fontSize: 15 }}>{it.school}</span>
+            {it.url
+              ? <a className="p-where" style={{ fontSize: 15, alignSelf: "flex-start" }} href={it.url} target="_blank" rel="noreferrer">{it.school} ↗</a>
+              : <span style={{ fontSize: 15 }}>{it.school}</span>}
             <span style={{ marginTop: "auto", display: "flex", flexWrap: "wrap", gap: 6 }}>
               {it.chips.map((c) => <span key={c} className="chip">{c}</span>)}
             </span>

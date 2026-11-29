@@ -304,3 +304,5 @@ button { font-family: inherit; }
 .p-title { font-size: 34px; line-height: 1.02; }
 .p-text { font-size: 15px; line-height: 1.45; margin-top: auto; }
 .p-text.todo { opacity: 0.45; font-style: italic; }
+.p-where { color: inherit; text-decoration: underline; text-decoration-color: color-mix(in srgb, currentColor 35%, transparent); text-underline-offset: 3px; transition: color 0.2s; }
+.p-where:hover { color: var(--accent); text-decoration-color: var(--accent); }

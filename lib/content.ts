@@ -16,6 +16,7 @@ export const LINKS = {
   vebetterdao: "https://governance.vebetterdao.org/",
   kryptospherePost:
     "https://www.linkedin.com/posts/aya-be_apr%C3%A8s-des-mois-dattente-de-pr%C3%A9paration-share-7176883028336484352-md-p/",
+  sorbonne: "https://www.sorbonne-universite.fr/",
   cv: { en: "/cv/Aya_Belarbi_CV_EN.pdf", fr: "/cv/Aya_Belarbi_CV_FR.pdf" },
 };
 
@@ -58,6 +59,7 @@ export const PROJECTS: {
   link?: { href: string; kind: "project" | "code" | "video" };
   /** Sort key only (YYYY-MM-DD, newest first on the page). Leave empty if unknown: the card goes last. */
   date?: string;
+  whereUrl?: string;
 }[] = [
   {
     id: "fuzionzk", date: "2023-05-21", kind: "hackathon", title: "Fuzion ZK", where: "ETHDam", year: "2023",
@@ -112,7 +114,7 @@ export const PROJECTS: {
     },
   },
   {
-    id: "blockchain-c", date: "2020-06-01", kind: "side", title: "Blockchain voting", where: "Sorbonne", year: "2020", tags: ["C", "Proof of Work"],
+    id: "blockchain-c", date: "2020-06-01", kind: "side", title: "Blockchain voting", where: "Sorbonne", whereUrl: "https://www.sorbonne-universite.fr/", year: "2020", tags: ["C", "Proof of Work"],
     text: {
       en: "A proof-of-work blockchain written from scratch in C, to run electronic votes.",
       fr: "Une blockchain en proof of work codée de zéro en C, pour organiser des votes électroniques.",
@@ -120,15 +122,15 @@ export const PROJECTS: {
     link: { href: "https://github.com/ayabelarbi/BlockchainElectronicVoting", kind: "code" },
   },
   {
-    id: "grinding-grans", date: "2023-06-01", kind: "side", title: "Grinding Grans", where: "17Mars", year: "2023", tags: ["Front-end", "NFT"],
+    id: "grinding-grans", date: "2023-06-01", kind: "side", title: "Grinding Grans", where: "17Mars", whereUrl: "https://17mars.com/", year: "2023", tags: ["Front-end", "NFT"],
     text: {
       en: "End-of-bachelor internship at the motion design agency 17Mars: I built the prototype designs of an art marketplace, including the purchase of digitised artworks as NFTs.",
       fr: "Stage de fin de licence à l'agence de motion design 17Mars : intégration des maquettes d'une marketplace d'art, jusqu'à l'achat d'œuvres numérisées en NFT.",
     },
-    link: { href: "https://www.youtube.com/watch?v=-avpz00Oavc", kind: "video" },
+    link: { href: "https://17mars.com/lab/grindingrans-2/", kind: "project" },
   },
   {
-    id: "birdy", date: "2023-05-06", kind: "side", title: "Birdy", where: "Sorbonne", year: "2023", tags: ["React", "Express", "MongoDB"],
+    id: "birdy", date: "2023-05-06", kind: "side", title: "Birdy", where: "Sorbonne", whereUrl: "https://www.sorbonne-universite.fr/", year: "2023", tags: ["React", "Express", "MongoDB"],
     text: {
       en: "My first social network: users follow each other, post, like and comment.",
       fr: "Mon premier réseau social : on s'abonne à d'autres utilisateurs, on publie, on like et on commente.",
