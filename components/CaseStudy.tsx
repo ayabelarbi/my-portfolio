@@ -24,7 +24,7 @@ export type CaseSlide = { image: string; caption: string; wide?: boolean };
  * slides shows a presentation slide ("II — Rewards").
  */
 export default function CaseStudy({
-  id, title, data, slides, link, className = "", demoBg,
+  id, title, data, slides, link, className = "", demoBg, cover,
 }: {
   id: string;
   title: string;
@@ -33,6 +33,8 @@ export default function CaseStudy({
   link?: [string, string];
   className?: string;
   demoBg: string;
+  /** Optional image (e.g. app icon) shown on presentation slides. */
+  cover?: string;
 }) {
   const [chapter, setChapter] = useState(0);
   const [step, setStep] = useState(0);
@@ -56,10 +58,12 @@ export default function CaseStudy({
           <div className="case2-stage">
             {screens.length > 0 ? (
               <>
+                <div className="case2-screens">
                 {screens.map((s, k) => (
                   <img key={s.image} src={s.image} alt={s.caption} className={`case2-shot ${s.wide ? "wide" : ""}`}
                     style={{ opacity: k === step ? 1 : 0, transform: `translateY(${k === step ? 0 : 10}px)` }} aria-hidden={k !== step} />
                 ))}
+                </div>
                 <div className="case2-steps">
                   <span className="case2-stepnum">{step + 1}/{screens.length}</span>
                   <span className="case2-steplabel">{screens[step]?.caption}</span>
@@ -70,7 +74,8 @@ export default function CaseStudy({
                 </div>
               </>
             ) : (
-              <div className="case2-slide" key={chapter}>
+              <div className={`case2-slide ${cover ? "has-cover" : ""}`} key={chapter}>
+                {cover && <img src={cover} alt="" className="case2-cover" />}
                 <span className="serif case2-roman">{ROMAN[chapter]}</span>
                 <span className="serif case2-slidetitle">{ch.title}</span>
                 <span className="case2-slideline">{ch.line}</span>
@@ -87,9 +92,17 @@ export default function CaseStudy({
         </div>
 
         <div className="case2-side">
-          <div className="case2-explain" key={chapter}>
-            <span className="case2-chip">{ROMAN[chapter]} — {ch.title}</span>
-            <p>{ch.detail}</p>
+          {/* Chapters live next to the demo they control: pick one, the demo on the left follows. */}
+          <div className="case2-chapters" role="tablist" aria-label={title}>
+            {data.chapters.map((c, k) => (
+              <button key={c.title} role="tab" aria-selected={k === chapter} className="case2-chapter" onClick={() => setChapter(k)}>
+                <span className="case2-chhead">
+                  <span className="serif case2-chroman">{ROMAN[k]}.</span>
+                  <span className="case2-chtext"><b>{c.title}</b><span>{c.line}</span></span>
+                </span>
+                {k === chapter && <span className="case2-chdetail">{c.detail}</span>}
+              </button>
+            ))}
           </div>
           <div className="case2-role">
             <div className="muted">{data.role}</div>
@@ -101,16 +114,6 @@ export default function CaseStudy({
             )}
           </div>
         </div>
-      </div>
-
-      <div className="case2-chapters" role="tablist" aria-label={title}>
-        {data.chapters.map((c, k) => (
-          <button key={c.title} role="tab" aria-selected={k === chapter} className="case2-chapter" onClick={() => setChapter(k)}>
-            <span className="serif case2-chroman">{ROMAN[k]}.</span>
-            <b>{c.title}.</b>
-            <span>{c.line}</span>
-          </button>
-        ))}
       </div>
     </section>
   );

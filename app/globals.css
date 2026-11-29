@@ -238,16 +238,17 @@ button { font-family: inherit; }
 .case2-tags { display: flex; flex-wrap: wrap; gap: 10px; font-size: 14px; color: var(--muted); }
 .case2-row { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr); gap: 16px; margin-top: 18px; }
 .case2-demo { position: relative; border-radius: 24px; overflow: hidden; min-height: 560px; display: flex; flex-direction: column; color: #fff; }
-.case2-stage { position: relative; flex: 1; margin: 18px 18px 0; border-radius: 18px; background: rgba(10, 8, 30, 0.35); backdrop-filter: blur(2px); display: flex; align-items: center; justify-content: center; overflow: hidden; min-height: 440px; }
 .case2-stage:has(.icon-shot) { background: rgba(255, 255, 255, 0.14); }
-.case2-shot { position: absolute; top: 24px; height: calc(100% - 96px); max-width: 80%; object-fit: contain; border-radius: 22px; box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45); transition: opacity 0.6s ease, transform 0.6s ease; }
-.case2-shot.wide { height: auto; width: 74%; top: 50%; transform: translateY(-60%) !important; }
-.case2-steps { position: absolute; left: 16px; right: 16px; bottom: 14px; display: flex; align-items: center; gap: 10px; padding: 8px 8px 8px 14px; border-radius: 14px; background: rgba(0, 0, 0, 0.45); font-size: 14px; }
+.case2-shot { position: absolute; top: 20px; height: calc(100% - 40px); max-width: 80%; object-fit: contain; border-radius: 22px; box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45); transition: opacity 0.6s ease, transform 0.6s ease; }
+.case2-shot.wide { height: auto; max-height: calc(100% - 40px); width: 78%; top: 50%; transform: translateY(-50%) !important; }
 .case2-stepnum { font-weight: 700; opacity: 0.8; }
 .case2-steplabel { flex: 1; }
 .case2-stepbtns { display: flex; gap: 6px; }
 .case2-stepbtns button { width: 36px; height: 36px; border-radius: 10px; border: none; background: rgba(255, 255, 255, 0.16); color: #fff; font-size: 20px; cursor: pointer; }
 .case2-slide { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; padding: 40px; width: 100%; animation: pop 0.5s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+.case2-cover { width: 120px; height: 120px; margin-bottom: 14px; filter: drop-shadow(0 16px 30px rgba(40, 28, 14, 0.4)); }
+.case2-slide.has-cover { color: #fff; }
+.case2-stage:has(.case2-cover) { background: rgba(255, 255, 255, 0.12); }
 .case2-roman { font-size: 120px; line-height: 0.8; opacity: 0.9; }
 .case2-slidetitle { font-size: 52px; line-height: 1; }
 .case2-slideline { font-size: 18px; opacity: 0.85; max-width: 420px; }
@@ -262,12 +263,6 @@ button { font-family: inherit; }
 .case2-role p { margin: 0; line-height: 1.55; }
 .case2-cta { align-self: flex-end; display: inline-flex; align-items: center; gap: 12px; padding: 6px 20px 6px 6px; border-radius: 999px; background: var(--ink); color: var(--page); text-decoration: none; font-weight: 600; font-size: 16px; }
 .case2-cta-icon { width: 40px; height: 40px; border-radius: 50%; background: var(--accent); color: var(--on-accent); display: flex; align-items: center; justify-content: center; }
-.case2-chapters { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
-.case2-chapter { text-align: left; display: flex; flex-direction: column; gap: 8px; padding: 22px; min-height: 180px; border-radius: 22px; border: none; background: var(--tile); color: var(--ink); cursor: pointer; font: inherit; font-size: 15px; line-height: 1.5; transition: transform 0.25s, box-shadow 0.25s; }
-.case2-chapter:hover { transform: translateY(-3px); }
-.case2-chapter[aria-selected="true"] { box-shadow: 0 0 0 2px var(--accent); }
-.case2-chroman { font-size: 34px; line-height: 1; color: var(--accent); margin-bottom: auto; }
-.case2-chapter b { font-size: 17px; }
 @media (max-width: 860px) {
   .case2 { padding: 20px 0 4px; }
   .case2.focus { padding: 18px 10px 10px; }
@@ -275,9 +270,8 @@ button { font-family: inherit; }
   .case2-demo { min-height: 500px; }
   .case2-stage { min-height: 400px; }
   .case2-roman { font-size: 90px; }
+  .case2-cover { width: 84px; height: 84px; }
   .case2-slidetitle { font-size: 38px; }
-  .case2-chapters { grid-template-columns: minmax(0, 1fr); }
-  .case2-chapter { min-height: 0; }
   .case2-explain { min-height: 0; padding: 22px; }
   .case2-explain p { font-size: 16px; }
 }
@@ -308,3 +302,25 @@ button { font-family: inherit; }
 .p-text.todo { opacity: 0.45; font-style: italic; }
 .p-where { color: inherit; text-decoration: underline; text-decoration-color: color-mix(in srgb, currentColor 35%, transparent); text-underline-offset: 3px; transition: color 0.2s; }
 .p-where:hover { color: var(--accent); text-decoration-color: var(--accent); }
+
+/* Case study v3: demo left, chapter list right */
+.case2-stage { position: relative; flex: 1; margin: 18px 18px 0; border-radius: 18px; background: rgba(10, 8, 30, 0.35); backdrop-filter: blur(2px); display: flex; flex-direction: column; align-items: stretch; justify-content: center; overflow: hidden; min-height: 460px; }
+.case2-screens { position: relative; flex: 1; display: flex; justify-content: center; min-height: 380px; }
+.case2-steps { display: flex; align-items: center; gap: 10px; margin: 0 12px 12px; padding: 8px 8px 8px 14px; border-radius: 14px; background: rgba(0, 0, 0, 0.45); font-size: 14px; }
+.case2-stage > .case2-slide { margin: auto 0; }
+.case2-chapters { display: flex; flex-direction: column; gap: 10px; }
+.case2-chapter { text-align: left; display: flex; flex-direction: column; gap: 12px; padding: 18px 20px; border-radius: 18px; border: none; background: var(--soft); color: var(--ink); cursor: pointer; font: inherit; font-size: 15px; line-height: 1.5; transition: background 0.3s, color 0.3s; }
+.case2-chapter:hover { background: color-mix(in srgb, var(--soft) 70%, var(--accent) 12%); }
+.case2-chapter[aria-selected="true"] { background: var(--strong); color: var(--strong-ink); cursor: default; }
+.case2-chhead { display: flex; align-items: baseline; gap: 14px; }
+.case2-chroman { font-size: 28px; line-height: 1; color: var(--accent); min-width: 42px; }
+.case2-chapter[aria-selected="true"] .case2-chroman { color: var(--strong-ink); opacity: 0.7; }
+.case2-chtext { display: flex; flex-direction: column; gap: 2px; }
+.case2-chtext b { font-size: 17px; }
+.case2-chtext span { opacity: 0.75; }
+.case2-chdetail { font-size: 16px; line-height: 1.55; padding-left: 56px; animation: pop 0.4s ease both; }
+@media (max-width: 860px) {
+  .case2-stage { min-height: 420px; }
+  .case2-screens { min-height: 340px; }
+  .case2-chdetail { padding-left: 0; font-size: 15px; }
+}
