@@ -7,11 +7,11 @@ import { useShell } from "./Shell";
 import Avatar from "./Avatar";
 import { Folder, IconArrow, IconGitHub, IconLinkedIn, IconMail, Img } from "./ui";
 
-type TileId = "hello" | "folders" | "contact" | "work" | "shipped" | "clock" | "skills" | "community" | "stickers";
+type TileId = "hello" | "folders" | "contact" | "work" | "projects" | "clock" | "skills" | "community" | "stickers";
 type SkillTab = "product" | "tech" | "ai";
 
 /** Default order of the bento. Reloading the page brings it back. */
-const BASE: TileId[] = ["hello", "folders", "contact", "work", "shipped", "clock", "skills", "community", "stickers"];
+const BASE: TileId[] = ["hello", "folders", "contact", "work", "projects", "clock", "skills", "community", "stickers"];
 
 /** w/h = desktop span (4 columns), mw/mh = mobile span (2 columns), back = card can flip. */
 const SPANS: Record<TileId, { w: number; h: number; mw: number; mh: number; back: boolean }> = {
@@ -19,7 +19,7 @@ const SPANS: Record<TileId, { w: number; h: number; mw: number; mh: number; back
   folders: { w: 1, h: 2, mw: 2, mh: 1, back: false },
   contact: { w: 1, h: 2, mw: 2, mh: 1, back: false },
   work: { w: 2, h: 2, mw: 2, mh: 2, back: false },
-  shipped: { w: 1, h: 1, mw: 1, mh: 1, back: true },
+  projects: { w: 1, h: 1, mw: 1, mh: 1, back: false },
   clock: { w: 1, h: 1, mw: 1, mh: 1, back: false },
   skills: { w: 2, h: 1, mw: 2, mh: 2, back: true },
   community: { w: 2, h: 1, mw: 2, mh: 2, back: true },
@@ -158,13 +158,14 @@ function Front({ id, c, onFlip }: { id: TileId; c: FaceCtx; onFlip: () => void }
           </div>
         </div>
       );
-    case "shipped":
+    case "projects":
       return (
-        <div className="face">
-          {flipLayer}
-          <div className="lab">{L.shipped}</div>
-          <div className="serif shipped-title accent">Samara Stories</div>
-          <div className="muted" style={{ fontSize: 14 }}>iOS · App Store</div>
+        <div className="face proj-face">
+          <Link className="tilelink" href="/projects" aria-label={`${L.projTile}: ${L.projTileSub}`} />
+          <span className="go-dot" aria-hidden="true"><IconArrow /></span>
+          <div className="lab">{L.projTile}</div>
+          <div className="serif proj-title accent">{L.projTileTitle}</div>
+          <div className="muted" style={{ fontSize: 14 }}>{L.projTileSub}</div>
         </div>
       );
     case "contact":
@@ -295,13 +296,6 @@ function Back({ id, L, onFlip }: { id: TileId; L: Dict; onFlip: () => void }) {
               <div key={k}><dt>{k}</dt><dd>{v}</dd></div>
             ))}
           </dl>
-        </>
-      )}
-      {id === "shipped" && (
-        <>
-          <div className="lab">Samara Stories</div>
-          <div style={{ marginTop: "auto", fontSize: 14, lineHeight: 1.4 }}>{L.samaraBack}</div>
-          <a href={LINKS.samaraAppStore} target="_blank" rel="noreferrer" style={{ fontSize: 14, fontWeight: 600, textDecoration: "none" }}>{L.appStore}</a>
         </>
       )}
       {id === "skills" && (

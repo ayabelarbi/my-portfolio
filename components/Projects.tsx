@@ -1,0 +1,54 @@
+"use client";
+
+import { useState } from "react";
+import Link from "next/link";
+import { PROJECTS, type ProjectKind } from "@/lib/content";
+import { useShell } from "./Shell";
+
+type Filter = "all" | ProjectKind;
+
+export default function Projects() {
+  const { L, lang } = useShell();
+  const [filter, setFilter] = useState<Filter>("all");
+  const filters: [Filter, string][] = [["all", L.pAll], ["hackathon", L.pHack], ["mvp", L.pMvp], ["side", L.pSide]];
+  const kindLabel: Record<ProjectKind, string> = { hackathon: L.pHack, mvp: L.pMvp, side: L.pSide };
+  const count = (f: Filter) => (f === "all" ? PROJECTS.length : PROJECTS.filter((p) => p.kind === f).length);
+  const shown = PROJECTS.filter((p) => filter === "all" || p.kind === filter);
+
+  return (
+    <>
+      <div className="sub-head">
+        <Link className="tb" style={{ background: "var(--soft)" }} href="/">{L.home}</Link>
+        <h1 className="serif" style={{ fontSize: 32, margin: 0, fontWeight: 400 }}>{L.projects} <span className="accent">· {PROJECTS.length}</span></h1>
+        <span className="muted" style={{ fontSize: 13 }}>{L.projYears}</span>
+      </div>
+      <div className="p-filters" role="group" aria-label={L.projects}>
+        {filters.map(([f, label]) => (
+          <button key={f} aria-pressed={filter === f} onClick={() => setFilter(f)}>{label}<span>{count(f)}</span></button>
+        ))}
+      </div>
+      <div className="sub-grid" key={filter}>
+        {shown.map((p, j) => {
+          const text = p.text[lang];
+          const meta = [p.where, p.year].filter(Boolean).join(" · ");
+          return (
+            <div key={p.id} className="sub p-card" style={{ animationDelay: `${j * 0.05}s` }}>
+              <div className="p-top">
+                <span className="lab">{kindLabel[p.kind]}</span>
+                {meta && <span className="muted" style={{ fontSize: 13 }}>{meta}</span>}
+              </div>
+              <span className="serif p-title">{p.title}</span>
+              {p.award && <span className="p-award">{p.award[lang]}</span>}
+              {p.tags && (
+                <span style={{ display: "flex", flexWrap: "wrap", gap: 6 }}>
+                  {p.tags.map((t) => <span key={t} className="chip">{t}</span>)}
+                </span>
+              )}
+              <p className={`p-text ${text ? "" : "todo"}`} style={{ margin: "auto 0 0" }}>{text || L.projTodo}</p>
+            </div>
+          );
+        })}
+      </div>
+    </>
+  );
+}

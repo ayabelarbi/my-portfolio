@@ -48,9 +48,15 @@ function Detail({ title, lab, text, cat, year, bg, link, visual }: {
         </div>
         {link && (
           <div className="case2-role">
-            <a className="case2-cta" href={link[0]} target="_blank" rel="noreferrer">
-              <span className="case2-cta-icon"><IconArrow /></span>{link[1].replace(" ↗", "")}
-            </a>
+            {link[0].startsWith("/") ? (
+              <Link className="case2-cta" href={link[0]}>
+                <span className="case2-cta-icon"><IconArrow /></span>{link[1]}
+              </Link>
+            ) : (
+              <a className="case2-cta" href={link[0]} target="_blank" rel="noreferrer">
+                <span className="case2-cta-icon"><IconArrow /></span>{link[1].replace(" ↗", "")}
+              </a>
+            )}
           </div>
         )}
       </div>
@@ -143,7 +149,7 @@ export function Experience() {
         )}
         {open === "freelance" && (
           <Detail title={L.freeTitle} lab={L.freeLab} text={L.freeText} cat={L.freeCat} year={yr("2021 – …")}
-            bg="linear-gradient(160deg, #1A1512 0%, #4A1E33 55%, #B23A64 100%)"
+            bg="linear-gradient(160deg, #1A1512 0%, #4A1E33 55%, #B23A64 100%)" link={["/projects", L.freeMore]}
             visual={<Presentation big="10+" line={L.freePres} />} />
         )}
       </div>

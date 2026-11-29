@@ -48,6 +48,41 @@ export const GNOSIS_FLOW: { image: string; wide?: boolean; en: string; fr: strin
 
 export type ExperienceId = "samara" | "gnosis" | "vebetter" | "dusa" | "freelance";
 
+export type ProjectKind = "hackathon" | "mvp" | "side";
+
+/** Hackathons, MVPs and side projects (/projects). Empty text → a placeholder is shown, fill it in. */
+export const PROJECTS: {
+  id: string; kind: ProjectKind; title: string; year: string;
+  award?: { en: string; fr: string }; where?: string;
+  text: { en: string; fr: string }; tags?: string[];
+}[] = [
+  { id: "ethdam", kind: "hackathon", title: "ETHDam", where: "Amsterdam", year: "2022", award: { en: "1st place", fr: "1re place" }, text: { en: "", fr: "" } },
+  { id: "womenhack", kind: "hackathon", title: "WomenHack", where: "Lisbon", year: "2023", award: { en: "2nd place", fr: "2e place" }, text: { en: "", fr: "" } },
+  { id: "ethbarcelona", kind: "hackathon", title: "ETHBarcelona", where: "Barcelona", year: "2024", award: { en: "Best use case", fr: "Meilleur cas d'usage" }, text: { en: "", fr: "" } },
+  { id: "ethparis", kind: "hackathon", title: "ETHParis", where: "Paris", year: "2024", award: { en: "Finalist", fr: "Finaliste" }, text: { en: "", fr: "" } },
+  { id: "buzz", kind: "hackathon", title: "Buzz", where: "ETHGlobal", year: "", text: { en: "", fr: "" } },
+  { id: "parity", kind: "hackathon", title: "Parity", where: "ETHGlobal", year: "", text: { en: "", fr: "" } },
+  {
+    id: "microassets", kind: "mvp", title: "Micro-asset aggregation", year: "", tags: ["Protocol", "Web app"],
+    text: {
+      en: "An aggregation protocol for micro-assets and its full web platform, from first idea to production in three months.",
+      fr: "Un protocole d'agrégation de micro-actifs et sa plateforme web complète, de l'idée à la production en trois mois.",
+    },
+  },
+  {
+    id: "blockchain-c", kind: "side", title: "A blockchain in C", where: "Sorbonne", year: "", tags: ["C"],
+    text: { en: "A blockchain written from scratch in C.", fr: "Une blockchain codée de zéro en C." },
+  },
+  {
+    id: "life", kind: "side", title: "Conway's Game of Life", where: "Sorbonne", year: "", tags: ["C"],
+    text: { en: "The classic cellular automaton, in C.", fr: "Le célèbre automate cellulaire, en C." },
+  },
+  {
+    id: "social", kind: "side", title: "A social network", where: "Sorbonne", year: "", tags: ["Web"],
+    text: { en: "", fr: "" },
+  },
+];
+
 export const T = {
   en: {
     hint: "Drag cards to rearrange",
@@ -65,7 +100,18 @@ export const T = {
     role: "Full-stack & product engineer",
     exp: "Experience",
     edu: "Education",
-    shipped: "Just shipped",
+    projTile: "Side projects",
+    projTileTitle: "4 awards",
+    projTileSub: "Hackathons · MVPs",
+    projects: "Projects",
+    projYears: "Hackathons, MVPs & side projects",
+    pAll: "All",
+    pHack: "Hackathons",
+    pMvp: "MVPs",
+    pSide: "Side projects",
+    projTodo: "[One line: what you built]",
+    freeMore: "Hackathons & MVPs",
+    appStore: "App Store ↗",
     meLab: "That's me",
     meSub: "Move your mouse",
     workA: "Selected",
@@ -97,8 +143,6 @@ export const T = {
       "Computer science & philosophy at Sorbonne, then a master's in fintech engineering at ESILV. I've mostly built in fintech and emerging tech like blockchain, but what drives me is impact. I'm mission-driven: the products I build are how I try to make a real difference in people's lives.",
     aboutPh: "",
     facts: [["Based in", "Paris · Remote"], ["Languages", "French · English"], ["Hobbies", "Hiking · Travel · Gym · Learning languages"], ["Experience", "4+ years"]] as [string, string][],
-    samaraBack: "Arabic reading & vocabulary app. Strategy, UX, code, App Store, growth — all me.",
-    appStore: "App Store ↗",
     vol: "Volunteering & talks",
     v1: "Lead, H.E.R DAO France",
     v2: "Co-founder, Kryptosphere Sorbonne",
@@ -167,7 +211,18 @@ export const T = {
     role: "Ingénieure full-stack & produit",
     exp: "Expériences",
     edu: "Formation",
-    shipped: "Tout juste lancé",
+    projTile: "Projets perso",
+    projTileTitle: "4 prix",
+    projTileSub: "Hackathons · MVP",
+    projects: "Projets",
+    projYears: "Hackathons, MVP & projets perso",
+    pAll: "Tout",
+    pHack: "Hackathons",
+    pMvp: "MVP",
+    pSide: "Projets perso",
+    projTodo: "[En une ligne : ce que tu as construit]",
+    freeMore: "Hackathons & MVP",
+    appStore: "App Store ↗",
     meLab: "C'est moi",
     meSub: "Bougez la souris",
     workA: "Projets",
@@ -199,8 +254,6 @@ export const T = {
       "Double licence informatique et philosophie à la Sorbonne, puis un master en ingénierie fintech à l'ESILV. J'ai surtout construit dans la fintech et les nouvelles technologies comme la blockchain, mais ce qui me guide, c'est l'impact. J'avance avec une mission : les produits que je construis sont ma façon d'améliorer concrètement la vie des gens.",
     aboutPh: "",
     facts: [["Basée à", "Paris · Remote"], ["Langues", "Français · Anglais"], ["Loisirs", "Randonnée · Voyages · Sport · Apprendre des langues"], ["Expérience", "4+ ans"]] as [string, string][],
-    samaraBack: "App de lecture et de vocabulaire arabe. Stratégie, UX, code, App Store, croissance — tout par moi.",
-    appStore: "App Store ↗",
     vol: "Bénévolat & talks",
     v1: "Lead, H.E.R DAO France",
     v2: "Cofondatrice, Kryptosphere Sorbonne",
