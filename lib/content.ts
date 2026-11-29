@@ -14,15 +14,14 @@ export const LINKS = {
   gnosis: "https://app.gnosis.io/welcome",
   dusa: "https://dusa.io/",
   vebetterdao: "https://governance.vebetterdao.org/",
-  kryptospherePost:
-    "https://www.linkedin.com/posts/aya-be_apr%C3%A8s-des-mois-dattente-de-pr%C3%A9paration-share-7176883028336484352-md-p/",
+  kryptospherePost: "https://www.linkedin.com/posts/aya-be_apr%C3%A8s-des-mois-dattente-de-pr%C3%A9paration-share-7176883028336484352-md-p/",
   sorbonne: "https://www.sorbonne-universite.fr/",
   cv: { en: "/cv/Aya_Belarbi_CV_EN.pdf", fr: "/cv/Aya_Belarbi_CV_FR.pdf" },
 };
 
 /** Images. Put files in /public and write their path, e.g. "/community.jpg". Empty = placeholder. */
 export const IMAGES = {
-  communityPhoto: "", // TODO: photo of the Bitcoin round table at Sorbonne
+  communityPhoto: "/work/kryptosphere-bitcoin.webp", // Bitcoin conference poster (Kryptosphere × Sorbonne)
   samaraScreenshot: "/work/samara-icon.webp", // Samara app icon (Experience page)
 };
 
@@ -174,8 +173,8 @@ export const T = {
     clockSub: "GMT+1 · quick replies",
     comm: "Community",
     commBadge: "Co-founder",
-    commTitle: "Bitcoin round table",
-    commSub: "Sorbonne Université · with Michel Khazzaka & Pierre Schweitzer",
+    commTitle: "Bitcoin conference",
+    commSub: "Sorbonne Université · March 2024 · with Michel Khazzaka & Pierre Schweitzer",
     commPhoto: "[Event photo]",
     skills: "Skills",
     tProduct: "Product",
@@ -301,8 +300,8 @@ export const T = {
     clockSub: "GMT+1 · réponse rapide",
     comm: "Communauté",
     commBadge: "Cofondatrice",
-    commTitle: "Table ronde Bitcoin",
-    commSub: "Sorbonne Université · avec Michel Khazzaka & Pierre Schweitzer",
+    commTitle: "Conférence Bitcoin",
+    commSub: "Sorbonne Université · mars 2024 · avec Michel Khazzaka & Pierre Schweitzer",
     commPhoto: "[Photo de l'événement]",
     skills: "Compétences",
     tProduct: "Produit",

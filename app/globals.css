@@ -83,6 +83,9 @@ button { font-family: inherit; }
 .flipzone { position: absolute; inset: 0; z-index: 1; border: none; background: transparent; padding: 0; margin: 0; cursor: pointer; border-radius: 22px; }
 .face > :not(.flipzone) { pointer-events: none; }
 .face :is(a, button):not(.flipzone) { pointer-events: auto; position: relative; z-index: 2; }
+/* The hidden side must not catch clicks (Chrome still hit-tests faces with backface-visibility: hidden). */
+.flip.flipped > .face:not(.back), .flip.flipped > .face:not(.back) *,
+.flip:not(.flipped) > .face.back, .flip:not(.flipped) > .face.back * { pointer-events: none !important; }
 .face a.tilelink { position: absolute !important; inset: 0; z-index: 1 !important; border-radius: 22px; }
 .work-go { position: absolute; top: 16px; right: 16px; z-index: 2; width: 40px; height: 40px; border-radius: 50%; background: rgba(255, 255, 255, 0.16); color: #fff; display: flex; align-items: center; justify-content: center; transition: transform 0.3s, background 0.3s; }
 .cell:hover .work-go { transform: rotate(45deg); background: var(--accent); }
@@ -337,3 +340,15 @@ button { font-family: inherit; }
 .case2-side { gap: 16px; }
 .case2-row.solo { grid-template-columns: minmax(0, 1fr); }
 .case2-meta .case2-cta.light { background: #fff; color: #14110f; align-self: center; }
+
+/* Community card: the event poster as a tilted flyer on the right */
+.comm-photo:has(img) { background: radial-gradient(120% 140% at 85% 30%, #2a2320 0%, #0f0c0b 70%); }
+.comm-photo img.cover { position: absolute; inset: auto; right: 7%; top: 10%; width: auto; height: 118%; aspect-ratio: 904 / 1280; object-fit: cover; border-radius: 10px; transform: rotate(5deg); box-shadow: 0 24px 50px rgba(0, 0, 0, 0.6); transition: transform 0.5s cubic-bezier(0.2, 0.7, 0.2, 1); }
+.cell:hover .comm-photo img.cover { transform: rotate(2deg) translateY(-6px); }
+.comm-photo:has(img) + .comm-shade { height: 100%; background: linear-gradient(90deg, rgba(15, 12, 11, 0.92) 0%, rgba(15, 12, 11, 0.7) 45%, rgba(15, 12, 11, 0) 70%); }
+.comm-photo:has(img) ~ .comm-text { right: 46%; }
+@media (max-width: 860px) {
+  .comm-photo img.cover { height: 70%; right: 6%; top: 6%; }
+  .comm-photo:has(img) + .comm-shade { background: linear-gradient(180deg, rgba(15, 12, 11, 0) 35%, rgba(15, 12, 11, 0.92) 75%); }
+  .comm-photo:has(img) ~ .comm-text { right: 16px; }
+}
