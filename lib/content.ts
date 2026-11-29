@@ -57,7 +57,15 @@ export const PROJECTS: {
   text: { en: string; fr: string }; tags?: string[];
   link?: { href: string; kind: "project" | "code" | "video" };
 }[] = [
-  { id: "ethdam", kind: "hackathon", title: "ETHDam", where: "Amsterdam", year: "2022", award: { en: "1st place", fr: "1re place" }, text: { en: "", fr: "" } },
+  {
+    id: "fuzionzk", kind: "hackathon", title: "Fuzion ZK", where: "ETHDam", year: "2023",
+    award: { en: "Best integration & use case", fr: "Meilleure intégration & use case" },
+    text: {
+      en: "Swap tokens at the best rate without exposing your data: 1inch Fusion meets Railgun's zero-knowledge privacy, gasless on Polygon.",
+      fr: "Échanger des tokens au meilleur prix sans exposer ses données : 1inch Fusion associé à la confidentialité zero-knowledge de Railgun, sans frais de gas sur Polygon.",
+    },
+    link: { href: "https://taikai.network/cryptocanal/hackathons/ethdam/projects/clhxbydpd114475401y9p5pw6ksx/idea", kind: "project" },
+  },
   {
     id: "buzz", kind: "hackathon", title: "Buzz", where: "ETHGlobal Brussels", year: "2024",
     award: { en: "2 sponsor prizes", fr: "2 prix partenaires" },
@@ -110,8 +118,11 @@ export const PROJECTS: {
     link: { href: "https://github.com/ayabelarbi/BlockchainElectronicVoting", kind: "code" },
   },
   {
-    id: "grinding-grans", kind: "side", title: "Grinding Grans", year: "",
-    text: { en: "", fr: "" },
+    id: "grinding-grans", kind: "side", title: "Grinding Grans", where: "17Mars", year: "2023", tags: ["Front-end", "NFT"],
+    text: {
+      en: "End-of-bachelor internship at the motion design agency 17Mars: I built the prototype designs of an art marketplace, including the purchase of digitised artworks as NFTs.",
+      fr: "Stage de fin de licence à l'agence de motion design 17Mars : intégration des maquettes d'une marketplace d'art, jusqu'à l'achat d'œuvres numérisées en NFT.",
+    },
     link: { href: "https://www.youtube.com/watch?v=-avpz00Oavc", kind: "video" },
   },
   {
@@ -138,11 +149,11 @@ export const T = {
     exp: "Experience",
     edu: "Education",
     projTile: "Side projects",
-    projTileTitle: "1st at ETHDam",
+    projTileTitle: "5 hackathons",
     pSee: "See the project ↗",
     pCode: "See the code ↗",
     pVideo: "Watch the video ↗",
-    projTileSub: "Hackathons · MVPs",
+    projTileSub: "Prizes · MVPs",
     projects: "Projects",
     projYears: "Hackathons, MVPs & side projects",
     pAll: "All",
@@ -227,7 +238,7 @@ export const T = {
     dusaLink: "dusa.io ↗",
     freeLab: "Freelance & hackathons · 2021 – now",
     freeTitle: "10+ apps in 48 h",
-    freeText: "Applied cryptography, blockchain infrastructure, data privacy. 4 awards, 1st at ETHDam.",
+    freeText: "Applied cryptography, blockchain infrastructure, data privacy. Prizes at ETHDam, ETHBarcelona, ETHGlobal and WomenHack.",
     esilv: "Master's in Computer Engineering, Fintech & Blockchain",
     esilvChips: ["Machine learning", "Distributed architectures", "Applied cryptography", "Security"],
     sorb: "Dual Bachelor's in Computer Science & Philosophy",
@@ -252,11 +263,11 @@ export const T = {
     exp: "Expériences",
     edu: "Formation",
     projTile: "Projets perso",
-    projTileTitle: "1re à ETHDam",
+    projTileTitle: "5 hackathons",
     pSee: "Voir le projet ↗",
     pCode: "Voir le code ↗",
     pVideo: "Voir la vidéo ↗",
-    projTileSub: "Hackathons · MVP",
+    projTileSub: "Prix · MVP",
     projects: "Projets",
     projYears: "Hackathons, MVP & projets perso",
     pAll: "Tout",
@@ -341,7 +352,7 @@ export const T = {
     dusaLink: "dusa.io ↗",
     freeLab: "Freelance & hackathons · 2021 – auj.",
     freeTitle: "10+ apps en 48 h",
-    freeText: "Cryptographie appliquée, infrastructure blockchain, confidentialité des données. 4 prix, 1re à ETHDam.",
+    freeText: "Cryptographie appliquée, infrastructure blockchain, confidentialité des données. Primée à ETHDam, ETHBarcelona, ETHGlobal et WomenHack.",
     esilv: "Master Ingénierie informatique, Fintech & Blockchain",
     esilvChips: ["Machine learning", "Architectures distribuées", "Cryptographie appliquée", "Sécurité"],
     sorb: "Double licence Informatique & Philosophie",
