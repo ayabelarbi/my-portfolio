@@ -5,6 +5,7 @@ import Link from "next/link";
 import { GNOSIS_FLOW, IMAGES, LINKS, type Dict, type ExperienceId } from "@/lib/content";
 import { useShell } from "./Shell";
 import { Img } from "./ui";
+import CaseStudy from "./CaseStudy";
 
 /** Highlights the card whose id is in the URL hash (/experience#gnosis). */
 function useFocus() {
@@ -54,30 +55,15 @@ export function Experience() {
             <a href={LINKS.samaraAppStore} target="_blank" rel="noreferrer" className="sub-link">{L.appStore}</a>
           </div>
         </div>
-        <div id="gnosis" className={`sub case${f("gnosis")}`}>
-          <div className="case-head">
-            <div style={{ display: "flex", flexDirection: "column", gap: 10, maxWidth: 560 }}>
-              <span className="lab">{L.gnoLab}</span>
-              <span className="serif" style={{ fontSize: 44, lineHeight: 1 }}>Gnosis App</span>
-              <span style={{ fontSize: 15, lineHeight: 1.55 }}>{L.gnoText}</span>
-            </div>
-            <a href={LINKS.gnosis} target="_blank" rel="noreferrer" className="sub-link" style={{ marginTop: 0 }}>{L.gnoLink}</a>
-          </div>
-          <div className="case-hi">
-            {L.gnoHi.map(([t, d], k) => (
-              <div key={t}><span className="case-num">0{k + 1}</span><b>{t}</b><span>{d}</span></div>
-            ))}
-          </div>
-          <div className="lab" style={{ marginTop: 6 }}>{L.gnoFlow}</div>
-          <ol className="case-flow">
-            {GNOSIS_FLOW.map((step, k) => (
-              <li key={step.image} className={step.wide ? "wide" : ""}>
-                <img src={step.image} alt={step[lang]} loading="lazy" />
-                <span><b>{k + 1}</b> {step[lang]}</span>
-              </li>
-            ))}
-          </ol>
-        </div>
+        <CaseStudy
+          id="gnosis"
+          className={`sub-case${f("gnosis")}`}
+          title="Gnosis App"
+          data={L.gnoCase}
+          slides={{ 0: GNOSIS_FLOW.map((g) => ({ image: g.image, caption: g[lang], wide: g.wide })) }}
+          link={[LINKS.gnosis, L.gnoLink]}
+          demoBg="linear-gradient(160deg, #14105A 0%, #3A2BB8 45%, #FF6A2B 100%)"
+        />
         {items.map((it, j) => (
           <div key={it.id} id={it.id} className={`sub${f(it.id)}`} style={{ animationDelay: `${0.08 + j * 0.06}s` }}>
             <span className="lab">{it.lab}</span>
