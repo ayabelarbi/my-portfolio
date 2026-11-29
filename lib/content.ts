@@ -221,7 +221,7 @@ export const T = {
       tags: ["#iOS", "#MobileApp", "#GEO/SEO", "#ReactNative", "#Supabase"],
       category: "EdTech · iOS app",
       year: "Year: 2026",
-      role: "Role: Founder & product engineer · 2026",
+      role: "Role: Founder & product engineer",
       roleText: "Built and launched alone: strategy, UX, engineering, App Store, growth.",
       chapters: [
         { title: "Onboarding", line: "From download to the first story in a few taps.", detail: "A short onboarding that sets the learner's level and gets them reading their first story right away." },
@@ -234,7 +234,7 @@ export const T = {
       tags: ["#Fintech", "#Web3", "#SvelteKit"],
       category: "Fintech · Mobile app",
       year: "Year: 2026",
-      role: "Role: Frontend & product engineer · Jan – Jul 2026",
+      role: "Role: Frontend & product engineer",
       roleText: "I worked hand in hand with product and engineering, from the flow to the shipped component — SvelteKit 2, Svelte 5 and the Circles SDK.",
       chapters: [
         { title: "Invitation system", line: "A new way to invite friends, end to end.", detail: "Front-end integration of the new invite mechanism: create an invite, confirm it with a passkey, share the link, track who joined. The stake: 3,000+ active users moving from the old invitation system to the new one." },
@@ -252,7 +252,7 @@ export const T = {
     dusaLink: "dusa.io ↗",
     freeLab: "Freelance & hackathons · 2021 – now",
     freeTitle: "10+ apps in 48 h",
-    freeText: "Applied cryptography, blockchain infrastructure, data privacy. Prizes at ETHDam, ETHBarcelona, ETHGlobal and WomenHack.",
+    freeText: "Blockchain, cryptography and data privacy. Prizes at ETHDam, ETHBarcelona, ETHGlobal and WomenHack.",
     esilv: "Master's in Computer Engineering, Fintech & Blockchain",
     esilvChips: ["Machine learning", "Distributed architectures", "Applied cryptography", "Security"],
     sorb: "Dual Bachelor's in Computer Science & Philosophy",
@@ -348,7 +348,7 @@ export const T = {
       tags: ["#iOS", "#MobileApp", "#GEO/SEO", "#ReactNative", "#Supabase"],
       category: "EdTech · App iOS",
       year: "Année : 2026",
-      role: "Rôle : fondatrice & ingénieure produit · 2026",
+      role: "Rôle : fondatrice & ingénieure produit",
       roleText: "Conçue et lancée seule : stratégie, UX, développement, App Store, croissance.",
       chapters: [
         { title: "Onboarding", line: "Du téléchargement à la première histoire en quelques gestes.", detail: "Un onboarding court qui cale le niveau de l'apprenant et le fait lire sa première histoire tout de suite." },
@@ -361,7 +361,7 @@ export const T = {
       tags: ["#Fintech", "#Web3", "#SvelteKit"],
       category: "Fintech · App mobile",
       year: "Année : 2026",
-      role: "Rôle : ingénieure frontend & produit · janv. – juil. 2026",
+      role: "Rôle : ingénieure frontend & produit",
       roleText: "J'ai travaillé main dans la main avec le produit et l'ingénierie, du parcours au composant livré — SvelteKit 2, Svelte 5 et le SDK Circles.",
       chapters: [
         { title: "Système d'invitation", line: "Une nouvelle façon d'inviter ses proches, de bout en bout.", detail: "Intégration front du nouveau mécanisme d'invitation : créer une invitation, la confirmer avec une passkey, partager le lien, suivre qui a rejoint. L'enjeu : plus de 3 000 utilisateurs actifs à migrer de l'ancien système d'invitation vers le nouveau." },
@@ -379,7 +379,7 @@ export const T = {
     dusaLink: "dusa.io ↗",
     freeLab: "Freelance & hackathons · 2021 – auj.",
     freeTitle: "10+ apps en 48 h",
-    freeText: "Cryptographie appliquée, infrastructure blockchain, confidentialité des données. Primée à ETHDam, ETHBarcelona, ETHGlobal et WomenHack.",
+    freeText: "Blockchain, cryptographie et confidentialité. Primée à ETHDam, ETHBarcelona, ETHGlobal et WomenHack.",
     esilv: "Master Ingénierie informatique, Fintech & Blockchain",
     esilvChips: ["Machine learning", "Architectures distribuées", "Cryptographie appliquée", "Sécurité"],
     sorb: "Double licence Informatique & Philosophie",

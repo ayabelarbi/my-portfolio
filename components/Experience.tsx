@@ -28,39 +28,38 @@ function useOpenTab(): [ExperienceId, (id: ExperienceId) => void] {
   return [open, select];
 }
 
-/** Simple detail panel (demo left, explanation right) for experiences without a full case study. */
-function Detail({ title, lab, text, cat, year, bg, link, visual }: {
-  title: string; lab: string; text: string; cat: string; year: string; bg: string; link?: [string, string]; visual: React.ReactNode;
+/** Simple panel for experiences without a full case study: same frame and size as CaseStudy. */
+function Detail({ title, lab, text, cat, bg, link, visual }: {
+  title: string; lab: string; text: string; cat: string; bg: string; link?: [string, string]; visual: React.ReactNode;
 }) {
+  const role = lab.split(" · ")[0];
   return (
-    <div className="case2-row" style={{ marginTop: 0 }}>
-      <div className="case2-demo" style={{ background: bg }}>
-        <div className="case2-stage">{visual}</div>
-        <div className="case2-meta">
-          <div><div className="case2-title">{title}</div><div className="case2-cat">{cat}</div></div>
-          <div className="case2-cat">{year}</div>
-        </div>
+    <section className="case2 in-tab">
+      <div className="case2-top">
+        <h2 className="case2-headline">{text}</h2>
+        <div className="case2-tags"><span>{cat}</span></div>
       </div>
-      <div className="case2-side">
-        <div className="case2-explain">
-          <span className="case2-chip">{lab}</span>
-          <p>{text}</p>
-        </div>
-        {link && (
-          <div className="case2-role">
-            {link[0].startsWith("/") ? (
-              <Link className="case2-cta" href={link[0]}>
+      <div className="case2-row solo">
+        <div className="case2-demo" style={{ background: bg }}>
+          <div className="case2-stage">{visual}</div>
+          <div className="case2-meta">
+            <div>
+              <div className="case2-title">{title}</div>
+              <div className="case2-cat">{role}</div>
+            </div>
+            {link && (link[0].startsWith("/") ? (
+              <Link className="case2-cta light" href={link[0]}>
                 <span className="case2-cta-icon"><IconArrow /></span>{link[1]}
               </Link>
             ) : (
-              <a className="case2-cta" href={link[0]} target="_blank" rel="noreferrer">
+              <a className="case2-cta light" href={link[0]} target="_blank" rel="noreferrer">
                 <span className="case2-cta-icon"><IconArrow /></span>{link[1].replace(" ↗", "")}
               </a>
-            )}
+            ))}
           </div>
-        )}
+        </div>
       </div>
-    </div>
+    </section>
   );
 }
 
@@ -100,7 +99,6 @@ export function Experience() {
     const bar = el?.parentElement;
     if (el && bar && bar.scrollWidth > bar.clientWidth) bar.scrollTo({ left: el.offsetLeft - bar.offsetLeft - 4, behavior: "smooth" });
   }, [open]);
-  const yr = (y: string) => `${L.yearLab} : ${y}`.replace(" : ", lang === "fr" ? " : " : ": ");
 
   return (
     <>
@@ -143,17 +141,17 @@ export function Experience() {
           />
         )}
         {open === "vebetter" && (
-          <Detail title="VeBetterDAO" lab={L.veLab} text={L.veText} cat={L.veCat} year={yr("2024–25")}
+          <Detail title="VeBetterDAO" lab={L.veLab} text={L.veText} cat={L.veCat}
             bg="linear-gradient(160deg, #0B2A1C 0%, #145C3A 55%, #3FAE6A 100%)" link={[LINKS.vebetterdao, L.veLink]}
             visual={<Presentation big="5M" line={L.vePres} />} />
         )}
         {open === "dusa" && (
-          <Detail title="Dusa Labs" lab={L.dusaLab} text={L.dusaText} cat={L.dusaCat} year={yr("2023–24")}
+          <Detail title="Dusa Labs" lab={L.dusaLab} text={L.dusaText} cat={L.dusaCat}
             bg="linear-gradient(160deg, #120C26 0%, #2E1F66 55%, #6B4BD8 100%)" link={[LINKS.dusa, L.dusaLink]}
             visual={<Presentation big="DeFi" line={L.dusaPres} />} />
         )}
         {open === "freelance" && (
-          <Detail title={L.freeTitle} lab={L.freeLab} text={L.freeText} cat={L.freeCat} year={yr("2021 – …")}
+          <Detail title="Freelance" lab={L.freeLab} text={L.freeText} cat={L.freeCat}
             bg="linear-gradient(160deg, #1A1512 0%, #4A1E33 55%, #B23A64 100%)" link={["/projects", L.freeMore]}
             visual={<Presentation big="10+" line={L.freePres} />} />
         )}

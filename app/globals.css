@@ -324,3 +324,16 @@ button { font-family: inherit; }
   .case2-screens { min-height: 340px; }
   .case2-chdetail { padding-left: 0; font-size: 15px; }
 }
+
+/* Same frame for every experience: the block keeps its size across tabs and chapters */
+.case2-top { display: flex; flex-direction: column; justify-content: flex-start; gap: 14px; }
+@media (min-width: 861px) { .case2-top { min-height: 138px; } .case2-top .case2-headline { min-height: 2.3em; max-width: 1140px; } }
+@media (min-width: 861px) {
+  .case2-row { height: 660px; }
+  .case2-demo { min-height: 0; }
+  .case2-side { overflow: auto; }
+}
+.case2-side .case2-chapter { padding: 16px 18px; }
+.case2-side { gap: 16px; }
+.case2-row.solo { grid-template-columns: minmax(0, 1fr); }
+.case2-meta .case2-cta.light { background: #fff; color: #14110f; align-self: center; }

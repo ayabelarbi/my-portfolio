@@ -50,8 +50,10 @@ export default function CaseStudy({
 
   return (
     <section id={id} className={`case2 ${className}`} aria-label={title}>
-      <h2 className="case2-headline">{data.headline}</h2>
-      <div className="case2-tags">{data.tags.map((t) => <span key={t}>{t}</span>)}</div>
+      <div className="case2-top">
+        <h2 className="case2-headline">{data.headline}</h2>
+        <div className="case2-tags">{data.tags.map((t) => <span key={t}>{t}</span>)}</div>
+      </div>
 
       <div className="case2-row">
         <div className="case2-demo" style={{ background: demoBg }}>
@@ -87,7 +89,6 @@ export default function CaseStudy({
               <div className="case2-title">{title}</div>
               <div className="case2-cat">{data.category}</div>
             </div>
-            <div className="case2-cat">{data.year}</div>
           </div>
         </div>
 
