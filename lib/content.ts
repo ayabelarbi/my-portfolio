@@ -55,27 +55,64 @@ export const PROJECTS: {
   id: string; kind: ProjectKind; title: string; year: string;
   award?: { en: string; fr: string }; where?: string;
   text: { en: string; fr: string }; tags?: string[];
+  link?: { href: string; kind: "project" | "code" | "video" };
 }[] = [
   { id: "ethdam", kind: "hackathon", title: "ETHDam", where: "Amsterdam", year: "2022", award: { en: "1st place", fr: "1re place" }, text: { en: "", fr: "" } },
-  { id: "womenhack", kind: "hackathon", title: "WomenHack", where: "Lisbon", year: "2023", award: { en: "2nd place", fr: "2e place" }, text: { en: "", fr: "" } },
-  { id: "ethbarcelona", kind: "hackathon", title: "ETHBarcelona", where: "Barcelona", year: "2024", award: { en: "Best use case", fr: "Meilleur cas d'usage" }, text: { en: "", fr: "" } },
-  { id: "ethparis", kind: "hackathon", title: "ETHParis", where: "Paris", year: "2024", award: { en: "Finalist", fr: "Finaliste" }, text: { en: "", fr: "" } },
-  { id: "buzz", kind: "hackathon", title: "Buzz", where: "ETHGlobal", year: "", text: { en: "", fr: "" } },
-  { id: "parity", kind: "hackathon", title: "Parity", where: "ETHGlobal", year: "", text: { en: "", fr: "" } },
   {
-    id: "microassets", kind: "mvp", title: "Micro-asset aggregation", year: "", tags: ["Protocol", "Web app"],
+    id: "buzz", kind: "hackathon", title: "Buzz", where: "ETHGlobal Brussels", year: "2024",
+    award: { en: "2 sponsor prizes", fr: "2 prix partenaires" },
     text: {
-      en: "An aggregation protocol for micro-assets and its full web platform, from first idea to production in three months.",
-      fr: "Un protocole d'agrégation de micro-actifs et sa plateforme web complète, de l'idée à la production en trois mois.",
+      en: "A reputation score for DeFi wallets. Real users earn NFTs as they level up from DeFi Explorer to DeFi Degen; bots and fake wallets get flagged.",
+      fr: "Un score de réputation pour les wallets DeFi. Les vrais utilisateurs gagnent des NFT en passant de DeFi Explorer à DeFi Degen ; les bots et faux wallets sont repérés.",
+    },
+    link: { href: "https://ethglobal.com/showcase/buzz-kvzt0", kind: "project" },
+  },
+  {
+    id: "parity", kind: "hackathon", title: "Parity", where: "ETHGlobal Paris", year: "2023",
+    award: { en: "Finalist · UMA prize", fr: "Finaliste · prix UMA" },
+    text: {
+      en: "Glassdoor, but decentralised and truly private: check salaries and review employers anonymously, thanks to zero-knowledge proofs.",
+      fr: "Un Glassdoor décentralisé et vraiment privé : comparer les salaires et noter les employeurs en restant anonyme, grâce aux preuves à divulgation nulle.",
+    },
+    link: { href: "https://ethglobal.com/showcase/parity-b6mkg", kind: "project" },
+  },
+  {
+    id: "atomik", kind: "hackathon", title: "AtomiK", where: "ETHBarcelona", year: "2023",
+    award: { en: "Best Privacy ZK project", fr: "Meilleur projet Privacy ZK" },
+    text: {
+      en: "A decentralised exchange that uses privacy tech to swap assets safely between two blockchains.",
+      fr: "Un exchange décentralisé qui utilise des technologies de confidentialité pour échanger des actifs entre deux blockchains, en toute sécurité.",
+    },
+    link: { href: "https://devfolio.co/projects/atomik-6808", kind: "project" },
+  },
+  {
+    id: "nftlife", kind: "hackathon", title: "NFT Life", where: "WomenHack Lisbon", year: "2022",
+    award: { en: "2nd place", fr: "2e place" },
+    text: {
+      en: "A marketplace where hackathon code is bought and sold as NFTs, so builders keep ownership of their work.",
+      fr: "Une marketplace où le code de hackathon s'achète et se vend sous forme de NFT, pour que les builders restent propriétaires de leur travail.",
+    },
+    link: { href: "https://taikai.network/womenhack/hackathons/womenhack-lisbon/projects/cl9wwwmhn153231801vmoag60mib/idea", kind: "project" },
+  },
+  {
+    id: "cleanswap", kind: "mvp", title: "Cleanswap", year: "", tags: ["Fintech", "Web app"],
+    text: {
+      en: "One wallet for all your currencies: Cleanswap gathers the money you hold in different currencies in one place. From idea to production in three months.",
+      fr: "Un seul portefeuille pour toutes vos devises : Cleanswap rassemble l'argent que vous avez dans différentes monnaies au même endroit. De l'idée à la production en trois mois.",
     },
   },
   {
-    id: "blockchain-c", kind: "side", title: "A blockchain in C", where: "Sorbonne", year: "", tags: ["C"],
-    text: { en: "A blockchain written from scratch in C.", fr: "Une blockchain codée de zéro en C." },
+    id: "blockchain-c", kind: "side", title: "Blockchain voting", where: "Sorbonne", year: "2020", tags: ["C", "Proof of Work"],
+    text: {
+      en: "A proof-of-work blockchain written from scratch in C, to run electronic votes.",
+      fr: "Une blockchain en proof of work codée de zéro en C, pour organiser des votes électroniques.",
+    },
+    link: { href: "https://github.com/ayabelarbi/BlockchainElectronicVoting", kind: "code" },
   },
   {
-    id: "life", kind: "side", title: "Conway's Game of Life", where: "Sorbonne", year: "", tags: ["C"],
-    text: { en: "The classic cellular automaton, in C.", fr: "Le célèbre automate cellulaire, en C." },
+    id: "grinding-grans", kind: "side", title: "Grinding Grans", year: "",
+    text: { en: "", fr: "" },
+    link: { href: "https://www.youtube.com/watch?v=-avpz00Oavc", kind: "video" },
   },
   {
     id: "social", kind: "side", title: "A social network", where: "Sorbonne", year: "", tags: ["Web"],
@@ -101,7 +138,10 @@ export const T = {
     exp: "Experience",
     edu: "Education",
     projTile: "Side projects",
-    projTileTitle: "4 awards",
+    projTileTitle: "1st at ETHDam",
+    pSee: "See the project ↗",
+    pCode: "See the code ↗",
+    pVideo: "Watch the video ↗",
     projTileSub: "Hackathons · MVPs",
     projects: "Projects",
     projYears: "Hackathons, MVPs & side projects",
@@ -212,7 +252,10 @@ export const T = {
     exp: "Expériences",
     edu: "Formation",
     projTile: "Projets perso",
-    projTileTitle: "4 prix",
+    projTileTitle: "1re à ETHDam",
+    pSee: "Voir le projet ↗",
+    pCode: "Voir le code ↗",
+    pVideo: "Voir la vidéo ↗",
     projTileSub: "Hackathons · MVP",
     projects: "Projets",
     projYears: "Hackathons, MVP & projets perso",

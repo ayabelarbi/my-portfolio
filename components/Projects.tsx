@@ -45,6 +45,11 @@ export default function Projects() {
                 </span>
               )}
               <p className={`p-text ${text ? "" : "todo"}`} style={{ margin: "auto 0 0" }}>{text || L.projTodo}</p>
+              {p.link && (
+                <a className="sub-link" style={{ marginTop: 0 }} href={p.link.href} target="_blank" rel="noreferrer">
+                  {p.link.kind === "code" ? L.pCode : p.link.kind === "video" ? L.pVideo : L.pSee}
+                </a>
+              )}
             </div>
           );
         })}
