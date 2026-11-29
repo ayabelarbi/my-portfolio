@@ -101,8 +101,8 @@ export const PROJECTS: {
     id: "nftlife", date: "2022-10-01", kind: "hackathon", title: "NFT Life", where: "WomenHack Lisbon", year: "2022",
     award: { en: "2nd place", fr: "2e place" },
     text: {
-      en: "A marketplace where hackathon code is bought and sold as NFTs, so builders keep ownership of their work.",
-      fr: "Une marketplace où le code de hackathon s'achète et se vend sous forme de NFT, pour que les builders restent propriétaires de leur travail.",
+      en: "A marketplace for hackathon code, traded as NFTs, where intellectual property stays open source.",
+      fr: "Une marketplace de code de hackathon, échangé sous forme de NFT, où la propriété intellectuelle reste open source.",
     },
     link: { href: "https://taikai.network/womenhack/hackathons/womenhack-lisbon/projects/cl9wwwmhn153231801vmoag60mib/idea", kind: "project" },
   },
