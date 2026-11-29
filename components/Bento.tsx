@@ -310,8 +310,8 @@ function Back({ id, L, onFlip }: { id: TileId; L: Dict; onFlip: () => void }) {
           <div className="vol-grid">
             <span>{L.v1} <span style={{ opacity: 0.7 }}>· 2022–24</span></span>
             <span>{L.v2} <span style={{ opacity: 0.7 }}>· 2024</span></span>
-            <span>{L.v3} <span style={{ opacity: 0.7 }}>· 2022</span></span>
-            <span>{L.v4} <span style={{ opacity: 0.7 }}>· {L.year}</span></span>
+            <a className="vol-link" href={LINKS.refugeePost} target="_blank" rel="noreferrer">{L.v3} <span style={{ opacity: 0.7, whiteSpace: "nowrap" }}>· 2022 ↗</span></a>
+            <span>{L.v4} <span style={{ opacity: 0.7 }}>· 2021</span></span>
           </div>
           <a href={LINKS.kryptospherePost} target="_blank" rel="noreferrer" style={{ fontSize: 13, fontWeight: 600, textDecoration: "none" }}>{L.post}</a>
         </>

@@ -352,3 +352,5 @@ button { font-family: inherit; }
   .comm-photo:has(img) + .comm-shade { background: linear-gradient(180deg, rgba(15, 12, 11, 0) 35%, rgba(15, 12, 11, 0.92) 75%); }
   .comm-photo:has(img) ~ .comm-text { right: 16px; }
 }
+.vol-link { font-size: inherit; color: inherit; text-decoration: underline; text-decoration-color: rgba(255, 255, 255, 0.35); text-underline-offset: 3px; }
+.vol-link:hover { text-decoration-color: currentColor; }
