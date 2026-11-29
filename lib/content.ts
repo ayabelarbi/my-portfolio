@@ -11,6 +11,8 @@ export const LINKS = {
   linkedin: "https://www.linkedin.com/in/aya-belarbi/",
   github: "https://github.com/ayabelarbi",
   samaraAppStore: "https://apps.apple.com/ci/app/samara-stories-lire-larabe/id6798348257",
+  gnosis: "https://app.gnosis.io/welcome",
+  dusa: "https://dusa.io/",
   vebetterdao: "https://governance.vebetterdao.org/",
   kryptospherePost:
     "https://www.linkedin.com/posts/aya-be_apr%C3%A8s-des-mois-dattente-de-pr%C3%A9paration-share-7176883028336484352-md-p/",
@@ -31,9 +33,17 @@ export const IMAGES = {
  */
 export const SLIDES: { id: ExperienceId; label: string; caption: string; bg: string; image?: string; phone?: boolean }[] = [
   { id: "samara", label: "Samara Stories — welcome screen", caption: "SAMARA STORIES · iOS · 2026", bg: "#06080F", image: "/work/samara-welcome.webp", phone: true },
-  { id: "gnosis", label: "Gnosis App — onboarding", caption: "GNOSIS APP · FINTECH · 2026", bg: "#13302A" },
+  { id: "gnosis", label: "Gnosis App — invite a friend", caption: "GNOSIS APP · FINTECH · 2026", bg: "#F6F1EC", image: "/work/gnosis-invites.webp", phone: true },
   { id: "vebetter", label: "VeBetterDAO — marketplace", caption: "VEBETTERDAO · WEB3 · 2024–25", bg: "#1C3320" },
   { id: "dusa", label: "Dusa Labs — trading", caption: "DUSA LABS · DEFI · 2023–24", bg: "#251D3A" },
+];
+
+/** Gnosis case study: the invitation flow, one screen per step (shown on /experience). */
+export const GNOSIS_FLOW: { image: string; wide?: boolean; en: string; fr: string }[] = [
+  { image: "/work/gnosis-invites.webp", en: "Track open & accepted invites", fr: "Suivre ses invitations" },
+  { image: "/work/gnosis-create-invite.webp", en: "Create an invite", fr: "Créer une invitation" },
+  { image: "/work/gnosis-passkey.webp", en: "Confirm with a passkey", fr: "Confirmer avec une passkey" },
+  { image: "/work/gnosis-share.webp", wide: true, en: "Share the link", fr: "Partager le lien" },
 ];
 
 export type ExperienceId = "samara" | "gnosis" | "vebetter" | "dusa" | "freelance";
@@ -100,13 +110,20 @@ export const T = {
     samLab: "Founder & product engineer · iOS · 2026",
     samLong: "Arabic reading & vocabulary app. Built and launched alone: strategy, UX, engineering, App Store, growth.",
     gnoLab: "Frontend & product engineer · Jan – Jul 2026",
-    gnoText: "Shipped user-facing features for a fintech mobile app: onboarding, referral and gamification flows, built with SvelteKit 2 / Svelte 5 and the Circles SDK.",
-    gnoLast: "Last months: key components to lift card-issuance conversion.",
+    gnoText: "A money app built on the Circles protocol: create your own money, join communities, spend with a Visa card. I worked across several product areas.",
+    gnoHi: [
+      ["Invitation system", "Front-end integration of the new invite mechanism — with 3,000+ active users migrated from the old system."],
+      ["Rewards", "Integrated a new money protocol: gCRC rewards that work like cashback."],
+      ["Card conversion", "Paired with product to raise the conversion of users into card holders."],
+    ] as [string, string][],
+    gnoFlow: "The invitation flow I built",
+    gnoLink: "Gnosis App ↗",
     veLab: "Full-stack & blockchain engineer · 2024–25",
     veText: "Interfaces for 5M cumulative users, a secure backend for staged grant payments, 98% test coverage.",
     veLink: "VeBetterDAO ↗",
     dusaLab: "Full-stack & blockchain engineer · 2023–24",
     dusaText: "Trading interfaces and engagement features for a decentralised exchange, DeFiLlama integration, user docs.",
+    dusaLink: "dusa.io ↗",
     freeLab: "Freelance & hackathons · 2021 – now",
     freeTitle: "10+ apps in 48 h",
     freeText: "Applied cryptography, blockchain infrastructure, data privacy. 4 awards, 1st at ETHDam.",
@@ -178,13 +195,20 @@ export const T = {
     samLab: "Fondatrice & ingénieure produit · iOS · 2026",
     samLong: "App de lecture et de vocabulaire arabe. Conçue et lancée seule : stratégie, UX, développement, App Store, croissance.",
     gnoLab: "Ingénieure frontend & produit · janv. – juil. 2026",
-    gnoText: "Fonctionnalités livrées sur une app mobile fintech : parcours d'onboarding, de parrainage et de gamification, en SvelteKit 2 / Svelte 5 avec le SDK Circles.",
-    gnoLast: "Derniers mois : composants clés pour améliorer la conversion à l'émission de carte.",
+    gnoText: "Une app de paiement sur le protocole Circles : créer sa propre monnaie, rejoindre des communautés, payer avec une carte Visa. J'ai travaillé sur plusieurs chantiers produit.",
+    gnoHi: [
+      ["Système d'invitation", "Intégration front du nouveau mécanisme d'invitation — avec plus de 3 000 utilisateurs actifs migrés depuis l'ancien système."],
+      ["Récompenses", "Intégration d'un nouveau protocole monétaire : des récompenses en gCRC, sur le principe du cashback."],
+      ["Conversion carte", "En binôme avec le produit pour augmenter la conversion des utilisateurs en détenteurs de carte."],
+    ] as [string, string][],
+    gnoFlow: "Le parcours d'invitation que j'ai construit",
+    gnoLink: "Gnosis App ↗",
     veLab: "Ingénieure full-stack & blockchain · 2024–25",
     veText: "Interfaces pour 5M d'utilisateurs cumulés, backend sécurisé pour des paiements de subventions par étapes, 98 % de couverture de tests.",
     veLink: "VeBetterDAO ↗",
     dusaLab: "Ingénieure full-stack & blockchain · 2023–24",
     dusaText: "Interfaces de trading et fonctionnalités d'engagement pour un exchange décentralisé, intégration DeFiLlama, documentation utilisateur.",
+    dusaLink: "dusa.io ↗",
     freeLab: "Freelance & hackathons · 2021 – auj.",
     freeTitle: "10+ apps en 48 h",
     freeText: "Cryptographie appliquée, infrastructure blockchain, confidentialité des données. 4 prix, 1re à ETHDam.",

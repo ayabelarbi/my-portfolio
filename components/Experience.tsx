@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import { IMAGES, LINKS, type Dict, type ExperienceId } from "@/lib/content";
+import { GNOSIS_FLOW, IMAGES, LINKS, type Dict, type ExperienceId } from "@/lib/content";
 import { useShell } from "./Shell";
 import { Img } from "./ui";
 
@@ -33,12 +33,11 @@ function SubHead({ title, count, years, L }: { title: string; count: number; yea
 }
 
 export function Experience() {
-  const { L } = useShell();
+  const { L, lang } = useShell();
   const focus = useFocus();
   const items: { id: ExperienceId; lab: string; title: string; text: string; extra?: string; link?: [string, string] }[] = [
-    { id: "gnosis", lab: L.gnoLab, title: "Gnosis App", text: L.gnoText, extra: L.gnoLast },
     { id: "vebetter", lab: L.veLab, title: "VeBetterDAO", text: L.veText, link: [LINKS.vebetterdao, L.veLink] },
-    { id: "dusa", lab: L.dusaLab, title: "Dusa Labs", text: L.dusaText },
+    { id: "dusa", lab: L.dusaLab, title: "Dusa Labs", text: L.dusaText, link: [LINKS.dusa, L.dusaLink] },
     { id: "freelance", lab: L.freeLab, title: L.freeTitle, text: L.freeText },
   ];
   const f = (id: string) => (focus === id ? " focus" : "");
@@ -54,6 +53,30 @@ export function Experience() {
             <span style={{ fontSize: 15, lineHeight: 1.55 }}>{L.samLong}</span>
             <a href={LINKS.samaraAppStore} target="_blank" rel="noreferrer" className="sub-link">{L.appStore}</a>
           </div>
+        </div>
+        <div id="gnosis" className={`sub case${f("gnosis")}`}>
+          <div className="case-head">
+            <div style={{ display: "flex", flexDirection: "column", gap: 10, maxWidth: 560 }}>
+              <span className="lab">{L.gnoLab}</span>
+              <span className="serif" style={{ fontSize: 44, lineHeight: 1 }}>Gnosis App</span>
+              <span style={{ fontSize: 15, lineHeight: 1.55 }}>{L.gnoText}</span>
+            </div>
+            <a href={LINKS.gnosis} target="_blank" rel="noreferrer" className="sub-link" style={{ marginTop: 0 }}>{L.gnoLink}</a>
+          </div>
+          <div className="case-hi">
+            {L.gnoHi.map(([t, d], k) => (
+              <div key={t}><span className="case-num">0{k + 1}</span><b>{t}</b><span>{d}</span></div>
+            ))}
+          </div>
+          <div className="lab" style={{ marginTop: 6 }}>{L.gnoFlow}</div>
+          <ol className="case-flow">
+            {GNOSIS_FLOW.map((step, k) => (
+              <li key={step.image} className={step.wide ? "wide" : ""}>
+                <img src={step.image} alt={step[lang]} loading="lazy" />
+                <span><b>{k + 1}</b> {step[lang]}</span>
+              </li>
+            ))}
+          </ol>
         </div>
         {items.map((it, j) => (
           <div key={it.id} id={it.id} className={`sub${f(it.id)}`} style={{ animationDelay: `${0.08 + j * 0.06}s` }}>
