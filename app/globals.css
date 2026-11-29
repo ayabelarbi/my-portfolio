@@ -211,6 +211,22 @@ button { font-family: inherit; }
 .sub { scroll-margin: 120px; transition: opacity 0.4s, box-shadow 0.4s; }
 .sub.focus { box-shadow: 0 0 0 3px var(--accent); animation: pop 0.55s cubic-bezier(0.2, 0.7, 0.2, 1) both, glow 1.6s ease-out 0.4s 2; }
 .sub-link { margin-top: auto; font-size: 14px; font-weight: 600; text-decoration: none; color: var(--accent); }
+/* Experience tabs */
+.xp-tabs { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; margin-bottom: 16px; }
+.xp-tab { text-align: left; display: flex; flex-direction: column; gap: 4px; padding: 18px; border-radius: 20px; border: none; background: var(--tile); color: var(--ink); cursor: pointer; font: inherit; transition: transform 0.25s, background-color 0.3s, color 0.3s; }
+.xp-tab:hover { transform: translateY(-3px); }
+.xp-tab[aria-selected="true"] { background: var(--strong); color: var(--strong-ink); }
+.xp-tab-title { font-size: 24px; line-height: 1.05; }
+.xp-tab-role { font-size: 13px; opacity: 0.75; }
+.xp-tab-years { margin-top: 8px; font-size: 12px; font-weight: 700; letter-spacing: 0.06em; color: var(--accent); }
+.xp-tab[aria-selected="true"] .xp-tab-years { color: inherit; opacity: 0.8; }
+.xp-panel { animation: pop 0.45s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+.case2.in-tab { padding-top: 6px; }
+@media (max-width: 860px) {
+  .xp-tabs { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 6px; }
+  .xp-tab { flex: 0 0 58%; scroll-snap-align: start; }
+}
+
 /* Case study (demo left, explanation right, chapters below) */
 .case2 { grid-column: 1 / -1; scroll-margin: 120px; display: flex; flex-direction: column; gap: 16px; padding: 28px 4px 8px; border-radius: 26px; transition: box-shadow 0.4s; }
 .case2.focus { box-shadow: 0 0 0 3px var(--accent); padding: 28px 20px 20px; animation: glow 1.6s ease-out 0.4s 2; }

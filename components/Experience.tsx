@@ -4,23 +4,67 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { GNOSIS_FLOW, IMAGES, LINKS, type Dict, type ExperienceId } from "@/lib/content";
 import { useShell } from "./Shell";
-import { Img } from "./ui";
+import { IconArrow, Img } from "./ui";
 import CaseStudy from "./CaseStudy";
 
-/** Highlights the card whose id is in the URL hash (/experience#gnosis). */
-function useFocus() {
-  const [focus, setFocus] = useState<string>("");
+const IDS: ExperienceId[] = ["samara", "gnosis", "vebetter", "dusa", "freelance"];
+
+/** The open tab follows the URL hash (/experience#gnosis), so links from the home page open the right one. */
+function useOpenTab(): [ExperienceId, (id: ExperienceId) => void] {
+  const [open, setOpen] = useState<ExperienceId>("samara");
   useEffect(() => {
     const read = () => {
-      const id = decodeURIComponent(window.location.hash.slice(1));
-      setFocus(id);
-      if (id) requestAnimationFrame(() => document.getElementById(id)?.scrollIntoView({ behavior: "smooth", block: "center" }));
+      const id = decodeURIComponent(window.location.hash.slice(1)) as ExperienceId;
+      if (IDS.includes(id)) setOpen(id);
     };
     read();
     window.addEventListener("hashchange", read);
     return () => window.removeEventListener("hashchange", read);
   }, []);
-  return focus;
+  const select = (id: ExperienceId) => {
+    setOpen(id);
+    history.replaceState(null, "", `#${id}`);
+  };
+  return [open, select];
+}
+
+/** Simple detail panel (demo left, explanation right) for experiences without a full case study. */
+function Detail({ title, lab, text, cat, year, bg, link, visual }: {
+  title: string; lab: string; text: string; cat: string; year: string; bg: string; link?: [string, string]; visual: React.ReactNode;
+}) {
+  return (
+    <div className="case2-row" style={{ marginTop: 0 }}>
+      <div className="case2-demo" style={{ background: bg }}>
+        <div className="case2-stage">{visual}</div>
+        <div className="case2-meta">
+          <div><div className="case2-title">{title}</div><div className="case2-cat">{cat}</div></div>
+          <div className="case2-cat">{year}</div>
+        </div>
+      </div>
+      <div className="case2-side">
+        <div className="case2-explain">
+          <span className="case2-chip">{lab}</span>
+          <p>{text}</p>
+        </div>
+        {link && (
+          <div className="case2-role">
+            <a className="case2-cta" href={link[0]} target="_blank" rel="noreferrer">
+              <span className="case2-cta-icon"><IconArrow /></span>{link[1].replace(" ↗", "")}
+            </a>
+          </div>
+        )}
+      </div>
+    </div>
+  );
+}
+
+function Presentation({ big, line }: { big: string; line: string }) {
+  return (
+    <div className="case2-slide">
+      <span className="serif case2-roman" style={{ fontSize: 110 }}>{big}</span>
+      <span className="case2-slideline">{line}</span>
+    </div>
+  );
 }
 
 function SubHead({ title, count, years, L }: { title: string; count: number; years: string; L: Dict }) {
@@ -35,44 +79,73 @@ function SubHead({ title, count, years, L }: { title: string; count: number; yea
 
 export function Experience() {
   const { L, lang } = useShell();
-  const focus = useFocus();
-  const items: { id: ExperienceId; lab: string; title: string; text: string; extra?: string; link?: [string, string] }[] = [
-    { id: "vebetter", lab: L.veLab, title: "VeBetterDAO", text: L.veText, link: [LINKS.vebetterdao, L.veLink] },
-    { id: "dusa", lab: L.dusaLab, title: "Dusa Labs", text: L.dusaText, link: [LINKS.dusa, L.dusaLink] },
-    { id: "freelance", lab: L.freeLab, title: L.freeTitle, text: L.freeText },
+  const [open, select] = useOpenTab();
+  const split = (lab: string) => { const parts = lab.split(" · "); return { role: parts[0], years: parts[parts.length - 1] }; };
+  const tabs: { id: ExperienceId; title: string; lab: string }[] = [
+    { id: "samara", title: "Samara Stories", lab: L.samLab },
+    { id: "gnosis", title: "Gnosis App", lab: L.gnoLab },
+    { id: "vebetter", title: "VeBetterDAO", lab: L.veLab },
+    { id: "dusa", title: "Dusa Labs", lab: L.dusaLab },
+    { id: "freelance", title: "Freelance", lab: L.freeLab },
   ];
-  const f = (id: string) => (focus === id ? " focus" : "");
+  // Keep the open tab visible in the (scrollable, on mobile) tab bar.
+  useEffect(() => {
+    const el = document.getElementById(`tab-${open}`);
+    const bar = el?.parentElement;
+    if (el && bar && bar.scrollWidth > bar.clientWidth) bar.scrollTo({ left: el.offsetLeft - bar.offsetLeft - 4, behavior: "smooth" });
+  }, [open]);
+  const yr = (y: string) => `${L.yearLab} : ${y}`.replace(" : ", lang === "fr" ? " : " : ": ");
+
   return (
     <>
       <SubHead title={L.exp} count={5} years="2021 — 2026" L={L} />
-      <div className="sub-grid">
-        <div id="samara" className={`sub big${f("samara")}`}>
-          <Img src={IMAGES.samaraScreenshot} label={L.screenshot} className="sub-shot" />
-          <div style={{ flex: "1 1 220px", display: "flex", flexDirection: "column", gap: 10 }}>
-            <span className="lab">{L.samLab}</span>
-            <span className="serif" style={{ fontSize: 44, lineHeight: 1 }}>Samara Stories</span>
-            <span style={{ fontSize: 15, lineHeight: 1.55 }}>{L.samLong}</span>
-            <a href={LINKS.samaraAppStore} target="_blank" rel="noreferrer" className="sub-link">{L.appStore}</a>
-          </div>
-        </div>
-        <CaseStudy
-          id="gnosis"
-          className={`sub-case${f("gnosis")}`}
-          title="Gnosis App"
-          data={L.gnoCase}
-          slides={{ 0: GNOSIS_FLOW.map((g) => ({ image: g.image, caption: g[lang], wide: g.wide })) }}
-          link={[LINKS.gnosis, L.gnoLink]}
-          demoBg="linear-gradient(160deg, #14105A 0%, #3A2BB8 45%, #FF6A2B 100%)"
-        />
-        {items.map((it, j) => (
-          <div key={it.id} id={it.id} className={`sub${f(it.id)}`} style={{ animationDelay: `${0.08 + j * 0.06}s` }}>
-            <span className="lab">{it.lab}</span>
-            <span className="serif sub-title">{it.title}</span>
-            <span style={{ fontSize: 15, lineHeight: 1.5 }}>{it.text}</span>
-            {it.extra && <span className="muted" style={{ fontSize: 14 }}>{it.extra}</span>}
-            {it.link && <a href={it.link[0]} target="_blank" rel="noreferrer" className="sub-link">{it.link[1]}</a>}
-          </div>
-        ))}
+      <div className="xp-tabs" role="tablist" aria-label={L.xpTabs}>
+        {tabs.map((t) => {
+          const { role, years } = split(t.lab);
+          return (
+            <button key={t.id} id={`tab-${t.id}`} role="tab" aria-selected={open === t.id} aria-controls="xp-panel" className="xp-tab" onClick={() => select(t.id)}>
+              <span className="serif xp-tab-title">{t.title}</span>
+              <span className="xp-tab-role">{role}</span>
+              <span className="xp-tab-years">{years}</span>
+            </button>
+          );
+        })}
+      </div>
+
+      <div id="xp-panel" role="tabpanel" aria-labelledby={`tab-${open}`} className="xp-panel" key={open}>
+        {open === "samara" && (
+          <Detail title="Samara Stories" lab={L.samLab} text={L.samLong} cat={L.samCat} year={yr("2026")}
+            bg="linear-gradient(160deg, #06080F 0%, #141A2E 60%, #3B2A1E 100%)" link={[LINKS.samaraAppStore, L.appStore]}
+            visual={IMAGES.samaraScreenshot
+              ? <img src={IMAGES.samaraScreenshot} alt="Samara Stories" className="case2-shot" style={{ position: "static", height: "92%", maxHeight: 420 }} />
+              : <Img label={L.screenshot} className="sub-shot" />} />
+        )}
+        {open === "gnosis" && (
+          <CaseStudy
+            id="gnosis"
+            className="in-tab"
+            title="Gnosis App"
+            data={L.gnoCase}
+            slides={{ 0: GNOSIS_FLOW.map((g) => ({ image: g.image, caption: g[lang], wide: g.wide })) }}
+            link={[LINKS.gnosis, L.gnoLink]}
+            demoBg="linear-gradient(160deg, #14105A 0%, #3A2BB8 45%, #FF6A2B 100%)"
+          />
+        )}
+        {open === "vebetter" && (
+          <Detail title="VeBetterDAO" lab={L.veLab} text={L.veText} cat={L.veCat} year={yr("2024–25")}
+            bg="linear-gradient(160deg, #0B2A1C 0%, #145C3A 55%, #3FAE6A 100%)" link={[LINKS.vebetterdao, L.veLink]}
+            visual={<Presentation big="5M" line={L.vePres} />} />
+        )}
+        {open === "dusa" && (
+          <Detail title="Dusa Labs" lab={L.dusaLab} text={L.dusaText} cat={L.dusaCat} year={yr("2023–24")}
+            bg="linear-gradient(160deg, #120C26 0%, #2E1F66 55%, #6B4BD8 100%)" link={[LINKS.dusa, L.dusaLink]}
+            visual={<Presentation big="DeFi" line={L.dusaPres} />} />
+        )}
+        {open === "freelance" && (
+          <Detail title={L.freeTitle} lab={L.freeLab} text={L.freeText} cat={L.freeCat} year={yr("2021 – …")}
+            bg="linear-gradient(160deg, #1A1512 0%, #4A1E33 55%, #B23A64 100%)"
+            visual={<Presentation big="10+" line={L.freePres} />} />
+        )}
       </div>
     </>
   );
