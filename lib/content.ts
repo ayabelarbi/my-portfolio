@@ -23,7 +23,7 @@ export const LINKS = {
 /** Images. Put files in /public and write their path, e.g. "/community.jpg". Empty = placeholder. */
 export const IMAGES = {
   communityPhoto: "", // TODO: photo of the Bitcoin round table at Sorbonne
-  samaraScreenshot: "/work/samara-welcome.webp", // Samara welcome screen (Experience page)
+  samaraScreenshot: "/work/samara-icon.webp", // Samara app icon (Experience page)
 };
 
 /**
@@ -32,8 +32,8 @@ export const IMAGES = {
  * Add an `image` (in /public/work) to replace the placeholder.
  * `phone: true` shows a phone screenshot whole, centred, instead of filling the slide.
  */
-export const SLIDES: { id: ExperienceId; label: string; caption: string; bg: string; image?: string; phone?: boolean }[] = [
-  { id: "samara", label: "Samara Stories — welcome screen", caption: "SAMARA STORIES · iOS · 2026", bg: "#06080F", image: "/work/samara-welcome.webp", phone: true },
+export const SLIDES: { id: ExperienceId; label: string; caption: string; bg: string; image?: string; phone?: boolean; icon?: boolean }[] = [
+  { id: "samara", label: "Samara Stories — app icon", caption: "SAMARA STORIES · iOS · 2026", bg: "linear-gradient(160deg, #D9C8B0 0%, #A8957C 60%, #6E604F 100%)", image: "/work/samara-icon.webp", icon: true },
   { id: "gnosis", label: "Gnosis App — invite a friend", caption: "GNOSIS APP · FINTECH · 2026", bg: "#F6F1EC", image: "/work/gnosis-invites.webp", phone: true },
   { id: "vebetter", label: "VeBetterDAO — marketplace", caption: "VEBETTERDAO · WEB3 · 2024–25", bg: "#1C3320" },
   { id: "dusa", label: "Dusa Labs — trading", caption: "DUSA LABS · DEFI · 2023–24", bg: "#251D3A" },
@@ -205,6 +205,7 @@ export const T = {
     home: "← Home",
     xpTabs: "Experiences",
     samCat: "EdTech · iOS app",
+    samHead: "Learn 1,000 words through reading and spaced repetition, and become fluent in any language.",
     veCat: "Web3 · Impact apps",
     vePres: "cumulative users",
     dusaCat: "DeFi · Web app",
@@ -217,7 +218,7 @@ export const T = {
     gnoLab: "Frontend & product engineer · Jan – Jul 2026",
     gnoText: "A money app built on the Circles protocol: create your own money, join communities, spend with a Visa card.",
     gnoCase: {
-      headline: "Shipping the invitation, rewards and card flows of Gnosis App — a money app built on the Circles protocol.",
+      headline: "A money app built on the Circles protocol: the new generation of money.",
       tags: ["#Fintech", "#Web3", "#SvelteKit"],
       category: "Fintech · Mobile app",
       year: "Year: 2026",
@@ -319,6 +320,7 @@ export const T = {
     home: "← Accueil",
     xpTabs: "Expériences",
     samCat: "EdTech · App iOS",
+    samHead: "Acquérir 1 000 mots de vocabulaire par la lecture et la répétition espacée, pour devenir fluide dans n'importe quelle langue.",
     veCat: "Web3 · Apps à impact",
     vePres: "utilisateurs cumulés",
     dusaCat: "DeFi · App web",
@@ -331,7 +333,7 @@ export const T = {
     gnoLab: "Ingénieure frontend & produit · janv. – juil. 2026",
     gnoText: "Une app de paiement sur le protocole Circles : créer sa propre monnaie, rejoindre des communautés, payer avec une carte Visa.",
     gnoCase: {
-      headline: "Livrer les parcours d'invitation, de récompenses et de carte de Gnosis App — une app de paiement construite sur le protocole Circles.",
+      headline: "Une app de paiement construite sur le protocole Circles : la nouvelle génération de monnaie.",
       tags: ["#Fintech", "#Web3", "#SvelteKit"],
       category: "Fintech · App mobile",
       year: "Année : 2026",

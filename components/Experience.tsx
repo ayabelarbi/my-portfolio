@@ -119,13 +119,14 @@ export function Experience() {
       </div>
 
       <div id="xp-panel" role="tabpanel" aria-labelledby={`tab-${open}`} className="xp-panel" key={open}>
-        {open === "samara" && (
+        {open === "samara" && (<>
+          <h2 className="case2-headline" style={{ marginBottom: 18 }}>{L.samHead}</h2>
           <Detail title="Samara Stories" lab={L.samLab} text={L.samLong} cat={L.samCat} year={yr("2026")}
-            bg="linear-gradient(160deg, #06080F 0%, #141A2E 60%, #3B2A1E 100%)" link={[LINKS.samaraAppStore, L.appStore]}
+            bg="linear-gradient(160deg, #D9C8B0 0%, #A8957C 60%, #6E604F 100%)" link={[LINKS.samaraAppStore, L.appStore]}
             visual={IMAGES.samaraScreenshot
-              ? <img src={IMAGES.samaraScreenshot} alt="Samara Stories" className="case2-shot" style={{ position: "static", height: "92%", maxHeight: 420 }} />
+              ? <img src={IMAGES.samaraScreenshot} alt="Samara Stories" className="icon-shot" style={{ position: "static", transform: "none" }} />
               : <Img label={L.screenshot} className="sub-shot" />} />
-        )}
+        </>)}
         {open === "gnosis" && (
           <CaseStudy
             id="gnosis"

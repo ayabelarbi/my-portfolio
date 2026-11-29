@@ -190,7 +190,7 @@ function Front({ id, c, onFlip }: { id: TileId; c: FaceCtx; onFlip: () => void }
         <div className="face flush" style={{ background: "#1A1512", color: "#fff" }}>
           {SLIDES.map((s, j) => (
             <div key={s.id} className="slide" style={{ background: s.bg, opacity: j === c.slide ? 1 : 0, transform: `scale(${j === c.slide ? 1 : 1.08})` }} aria-hidden={j !== c.slide}>
-              {s.image ? <img src={s.image} alt={s.label} className={s.phone ? "phone-shot" : "cover"} /> : <div className="ph">[{s.label}]</div>}
+              {s.image ? <img src={s.image} alt={s.label} className={s.icon ? "icon-shot" : s.phone ? "phone-shot" : "cover"} /> : <div className="ph">[{s.label}]</div>}
             </div>
           ))}
           <div className="work-shade" aria-hidden="true" />
