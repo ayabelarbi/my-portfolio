@@ -94,8 +94,8 @@ export const T = {
     ai: [["Ag", "Agents"], ["Pi", "Pipelines"], ["RAG", "RAG & vector DBs"], ["MCP", "MCP"], ["EL", "Audio (ElevenLabs)"]] as [string, string][],
     about: "About",
     aboutText:
-      "Computer science & philosophy at Sorbonne, then fintech & blockchain at ESILV. Since 2021 I've shipped fintech, Web3 and mobile products — and in 2026 I launched my own iOS app, alone.",
-    aboutPh: "[One personal line about you]",
+      "Computer science & philosophy at Sorbonne, then a master's in fintech engineering at ESILV. I've mostly built in fintech and emerging tech like blockchain, but what drives me is impact. I'm mission-driven: the products I build are how I try to make a real difference in people's lives.",
+    aboutPh: "",
     facts: [["Based in", "Paris · Remote"], ["Languages", "French · English"], ["Hobbies", "Hiking · Travel · Gym · Learning languages"], ["Experience", "4+ years"]] as [string, string][],
     samaraBack: "Arabic reading & vocabulary app. Strategy, UX, code, App Store, growth — all me.",
     appStore: "App Store ↗",
@@ -196,8 +196,8 @@ export const T = {
     ai: [["Ag", "Agents"], ["Pi", "Pipelines"], ["RAG", "RAG & bases vectorielles"], ["MCP", "MCP"], ["EL", "Audio (ElevenLabs)"]] as [string, string][],
     about: "À propos",
     aboutText:
-      "Informatique et philosophie à la Sorbonne, puis fintech et blockchain à l'ESILV. Depuis 2021, je livre des produits fintech, Web3 et mobile — et en 2026 j'ai lancé ma propre app iOS, seule.",
-    aboutPh: "[Une phrase personnelle]",
+      "Double licence informatique et philosophie à la Sorbonne, puis un master en ingénierie fintech à l'ESILV. J'ai surtout construit dans la fintech et les nouvelles technologies comme la blockchain, mais ce qui me guide, c'est l'impact. J'avance avec une mission : les produits que je construis sont ma façon d'améliorer concrètement la vie des gens.",
+    aboutPh: "",
     facts: [["Basée à", "Paris · Remote"], ["Langues", "Français · Anglais"], ["Loisirs", "Randonnée · Voyages · Sport · Apprendre des langues"], ["Expérience", "4+ ans"]] as [string, string][],
     samaraBack: "App de lecture et de vocabulaire arabe. Stratégie, UX, code, App Store, croissance — tout par moi.",
     appStore: "App Store ↗",
