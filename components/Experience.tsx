@@ -124,7 +124,11 @@ export function Experience() {
             className="in-tab"
             title="Samara Stories"
             data={L.samCase}
-            slides={{}}
+            slides={{
+              0: [{ video: "/work/onboarding.mp4", caption: "Onboarding" }],
+              1: [{ video: "/work/reading-center.mp4", caption: "Reading Center" }],
+              2: [{ video: "/work/training-center.mp4", caption: "Training Center" }],
+            }}
             cover={IMAGES.samaraScreenshot}
             link={[LINKS.samaraAppStore, L.appStore]}
             demoBg="linear-gradient(160deg, #D9C8B0 0%, #A8957C 60%, #6E604F 100%)"
@@ -136,20 +140,46 @@ export function Experience() {
             className="in-tab"
             title="Gnosis App"
             data={L.gnoCase}
-            slides={{ 0: GNOSIS_FLOW.map((g) => ({ image: g.image, caption: g[lang], wide: g.wide })) }}
+            slides={{
+              0: GNOSIS_FLOW.map((g) => ({ image: g.image, caption: g[lang], wide: g.wide })),
+              1: [{ video: "/work/gnosis-demo.mp4", caption: "Rewards" }],
+              2: [{ video: "/work/gnosis-demo2.mp4", caption: "Card conversion" }],
+            }}
             link={[LINKS.gnosis, L.gnoLink]}
             demoBg="linear-gradient(160deg, #14105A 0%, #3A2BB8 45%, #FF6A2B 100%)"
           />
         )}
         {open === "vebetter" && (
-          <Detail title="VeBetterDAO" lab={L.veLab} text={L.veText} cat={L.veCat}
-            bg="linear-gradient(160deg, #0B2A1C 0%, #145C3A 55%, #3FAE6A 100%)" link={[LINKS.vebetterdao, L.veLink]}
-            visual={<Presentation big="5M" line={L.vePres} />} />
+          <CaseStudy
+            id="vebetter"
+            className="in-tab"
+            title="VeBetterDAO"
+            data={L.veCase}
+            slides={{
+              0: [{ video: "/work/vebetterdao-demo.mp4", caption: "App Onboarding" }],
+              1: [{ video: "/work/vebetterdao-demo.mp4", caption: "Creator Wallet" }],
+              2: [{ video: "/work/vebetterdao-demo.mp4", caption: "UX & Frontend" }],
+            }}
+            cover="/work/vebetterdao-logo.png"
+            link={[LINKS.vebetterdao, L.veLink]}
+            demoBg="linear-gradient(160deg, #0B2A1C 0%, #145C3A 55%, #3FAE6A 100%)"
+          />
         )}
         {open === "dusa" && (
-          <Detail title="Dusa Labs" lab={L.dusaLab} text={L.dusaText} cat={L.dusaCat}
-            bg="linear-gradient(160deg, #120C26 0%, #2E1F66 55%, #6B4BD8 100%)" link={[LINKS.dusa, L.dusaLink]}
-            visual={<Presentation big="DeFi" line={L.dusaPres} />} />
+          <CaseStudy
+            id="dusa"
+            className="in-tab"
+            title="Dusa Labs"
+            data={L.dusaCase}
+            slides={{
+              0: [{ video: "/work/dusa-demo.mp4", caption: "Trading Interface" }],
+              1: [{ video: "/work/dusa-demo.mp4", caption: "Points & Engagement" }],
+              2: [{ video: "/work/dusa-demo.mp4", caption: "DeFiLlama" }],
+            }}
+            cover="/work/dusa-logo.png"
+            link={[LINKS.dusa, L.dusaLink]}
+            demoBg="linear-gradient(160deg, #120C26 0%, #2E1F66 55%, #6B4BD8 100%)"
+          />
         )}
         {open === "freelance" && (
           <Detail title="Freelance" lab={L.freeLab} text={L.freeText} cat={L.freeCat}

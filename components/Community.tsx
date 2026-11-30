@@ -23,8 +23,12 @@ export default function Community() {
               </div>
               <span className="serif p-title">{org}</span>
               <p className="p-text" style={{ margin: 0 }}>{c.text[lang]}</p>
-              {c.impact && (
-                <p className={`c-impact ${c.impact[lang] ? "" : "todo"}`}>{c.impact[lang] || L.commImpact}</p>
+              {c.impact && c.impact[lang] && (
+                <div className="c-impact">
+                  {c.impact[lang].split(" · ").map((item) => (
+                    <span key={item} className="c-impact-item">{item}</span>
+                  ))}
+                </div>
               )}
               {c.link && <a className="sub-link" href={c.link.href} target="_blank" rel="noreferrer">{c.link[lang]}</a>}
             </div>

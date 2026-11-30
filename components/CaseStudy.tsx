@@ -16,7 +16,7 @@ export type CaseData = {
   roleText: string;
   chapters: CaseChapter[];
 };
-export type CaseSlide = { image: string; caption: string; wide?: boolean };
+export type CaseSlide = { image?: string; video?: string; caption: string; wide?: boolean };
 
 /**
  * Case study block: a headline, then the demo on the left and the explanation on the right,
@@ -25,7 +25,7 @@ export type CaseSlide = { image: string; caption: string; wide?: boolean };
  * slides shows a presentation slide ("II — Rewards").
  */
 export default function CaseStudy({
-  id, title, data, slides, link, className = "", demoBg, cover,
+  id, title, data, slides, link, className = "", demoBg, cover, coverWide,
 }: {
   id: string;
   title: string;
@@ -36,6 +36,8 @@ export default function CaseStudy({
   demoBg: string;
   /** Optional image (e.g. app icon) shown on presentation slides. */
   cover?: string;
+  /** When true the cover fills the background instead of showing as a small icon. */
+  coverWide?: boolean;
 }) {
   const [chapter, setChapter] = useState(0);
   const [step, setStep] = useState(0);
@@ -64,25 +66,29 @@ export default function CaseStudy({
               <>
                 <div className="case2-screens">
                 {screens.map((s, k) => (
-                  <img key={s.image} src={s.image} alt={s.caption} className={`case2-shot ${s.wide ? "wide" : ""}`}
-                    style={{ opacity: k === step ? 1 : 0, transform: `translateY(${k === step ? 0 : 10}px)` }} aria-hidden={k !== step} />
+                  s.video ? (
+                    <video key={s.video} src={s.video} className={`case2-shot ${s.wide ? "wide" : ""}`}
+                      style={{ opacity: k === step ? 1 : 0, transform: `translateY(${k === step ? 0 : 10}px)` }}
+                      aria-hidden={k !== step} loop muted playsInline controls />
+                  ) : (
+                    <img key={s.image} src={s.image} alt={s.caption} className={`case2-shot ${s.wide ? "wide" : ""}`}
+                      style={{ opacity: k === step ? 1 : 0, transform: `translateY(${k === step ? 0 : 10}px)` }} aria-hidden={k !== step} />
+                  )
                 ))}
                 </div>
-                <div className="case2-steps">
+                {screens.length > 1 && <div className="case2-steps">
                   <span className="case2-stepnum">{step + 1}/{screens.length}</span>
                   <span className="case2-steplabel">{screens[step]?.caption}</span>
                   <span className="case2-stepbtns">
                     <button aria-label="Previous screen" onClick={() => setStep((step - 1 + screens.length) % screens.length)}>‹</button>
                     <button aria-label="Next screen" onClick={() => setStep((step + 1) % screens.length)}>›</button>
                   </span>
-                </div>
+                </div>}
               </>
             ) : (
-              <div className={`case2-slide ${cover ? "has-cover" : ""}`} key={chapter}>
-                {cover && <img src={cover} alt="" className="case2-cover" />}
+              <div className={`case2-slide ${cover ? "has-cover" : ""} ${coverWide ? "has-cover-wide" : ""}`} key={chapter}>
+                {cover && <img src={cover} alt="" className={coverWide ? "case2-cover-wide" : "case2-cover"} />}
                 <span className="serif case2-roman">{ROMAN[chapter]}</span>
-                <span className="serif case2-slidetitle">{ch.title}</span>
-                <span className="case2-slideline">{ch.line}</span>
               </div>
             )}
           </div>

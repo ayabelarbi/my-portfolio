@@ -35,8 +35,8 @@ export const IMAGES = {
 export const SLIDES: { id: ExperienceId; label: string; caption: string; bg: string; image?: string; phone?: boolean; icon?: boolean }[] = [
   { id: "samara", label: "Samara Stories — app icon", caption: "SAMARA STORIES · iOS · 2026", bg: "linear-gradient(160deg, #D9C8B0 0%, #A8957C 60%, #6E604F 100%)", image: "/work/samara-icon.webp", icon: true },
   { id: "gnosis", label: "Gnosis App — welcome screen", caption: "GNOSIS APP · FINTECH · 2026", bg: "linear-gradient(160deg, #14105A 0%, #3A2BB8 45%, #FF6A2B 100%)", image: "/work/gnosis-welcome.webp", phone: true },
-  { id: "vebetter", label: "VeBetterDAO — marketplace", caption: "VEBETTERDAO · WEB3 · 2024–25", bg: "#1C3320" },
-  { id: "dusa", label: "Dusa Labs — trading", caption: "DUSA LABS · DEFI · 2023–24", bg: "#251D3A" },
+  { id: "vebetter", label: "VeBetterDAO — marketplace", caption: "VEBETTERDAO · WEB3 · 2024–25", bg: "#1C3320", image: "/work/vebetterdao.webp" },
+  { id: "dusa", label: "Dusa Labs — trading", caption: "DUSA LABS · DEFI · 2023–24", bg: "#251D3A", image: "/work/dusa.webp" },
 ];
 
 /** Gnosis case study: the invitation flow, one screen per step (shown on /experience). */
@@ -57,12 +57,12 @@ export const COMMUNITY: {
 }[] = [
   {
     id: "herdao", org: "H.E.R DAO", years: "2022–24", big: true,
-    role: { en: "Lead, France", fr: "Responsable France" },
+    role: { en: "Co-lead, France", fr: "Co-responsable France" },
     text: {
-      en: "I led the French chapter of H.E.R DAO, a community that brings more women into tech and Web3.",
-      fr: "J'ai dirigé l'antenne française de H.E.R DAO, une communauté qui fait entrer plus de femmes dans la tech et le Web3.",
+      en: "Co-led the French chapter of H.E.R DAO, a community bringing more women into tech and Web3. Organised a 4-week online coding workshop, online and in-person conferences, and co-organised a hacker house bringing together women from around the world with a scholarship program.",
+      fr: "Co-direction de l'antenne française de H.E.R DAO, une communauté qui fait entrer plus de femmes dans la tech et le Web3. Organisation d'un workshop de code en ligne sur 4 semaines, de conférences en ligne et en présentiel, et co-organisation d'une hacker house réunissant des femmes du monde entier avec un programme de scholarship.",
     },
-    impact: { en: "", fr: "" },
+    impact: { en: "7+ conferences · 4-week workshop · 1 hacker house · 8 scholarships", fr: "7+ conférences · Workshop 4 semaines · 1 hacker house · 8 bourses" },
   },
   {
     id: "kryptosphere", org: "Kryptosphere Sorbonne", years: "2024", image: "/work/kryptosphere-bitcoin.webp",
@@ -294,9 +294,35 @@ export const T = {
     veLab: "Full-stack & blockchain engineer · 2024–25",
     veText: "Interfaces for 5M cumulative users, a secure backend for staged grant payments, 98% test coverage.",
     veLink: "VeBetterDAO ↗",
+    veCase: {
+      headline: "A platform that rewards eco-friendly actions: users vote every week for the best apps, which receive funding to redistribute to their communities.",
+      tags: ["#Web3", "#React", "#TypeScript", "#Solidity", "#VeChain"],
+      category: "Web3 · Governance platform",
+      year: "Year: 2024–25",
+      role: "Role: Full-stack & blockchain engineer",
+      roleText: "Full-stack development inside a 6-person team: endorsement system, VePassport, creator wallet, treasury integration, UX improvements, and CI/CD quality.",
+      chapters: [
+        { title: "App Onboarding", line: "Letting app creators join the marketplace on their own.", detail: "Built the sign-up flow for app creators: they fill a form, get a digital pass, and collect community votes to unlock weekly funding — no admin needed." },
+        { title: "Creator Wallet", line: "Giving app creators control over their funds.", detail: "Built the interface that lets creators split their funding between user rewards and operating costs, pause distributions, or redirect funds — all from a single dashboard." },
+        { title: "UX & Frontend", line: "Dark mode, countdown timer, and polished UI.", detail: "Designed and shipped dark mode, a live countdown for voting deadlines, clearer error messages, and streamlined components — all initiated on my own to improve the daily experience." },
+      ],
+    },
     dusaLab: "Full-stack & blockchain engineer · 2023–24",
     dusaText: "Trading interfaces and engagement features for a decentralised exchange, DeFiLlama integration, user docs.",
     dusaLink: "dusa.io ↗",
+    dusaCase: {
+      headline: "A decentralised exchange (AMM) on the Massa blockchain, built to make DeFi more accessible and secure.",
+      tags: ["#DeFi", "#React", "#TypeScript", "#Massa", "#Web3"],
+      category: "DeFi · Web app",
+      year: "Year: 2023–24",
+      role: "Role: Full-stack & blockchain engineer",
+      roleText: "Full-stack development: trading interfaces, points system with Discord integration, DeFiLlama adapter, technical documentation with Algolia search.",
+      chapters: [
+        { title: "Trading Interface", line: "A new liquidity UI with live charts and APR estimates.", detail: "Redesigned the add-liquidity page inspired by Osmosis: interactive price charts (Recharts), estimated APR, adjustable price ranges, and real-time pool data — making it easier for users to provide liquidity." },
+        { title: "Points & Engagement", line: "A loyalty system connecting Discord roles to on-chain rewards.", detail: "Built a points page where users connect their wallet, link their Discord account, and sign a transaction to verify identity. Discord roles (ambassador, OG Duser…) translate into bonus points, with a leaderboard and referral links to grow the community." },
+        { title: "DeFiLlama Integration", line: "Publishing Dusa's metrics on the leading DeFi aggregator.", detail: "Wrote adapter code to extract TVL and transaction volume from the Dusa protocol and push them to DeFiLlama, giving traders and liquidity providers the visibility they need to make informed decisions." },
+      ],
+    },
     freeLab: "Freelance & hackathons · 2021 – now",
     freeTitle: "10+ apps in 48 h",
     freeText: "Blockchain, cryptography and data privacy. Prizes at ETHDam, ETHBarcelona, ETHGlobal and WomenHack.",
@@ -394,7 +420,7 @@ export const T = {
     gnoLab: "Ingénieure frontend & produit · janv. – juil. 2026",
     gnoText: "Une app de paiement sur le protocole Circles : créer sa propre monnaie, rejoindre des communautés, payer avec une carte Visa.",
     samCase: {
-      kicker: "Raison d'être",
+      kicker: "",
       headline: "Acquérir 1 000 mots de vocabulaire par la lecture et la répétition espacée, pour devenir fluide dans n'importe quelle langue.",
       tags: ["#iOS", "#MobileApp", "#GEO/SEO", "#ReactNative", "#Supabase"],
       category: "EdTech · App iOS",
@@ -425,9 +451,35 @@ export const T = {
     veLab: "Ingénieure full-stack & blockchain · 2024–25",
     veText: "Interfaces pour 5M d'utilisateurs cumulés, backend sécurisé pour des paiements de subventions par étapes, 98 % de couverture de tests.",
     veLink: "VeBetterDAO ↗",
+    veCase: {
+      headline: "Une plateforme qui récompense les actions éco-responsables : chaque semaine, les utilisateurs votent pour les meilleures apps, qui reçoivent des fonds à redistribuer à leur communauté.",
+      tags: ["#Web3", "#React", "#TypeScript", "#Solidity", "#VeChain"],
+      category: "Web3 · Plateforme de gouvernance",
+      year: "Année : 2024–25",
+      role: "Rôle : ingénieure full-stack & blockchain",
+      roleText: "Développement full-stack dans une équipe de 6 : système d'endorsement, VePassport, wallet créateur, intégration Treasury, améliorations UX et qualité CI/CD.",
+      chapters: [
+        { title: "Onboarding Apps", line: "Permettre aux créateurs d'apps de rejoindre la marketplace.", detail: "Construction du parcours d'inscription pour les créateurs : ils remplissent un formulaire, obtiennent un pass numérique, et collectent des votes de la communauté pour débloquer le financement hebdomadaire — sans intervention d'un admin." },
+        { title: "Wallet Créateur", line: "Donner aux créateurs le contrôle de leurs fonds.", detail: "Construction de l'interface qui permet aux créateurs de répartir leurs fonds entre récompenses utilisateurs et coûts opérationnels, de mettre en pause les distributions ou de rediriger les fonds — le tout depuis un seul tableau de bord." },
+        { title: "UX & Frontend", line: "Dark mode, compte à rebours et interface soignée.", detail: "Conception et livraison du dark mode, d'un compte à rebours pour les deadlines de vote, de messages d'erreur plus clairs et de composants rationalisés — le tout initié en autonomie pour améliorer l'expérience au quotidien." },
+      ],
+    },
     dusaLab: "Ingénieure full-stack & blockchain · 2023–24",
     dusaText: "Interfaces de trading et fonctionnalités d'engagement pour un exchange décentralisé, intégration DeFiLlama, documentation utilisateur.",
     dusaLink: "dusa.io ↗",
+    dusaCase: {
+      headline: "Un exchange décentralisé (AMM) sur la blockchain Massa, conçu pour rendre la DeFi plus accessible et sécurisée.",
+      tags: ["#DeFi", "#React", "#TypeScript", "#Massa", "#Web3"],
+      category: "DeFi · App web",
+      year: "Année : 2023–24",
+      role: "Rôle : ingénieure full-stack & blockchain",
+      roleText: "Développement full-stack : interfaces de trading, système de points avec intégration Discord, adaptateur DeFiLlama, documentation technique avec recherche Algolia.",
+      chapters: [
+        { title: "Interface de Trading", line: "Une nouvelle UI de liquidité avec charts et estimation d'APR.", detail: "Refonte de la page d'ajout de liquidité inspirée d'Osmosis : graphiques de prix interactifs (Recharts), APR estimé, ranges de prix ajustables et données de pool en temps réel — pour faciliter l'ajout de liquidité." },
+        { title: "Points & Engagement", line: "Un système de fidélité reliant les rôles Discord aux récompenses on-chain.", detail: "Construction d'une page Points où les utilisateurs connectent leur wallet, lient leur compte Discord et signent une transaction pour vérifier leur identité. Les rôles Discord (ambassador, OG Duser…) se traduisent en points bonus, avec un leaderboard et des liens de parrainage." },
+        { title: "Intégration DeFiLlama", line: "Publier les métriques de Dusa sur l'agrégateur DeFi de référence.", detail: "Écriture d'adaptateurs pour extraire la TVL et le volume de transactions du protocole Dusa et les pousser vers DeFiLlama, donnant aux traders et fournisseurs de liquidité la visibilité nécessaire pour leurs décisions." },
+      ],
+    },
     freeLab: "Freelance & hackathons · 2021 – auj.",
     freeTitle: "10+ apps en 48 h",
     freeText: "Blockchain, cryptographie et confidentialité. Primée à ETHDam, ETHBarcelona, ETHGlobal et WomenHack.",
