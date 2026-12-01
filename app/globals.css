@@ -460,3 +460,4 @@ video.case2-shot { z-index: 1; }
 .face .bring-pill span { opacity: 0.6; }
 .face .bring-pill:hover { transform: rotate(0deg) translateY(-3px) scale(1.04) !important; background: var(--accent); color: var(--on-accent); }
 @media (max-width: 860px) { .face .bring-pill { font-size: 13px; padding: 7px 12px; } .face .bring-pill.p0 { font-size: 14px; } .face .bring-pill.p1 { font-size: 13.5px; } }
+.work-face { touch-action: pan-y; }

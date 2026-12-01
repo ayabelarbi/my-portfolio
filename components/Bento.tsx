@@ -53,11 +53,12 @@ export default function Bento() {
   const drag = useRef<TileId | null>(null);
   const time = useParisTime(lang);
 
+  // Auto-advance; the timer restarts after every change, so a swipe or a dot tap gets a full 3.8s.
   useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const id = setInterval(() => setSlide((s) => (s + 1) % SLIDES.length), 3800);
-    return () => clearInterval(id);
-  }, []);
+    const id = setTimeout(() => setSlide((s) => (s + 1) % SLIDES.length), 3800);
+    return () => clearTimeout(id);
+  }, [slide]);
 
   useEffect(() => { if (!edit) setSel(null); }, [edit]);
 
@@ -157,6 +158,9 @@ function BringCloud({ lang }: { lang: "en" | "fr" }) {
   );
 }
 
+/** Shared swipe state for the Selected work carousel. */
+const swipe = { x: 0, y: 0, moved: false };
+
 function Front({ id, c, onFlip }: { id: TileId; c: FaceCtx; onFlip: () => void }) {
   const { L, lang } = c;
   const flipLayer = SPANS[id].back ? <FlipLayer L={L} onFlip={onFlip} /> : null;
@@ -195,7 +199,7 @@ function Front({ id, c, onFlip }: { id: TileId; c: FaceCtx; onFlip: () => void }
       return (
         <div className="face contact-face">
           <div className="contact-top">
-            <a className="serif contact-title contact-cal" href={LINKS.cal} target="_blank" rel="noreferrer">{L.sayHello} <span className="accent">↗</span></a>
+            <a className="serif contact-title contact-cal" href={LINKS.cal} target="_blank" rel="noreferrer">{L.sayHello}</a>
             <div className="soc-row">
               <a className="soc" href={LINKS.linkedin} target="_blank" rel="noreferrer" aria-label="LinkedIn"><IconLinkedIn /></a>
               <a className="soc" href={LINKS.github} target="_blank" rel="noreferrer" aria-label="GitHub"><IconGitHub /></a>
@@ -209,7 +213,21 @@ function Front({ id, c, onFlip }: { id: TileId; c: FaceCtx; onFlip: () => void }
     case "work": {
       const cur = SLIDES[c.slide];
       return (
-        <div className="face flush" style={{ background: "#1A1512", color: "#fff" }}>
+        <div
+          className="face flush work-face"
+          style={{ background: "#1A1512", color: "#fff" }}
+          // Swipe left/right to change project (mobile); a swipe never opens the link.
+          onTouchStart={(e) => { swipe.x = e.touches[0].clientX; swipe.y = e.touches[0].clientY; swipe.moved = false; }}
+          onTouchEnd={(e) => {
+            const dx = e.changedTouches[0].clientX - swipe.x;
+            const dy = e.changedTouches[0].clientY - swipe.y;
+            if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) {
+              swipe.moved = true;
+              c.setSlide((c.slide + (dx < 0 ? 1 : SLIDES.length - 1)) % SLIDES.length);
+            }
+          }}
+          onClickCapture={(e) => { if (swipe.moved) { e.preventDefault(); e.stopPropagation(); swipe.moved = false; } }}
+        >
           {SLIDES.map((s, j) => (
             <div key={s.id} className="slide" style={{ background: s.bg, opacity: j === c.slide ? 1 : 0, transform: `scale(${j === c.slide ? 1 : 1.08})` }} aria-hidden={j !== c.slide}>
               {s.image ? <img src={s.image} alt={s.label} className={s.icon ? "icon-shot" : s.phone ? "phone-shot" : "cover"} /> : <div className="ph">[{s.label}]</div>}
