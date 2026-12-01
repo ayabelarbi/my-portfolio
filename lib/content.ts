@@ -14,6 +14,7 @@ export const LINKS = {
   gnosis: "https://app.gnosis.io/welcome",
   dusa: "https://dusa.io/",
   cal: "https://cal.com/aya-l6frwo",
+  esilvFintech: "https://esilv.fr/en/programmes/fintech/",
   vebetterdao: "https://governance.vebetterdao.org/",
   refugeePost: "https://www.linkedin.com/posts/aya-be_this-month-thanks-to-rachel-man-i-have-been-ugcPost-7003081618277957632-P91O/",
   kryptospherePost: "https://www.linkedin.com/posts/aya-be_apr%C3%A8s-des-mois-dattente-de-pr%C3%A9paration-share-7176883028336484352-md-p/",

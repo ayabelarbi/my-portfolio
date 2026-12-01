@@ -229,7 +229,7 @@ export function Experience() {
 export function Education() {
   const { L } = useShell();
   const items = [
-    { lab: "2023 · 2025 · La Défense", title: L.esilv, school: "ESILV, Léonard de Vinci", chips: L.esilvChips, url: "" },
+    { lab: "2023 · 2025 · La Défense", title: L.esilv, school: "ESILV, Léonard de Vinci", chips: L.esilvChips, url: LINKS.esilvFintech },
     { lab: "2019 · 2023 · Paris", title: L.sorb, school: L.sorbSchool, chips: L.sorbChips, url: LINKS.sorbonne },
   ];
   return (
