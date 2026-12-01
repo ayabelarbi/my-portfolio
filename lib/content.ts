@@ -75,10 +75,10 @@ export const COMMUNITY: {
   },
   {
     id: "refugees", org: { en: "Coding for refugee women", fr: "Code pour femmes réfugiées" }, years: "2022",
-    role: { en: "Volunteer teacher", fr: "Professeure bénévole" },
+    role: { en: "Volunteer teacher · WemanConnect", fr: "Professeure bénévole · WemanConnect" },
     text: {
-      en: "I volunteered to teach code to refugee women, to give them a path to independence.",
-      fr: "J'ai enseigné le code bénévolement à des femmes réfugiées, pour leur ouvrir un chemin vers l'indépendance.",
+      en: "I volunteered to teach code to refugee women in the WemanConnect bootcamp: free coding bootcamps that help underprivileged young women reach their career potential.",
+      fr: "J'ai enseigné le code bénévolement à des femmes réfugiées, dans le bootcamp WemanConnect : des bootcamps de code gratuits qui aident des jeunes femmes défavorisées à réaliser leur potentiel professionnel.",
     },
     link: { href: LINKS.refugeePost, en: "See the post ↗", fr: "Voir le post ↗" },
   },
