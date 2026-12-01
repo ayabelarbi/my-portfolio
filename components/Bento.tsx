@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState, type CSSProperties, type DragEvent } from "react";
+import { Fragment, useEffect, useRef, useState, type CSSProperties, type DragEvent } from "react";
 import Link from "next/link";
 import { IMAGES, LINKS, SLIDES, THEMES, type Dict } from "@/lib/content";
 import { useShell } from "./Shell";
@@ -23,7 +23,7 @@ const SPANS: Record<TileId, { w: number; h: number; mw: number; mh: number; back
   clock: { w: 1, h: 1, mw: 1, mh: 1, back: false },
   skills: { w: 2, h: 1, mw: 2, mh: 2, back: true },
   community: { w: 2, h: 1, mw: 2, mh: 2, back: false },
-  stickers: { w: 2, h: 1, mw: 2, mh: 1, back: false },
+  stickers: { w: 2, h: 1, mw: 2, mh: 2, back: false },
 };
 const TEASE: TileId[] = ["hello", "skills"];
 
@@ -268,14 +268,25 @@ function Front({ id, c, onFlip }: { id: TileId; c: FaceCtx; onFlip: () => void }
     case "stickers":
       return (
         <div className="face">
-          <div className="stickers">
-            <span className="stk" style={{ left: "4%", top: "6%", transform: "rotate(-6deg)" }}>FULL·STACK</span>
-            <span className="stk" style={{ right: "6%", top: "4%", transform: "rotate(5deg)", background: "var(--ink)", color: "var(--page)" }}>MVP → PROD</span>
-            <div className="serif stk-word">aya <i className="accent">builds</i></div>
-            <span className="stk" style={{ left: "2%", bottom: "8%", transform: "rotate(4deg)" }}>SVELTE</span>
-            <span className="stk" style={{ left: "30%", bottom: 0, transform: "rotate(-3deg)" }}>NEXT.JS</span>
-            <span className="stk" style={{ right: "22%", bottom: "4%", transform: "rotate(-8deg)", background: "var(--accent)", color: "var(--on-accent)" }}>AI</span>
-            <span className="stk" style={{ right: "2%", bottom: "30%", transform: "rotate(9deg)" }}>iOS</span>
+          <div className="build">
+            <div className="serif build-word">aya <i className="accent">builds</i></div>
+            <div className="build-flow">
+              {L.build.steps.map((step, k) => (
+                <Fragment key={step}>
+                  <span className={`stk build-node n${k}`}>{step}</span>
+                  {k < L.build.legs.length && (
+                    <div className="build-leg">
+                      <span className="build-arrow" aria-hidden="true" />
+                      <div className="build-tools">
+                        {L.build.legs[k].map((t, j) => (
+                          <span key={t} className="stk build-tool" style={{ transform: `rotate(${[-3, 2, -1, 3, -2][j % 5]}deg)` }}>{t}</span>
+                        ))}
+                      </div>
+                    </div>
+                  )}
+                </Fragment>
+              ))}
+            </div>
           </div>
         </div>
       );

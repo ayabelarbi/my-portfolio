@@ -391,3 +391,35 @@ video.case2-shot { z-index: 1; }
   .insights li { font-size: 14px; gap: 8px; }
   .ins-ic { width: 26px; height: 26px; border-radius: 8px; font-size: 13px; }
 }
+
+/* "aya builds": idea → concept → production, with the tools of each step */
+.build { flex: 1; display: flex; flex-direction: column; gap: 10px; min-height: 0; }
+.build-word { font-size: 34px; line-height: 1; }
+.build-flow { flex: 1; display: flex; align-items: flex-start; gap: 8px; padding-top: 6px; }
+.stk.build-node { position: static; flex: 0 0 auto; font-size: 13px; padding: 6px 12px; background: var(--ink); color: var(--page); }
+.stk.build-node.n0 { transform: rotate(-4deg); }
+.stk.build-node.n1 { transform: rotate(3deg); background: var(--panel); color: var(--accent); }
+.stk.build-node.n2 { transform: rotate(-2deg); background: var(--accent); color: var(--on-accent); }
+.build-leg { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 8px; padding-top: 13px; }
+.build-arrow { position: relative; height: 2px; background: repeating-linear-gradient(90deg, currentColor 0 6px, transparent 6px 11px); opacity: 0.45; margin-right: 6px; }
+.build-arrow::after { content: ""; position: absolute; right: -6px; top: -4px; border: 5px solid transparent; border-left: 7px solid currentColor; }
+.build-tools { display: flex; flex-wrap: wrap; justify-content: center; gap: 5px; }
+.stk.build-tool { position: static; font-size: 10.5px; padding: 3px 7px; font-weight: 600; letter-spacing: 0.02em; white-space: nowrap; }
+@media (min-width: 861px) and (max-width: 1200px) {
+  .build { gap: 6px; }
+  .build-word { font-size: 26px; }
+  .build-flow { gap: 5px; padding-top: 2px; }
+  .stk.build-node { font-size: 11.5px; padding: 5px 9px; }
+  .build-leg { gap: 6px; padding-top: 11px; }
+  .build-tools { gap: 3px; }
+  .stk.build-tool { font-size: 9.5px; padding: 2px 5px; }
+}
+@media (max-width: 860px) {
+  .build-word { font-size: 28px; }
+  .build-flow { flex-direction: column; align-items: stretch; gap: 6px; }
+  .stk.build-node { align-self: flex-start; }
+  .build-leg { flex-direction: row; align-items: center; padding: 0 0 0 14px; gap: 10px; }
+  .build-arrow { width: 2px; height: auto; align-self: stretch; margin: 0; background: repeating-linear-gradient(180deg, currentColor 0 6px, transparent 6px 11px); }
+  .build-arrow::after { right: -4px; top: auto; bottom: -6px; border: 5px solid transparent; border-top: 7px solid currentColor; }
+  .build-tools { justify-content: flex-start; }
+}
