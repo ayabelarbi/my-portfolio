@@ -25,7 +25,7 @@ export type CaseSlide = { image?: string; video?: string; caption: string; wide?
  * slides shows a presentation slide ("II — Rewards").
  */
 export default function CaseStudy({
-  id, title, data, slides, link, className = "", demoBg, cover, coverWide, learnedLabel = "",
+  id, title, data, slides, link, className = "", demoBg, cover, coverWide, learnedLabel = "", tagKeys = [], onTag, isShared,
 }: {
   id: string;
   title: string;
@@ -40,6 +40,10 @@ export default function CaseStudy({
   coverWide?: boolean;
   /** Label shown before the "what I learned" pills. */
   learnedLabel?: string;
+  /** Filter key per pill (same order as data.tags). */
+  tagKeys?: (string | null)[];
+  onTag?: (key: string) => void;
+  isShared?: (key: string) => boolean;
 }) {
   const [chapter, setChapter] = useState(0);
   const [step, setStep] = useState(0);
@@ -60,7 +64,14 @@ export default function CaseStudy({
         <h2 className="case2-headline">{data.headline}</h2>
         <div className="case2-tags learned" aria-label={learnedLabel}>
           <span className="learned-lab">{learnedLabel}</span>
-          {data.tags.map((t) => <span key={t} className="learned-pill">{t}</span>)}
+          {data.tags.map((t, k) => {
+            const key = tagKeys[k];
+            return key && onTag && isShared?.(key) ? (
+              <button key={t} className="learned-pill link" onClick={() => onTag(key)} title={t}>{t} <span aria-hidden="true">→</span></button>
+            ) : (
+              <span key={t} className="learned-pill">{t}</span>
+            );
+          })}
         </div>
       </div>
 

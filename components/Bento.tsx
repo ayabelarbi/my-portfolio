@@ -2,7 +2,7 @@
 
 import { Fragment, useEffect, useRef, useState, type CSSProperties, type DragEvent } from "react";
 import Link from "next/link";
-import { IMAGES, LINKS, SLIDES, THEMES, type Dict } from "@/lib/content";
+import { FILTERS, IMAGES, LINKS, SLIDES, THEMES, type Dict } from "@/lib/content";
 import { useShell } from "./Shell";
 import Avatar from "./Avatar";
 import { Folder, IconArrow, IconGitHub, IconLinkedIn, IconMail, Img } from "./ui";
@@ -86,7 +86,7 @@ export default function Bento() {
     setSel(null);
   };
 
-  const ctx: FaceCtx = { L, time, slide, setSlide, skillTab, setSkillTab, dark: THEMES[theme].dark };
+  const ctx: FaceCtx = { L, lang, time, slide, setSlide, skillTab, setSkillTab, dark: THEMES[theme].dark };
 
   return (
     <div className={`grid ${edit ? "editing" : ""}`}>
@@ -122,7 +122,7 @@ export default function Bento() {
 /* ------------------------------------------------------------------ */
 
 type FaceCtx = {
-  L: Dict; time: string; slide: number; setSlide: (n: number) => void;
+  L: Dict; lang: "en" | "fr"; time: string; slide: number; setSlide: (n: number) => void;
   skillTab: SkillTab; setSkillTab: (t: SkillTab) => void; dark: boolean;
 };
 
@@ -137,7 +137,7 @@ function FlipLayer({ L, onFlip, hint = true }: { L: Dict; onFlip: () => void; hi
 }
 
 function Front({ id, c, onFlip }: { id: TileId; c: FaceCtx; onFlip: () => void }) {
-  const { L } = c;
+  const { L, lang } = c;
   const flipLayer = SPANS[id].back ? <FlipLayer L={L} onFlip={onFlip} /> : null;
 
   switch (id) {
@@ -168,16 +168,20 @@ function Front({ id, c, onFlip }: { id: TileId; c: FaceCtx; onFlip: () => void }
           <div className="muted" style={{ fontSize: 14 }}>{L.projTileSub}</div>
         </div>
       );
-    case "bring":
+    case "bring": {
+      const rows: [string, string][] = [
+        ...(["integration", "pixel", "backend", "fast"] as const).map((k) => [FILTERS[k][lang], `/experience?f=${k}`] as [string, string]),
+        [lang === "fr" ? "Enseigner le code" : "Teaching code", "/community"],
+      ];
       return (
         <div className="face bring-face">
-          <div className="lab">{L.bringLab}</div>
+          <div className="serif bring-word">aya <i className="accent">builds</i></div>
           <ol className="bring">
-            {L.bring.map((b, k) => (
-              <li key={b.title}>
-                <Link href={b.href} className="bring-row">
+            {rows.map(([label, href], k) => (
+              <li key={href}>
+                <Link href={href} className="bring-row">
                   <span className="serif bring-n">0{k + 1}</span>
-                  <span className="bring-txt"><b>{b.title}</b><span>{b.proof}</span></span>
+                  <b className="bring-txt">{label}</b>
                   <span className="bring-go" aria-hidden="true"><IconArrow /></span>
                 </Link>
               </li>
@@ -185,6 +189,7 @@ function Front({ id, c, onFlip }: { id: TileId; c: FaceCtx; onFlip: () => void }
           </ol>
         </div>
       );
+    }
     case "contact":
       return (
         <div className="face contact-face">

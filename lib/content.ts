@@ -50,6 +50,35 @@ export const GNOSIS_FLOW: { image: string; wide?: boolean; en: string; fr: strin
 
 export type ExperienceId = "samara" | "gnosis" | "vebetter" | "dusa" | "freelance";
 
+/**
+ * Experience hub filters. A key links experiences together: the home "aya builds" links,
+ * and the "What I learned" pills shared by 2+ experiences, open /experience?f=<key>.
+ */
+export const FILTERS: Record<string, { en: string; fr: string }> = {
+  integration: { en: "Integration engineer", fr: "Ingénieure intégration" },
+  pixel: { en: "Pixel-perfect UX/UI", fr: "UX/UI au pixel près" },
+  backend: { en: "Secure backends", fr: "Backends sécurisés" },
+  fast: { en: "Fast-paced products", fr: "Produits à rythme rapide" },
+  blockchain: { en: "Blockchain", fr: "Blockchain" },
+  react: { en: "React · TypeScript", fr: "React · TypeScript" },
+};
+/** Which filters each experience matches. */
+export const XP_KEYS: Record<ExperienceId, string[]> = {
+  samara: ["pixel", "fast"],
+  gnosis: ["integration", "pixel", "fast", "blockchain"],
+  vebetter: ["backend", "pixel", "react", "blockchain"],
+  dusa: ["integration", "react", "blockchain"],
+  freelance: ["integration", "blockchain"],
+};
+/** Filter key of each "What I learned" pill, in the same order as the case's tags (null = not a filter). */
+export const TAG_KEYS: Partial<Record<ExperienceId, (string | null)[]>> = {
+  samara: [null, null, null, null, null],
+  gnosis: ["integration", null, "pixel", null, null],
+  vebetter: [null, null, null, "react", "blockchain"],
+  dusa: ["integration", null, "react", "blockchain", null],
+};
+
+
 /** Community & volunteering (/community). Empty text → a placeholder is shown, fill it in. */
 export const COMMUNITY: {
   id: string; org: string | { en: string; fr: string }; years: string; big?: boolean; image?: string;
@@ -238,14 +267,8 @@ export const T = {
     prod: ["Product discovery", "User research", "User journey redesign", "Onboarding & referral", "UX/UI", "Prioritization & trade-offs", "MVP → production", "Growth & acquisition"],
     tech: ["TypeScript", "React / Next.js", "Svelte 5 / SvelteKit 2", "iOS", "React Native / Expo", "REST APIs & webhooks", "Auth", "Integration patterns", "WebSockets", "CI/CD"],
     ai: [["Ag", "Agents"], ["Pi", "Pipelines"], ["RAG", "RAG & vector DBs"], ["MCP", "MCP"], ["EL", "Audio (ElevenLabs)"]] as [string, string][],
-    bringLab: "What I bring",
-    bring: [
-      { title: "Integration engineer", proof: "Protocols: Circles SDK, DeFiLlama", href: "/experience#gnosis" },
-      { title: "Pixel-perfect UX/UI", proof: "Front-end at Gnosis App", href: "/experience#gnosis" },
-      { title: "Secure backends", proof: "Milestone-based grants at VeBetterDAO", href: "/experience#vebetter" },
-      { title: "Fast-paced products", proof: "Fintech at Gnosis · B2C iteration at Samara", href: "/experience#samara" },
-      { title: "Teaching code", proof: "H.E.R DAO · WemanConnect", href: "/community" },
-    ],
+    more: "Other experiences",
+    allXp: "All",
     about: "About",
     aboutText: "",
     insights: [
@@ -311,7 +334,7 @@ export const T = {
     veLink: "VeBetterDAO ↗",
     veCase: {
       headline: "A platform that rewards eco-friendly actions: users vote every week for the best apps, which receive funding to redistribute to their communities.",
-      tags: ["Building for 5M users", "Solidity", "98% test coverage", "React · TypeScript", "VeChain"],
+      tags: ["Building for 5M users", "Solidity", "98% test coverage", "React · TypeScript", "Blockchain · VeChain"],
       category: "Web3 · Governance platform",
       year: "Year: 2024–25",
       role: "Role: Full-stack & blockchain engineer",
@@ -328,7 +351,7 @@ export const T = {
     dusaLink: "dusa.io ↗",
     dusaCase: {
       headline: "A decentralised exchange (AMM) on the Massa blockchain, built to make DeFi more accessible and secure.",
-      tags: ["Protocol integration (DeFiLlama)", "DeFi · AMM", "React · TypeScript", "Massa", "Docs with Algolia"],
+      tags: ["Protocol integration (DeFiLlama)", "DeFi · AMM", "React · TypeScript", "Blockchain · Massa", "Docs with Algolia"],
       category: "DeFi · Web app",
       year: "Year: 2023–24",
       role: "Role: Full-stack & blockchain engineer",
@@ -410,14 +433,8 @@ export const T = {
     prod: ["Product discovery", "Recherche utilisateur", "Refonte de parcours", "Onboarding & parrainage", "UX/UI", "Priorisation & arbitrages", "MVP → production", "Growth & acquisition"],
     tech: ["TypeScript", "React / Next.js", "Svelte 5 / SvelteKit 2", "iOS", "React Native / Expo", "APIs REST & webhooks", "Authentification", "Patterns d'intégration", "WebSockets", "CI/CD"],
     ai: [["Ag", "Agents"], ["Pi", "Pipelines"], ["RAG", "RAG & bases vectorielles"], ["MCP", "MCP"], ["EL", "Audio (ElevenLabs)"]] as [string, string][],
-    bringLab: "Ce que j'apporte",
-    bring: [
-      { title: "Ingénieure intégration", proof: "Protocoles : SDK Circles, DeFiLlama", href: "/experience#gnosis" },
-      { title: "UX/UI au pixel près", proof: "Front-end chez Gnosis App", href: "/experience#gnosis" },
-      { title: "Backends sécurisés", proof: "Subventions par jalons chez VeBetterDAO", href: "/experience#vebetter" },
-      { title: "Produits à rythme rapide", proof: "Fintech chez Gnosis · itération B2C sur Samara", href: "/experience#samara" },
-      { title: "Enseigner le code", proof: "H.E.R DAO · WemanConnect", href: "/community" },
-    ],
+    more: "Autres expériences",
+    allXp: "Tout",
     about: "À propos",
     aboutText: "",
     insights: [
@@ -483,7 +500,7 @@ export const T = {
     veLink: "VeBetterDAO ↗",
     veCase: {
       headline: "Une plateforme qui récompense les actions éco-responsables : chaque semaine, les utilisateurs votent pour les meilleures apps, qui reçoivent des fonds à redistribuer à leur communauté.",
-      tags: ["Construire pour 5M d'utilisateurs", "Solidity", "98 % de couverture de tests", "React · TypeScript", "VeChain"],
+      tags: ["Construire pour 5M d'utilisateurs", "Solidity", "98 % de couverture de tests", "React · TypeScript", "Blockchain · VeChain"],
       category: "Web3 · Plateforme de gouvernance",
       year: "Année : 2024–25",
       role: "Rôle : ingénieure full-stack & blockchain",
@@ -500,7 +517,7 @@ export const T = {
     dusaLink: "dusa.io ↗",
     dusaCase: {
       headline: "Un exchange décentralisé (AMM) sur la blockchain Massa, conçu pour rendre la DeFi plus accessible et sécurisée.",
-      tags: ["Intégration de protocole (DeFiLlama)", "DeFi · AMM", "React · TypeScript", "Massa", "Docs avec Algolia"],
+      tags: ["Intégration de protocole (DeFiLlama)", "DeFi · AMM", "React · TypeScript", "Blockchain · Massa", "Docs avec Algolia"],
       category: "DeFi · App web",
       year: "Année : 2023–24",
       role: "Rôle : ingénieure full-stack & blockchain",

@@ -433,3 +433,21 @@ video.case2-shot { z-index: 1; }
 /* What I bring */
 .bring { justify-content: space-between; }
 
+
+/* Experience hub: filters (scrollable, fade shows there are more) */
+.xp-filters { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; margin-bottom: 12px; padding: 2px 48px 4px 0;
+  -webkit-mask-image: linear-gradient(90deg, #000 88%, transparent); mask-image: linear-gradient(90deg, #000 88%, transparent); scroll-margin-top: 90px; }
+.xp-filters::-webkit-scrollbar { display: none; }
+.xp-filters button { flex: 0 0 auto; border: none; cursor: pointer; font: inherit; font-size: 14px; font-weight: 600; padding: 9px 15px; border-radius: 999px; background: var(--tile); color: var(--ink); transition: background 0.25s, color 0.25s; }
+.xp-filters button span { margin-left: 7px; opacity: 0.5; font-weight: 500; }
+.xp-filters button[aria-pressed="true"] { background: var(--accent); color: var(--on-accent); }
+.xp-tab { position: relative; }
+.xp-tab.dim { opacity: 0.42; }
+.xp-tab.dim:hover { opacity: 0.8; }
+.xp-tab-more { font-size: 10.5px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; opacity: 0.8; margin-bottom: 2px; }
+.learned-pill.link { cursor: pointer; font: inherit; font-size: 13px; font-weight: 600; transition: transform 0.2s, box-shadow 0.2s; }
+.learned-pill.link:hover { transform: translateY(-2px); box-shadow: 0 6px 14px rgba(0, 0, 0, 0.1); }
+/* aya builds (home) */
+.bring-word { font-size: 40px; line-height: 1; }
+.bring-txt { font-size: 18px; }
+@media (max-width: 860px) { .bring-word { font-size: 30px; } .bring-txt { font-size: 15px; } .xp-filters button { font-size: 13px; padding: 8px 13px; } }

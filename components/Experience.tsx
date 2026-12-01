@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import { GNOSIS_FLOW, IMAGES, LINKS, type Dict, type ExperienceId } from "@/lib/content";
+import { FILTERS, GNOSIS_FLOW, IMAGES, LINKS, TAG_KEYS, XP_KEYS, type Dict, type ExperienceId } from "@/lib/content";
 import { useShell } from "./Shell";
 import { IconArrow, Img } from "./ui";
 import CaseStudy from "./CaseStudy";
@@ -10,22 +10,34 @@ import CaseStudy from "./CaseStudy";
 const IDS: ExperienceId[] = ["samara", "gnosis", "vebetter", "dusa", "freelance"];
 
 /** The open tab follows the URL hash (/experience#gnosis), so links from the home page open the right one. */
-function useOpenTab(): [ExperienceId, (id: ExperienceId) => void] {
+/** Open tab (#id) and active filter (?f=key), both kept in the URL. */
+function useHub(): [ExperienceId, (id: ExperienceId) => void, string | null, (f: string | null) => void] {
   const [open, setOpen] = useState<ExperienceId>("samara");
+  const [filter, setFilterState] = useState<string | null>(null);
+  const write = (id: ExperienceId, f: string | null) =>
+    history.replaceState(null, "", `${location.pathname}${f ? `?f=${f}` : ""}#${id}`);
   useEffect(() => {
     const read = () => {
+      const f = new URLSearchParams(window.location.search).get("f");
+      const key = f && FILTERS[f] ? f : null;
+      setFilterState(key);
       const id = decodeURIComponent(window.location.hash.slice(1)) as ExperienceId;
       if (IDS.includes(id)) setOpen(id);
+      else if (key) setOpen(IDS.find((x) => XP_KEYS[x].includes(key)) ?? "samara");
     };
     read();
     window.addEventListener("hashchange", read);
     return () => window.removeEventListener("hashchange", read);
   }, []);
-  const select = (id: ExperienceId) => {
-    setOpen(id);
-    history.replaceState(null, "", `#${id}`);
+  const select = (id: ExperienceId) => { setOpen(id); write(id, filter); };
+  const setFilter = (f: string | null) => {
+    setFilterState(f);
+    const next = f && !XP_KEYS[open].includes(f) ? (IDS.find((x) => XP_KEYS[x].includes(f)) ?? open) : open;
+    setOpen(next);
+    write(next, f);
+    document.querySelector(".xp-filters")?.scrollIntoView({ behavior: "smooth", block: "start" });
   };
-  return [open, select];
+  return [open, select, filter, setFilter];
 }
 
 /** Simple panel for experiences without a full case study: same frame and size as CaseStudy. */
@@ -84,7 +96,10 @@ function SubHead({ title, count, years, L }: { title: string; count: number; yea
 
 export function Experience() {
   const { L, lang } = useShell();
-  const [open, select] = useOpenTab();
+  const [open, select, filter, setFilter] = useHub();
+  const shared = (key: string) => IDS.filter((x) => XP_KEYS[x].includes(key) || TAG_KEYS[x]?.includes(key)).length > 1;
+  const matches = (id: ExperienceId) => !filter || XP_KEYS[id].includes(filter);
+  const count = (key: string) => IDS.filter((x) => XP_KEYS[x].includes(key)).length;
   const split = (lab: string) => { const parts = lab.split(" · "); return { role: parts[0], years: parts[parts.length - 1] }; };
   const tabs: { id: ExperienceId; title: string; lab: string }[] = [
     { id: "samara", title: "Samara Stories", lab: L.samLab },
@@ -93,6 +108,12 @@ export function Experience() {
     { id: "dusa", title: "Dusa Labs", lab: L.dusaLab },
     { id: "freelance", title: "Freelance", lab: L.freeLab },
   ];
+  // Keep the active filter visible in the scrollable filter bar.
+  useEffect(() => {
+    const bar = document.querySelector<HTMLElement>(".xp-filters");
+    const el = bar?.querySelector<HTMLElement>('[aria-pressed="true"]');
+    if (bar && el) bar.scrollTo({ left: Math.max(0, el.offsetLeft - bar.offsetLeft - 4), behavior: "smooth" });
+  }, [filter]);
   // Keep the open tab visible in the (scrollable, on mobile) tab bar.
   useEffect(() => {
     const el = document.getElementById(`tab-${open}`);
@@ -103,11 +124,18 @@ export function Experience() {
   return (
     <>
       <SubHead title={L.exp} count={5} years="2021 — 2026" L={L} />
+      <div className="xp-filters" role="group" aria-label={L.learned}>
+        <button aria-pressed={!filter} onClick={() => setFilter(null)}>{L.allXp}<span>{IDS.length}</span></button>
+        {Object.keys(FILTERS).map((k) => (
+          <button key={k} aria-pressed={filter === k} onClick={() => setFilter(filter === k ? null : k)}>{FILTERS[k][lang]}<span>{count(k)}</span></button>
+        ))}
+      </div>
       <div className="xp-tabs" role="tablist" aria-label={L.xpTabs}>
-        {tabs.map((t) => {
+        {[...tabs.filter((t) => matches(t.id)), ...tabs.filter((t) => !matches(t.id))].map((t) => {
           const { role, years } = split(t.lab);
           return (
-            <button key={t.id} id={`tab-${t.id}`} role="tab" aria-selected={open === t.id} aria-controls="xp-panel" className="xp-tab" onClick={() => select(t.id)}>
+            <button key={t.id} id={`tab-${t.id}`} role="tab" aria-selected={open === t.id} aria-controls="xp-panel" className={`xp-tab ${matches(t.id) ? "" : "dim"}`} onClick={() => select(t.id)}>
+              {!matches(t.id) && <span className="xp-tab-more">{L.more}</span>}
               <span className="serif xp-tab-title">{t.title}</span>
               <span className="xp-tab-role">{role}</span>
               <span className="xp-tab-years">{years}</span>
@@ -119,8 +147,8 @@ export function Experience() {
       <div id="xp-panel" role="tabpanel" aria-labelledby={`tab-${open}`} className="xp-panel" key={open}>
         {open === "samara" && (
           <CaseStudy
-            learnedLabel={L.learned}
-            id="samara"
+            learnedLabel={L.learned} onTag={setFilter} isShared={shared}
+            id="samara" tagKeys={TAG_KEYS.samara}
             className="in-tab"
             title="Samara Stories"
             data={L.samCase}
@@ -136,8 +164,8 @@ export function Experience() {
         )}
         {open === "gnosis" && (
           <CaseStudy
-            learnedLabel={L.learned}
-            id="gnosis"
+            learnedLabel={L.learned} onTag={setFilter} isShared={shared}
+            id="gnosis" tagKeys={TAG_KEYS.gnosis}
             className="in-tab"
             title="Gnosis App"
             data={L.gnoCase}
@@ -152,8 +180,8 @@ export function Experience() {
         )}
         {open === "vebetter" && (
           <CaseStudy
-            learnedLabel={L.learned}
-            id="vebetter"
+            learnedLabel={L.learned} onTag={setFilter} isShared={shared}
+            id="vebetter" tagKeys={TAG_KEYS.vebetter}
             className="in-tab"
             title="VeBetterDAO"
             data={L.veCase}
@@ -169,8 +197,8 @@ export function Experience() {
         )}
         {open === "dusa" && (
           <CaseStudy
-            learnedLabel={L.learned}
-            id="dusa"
+            learnedLabel={L.learned} onTag={setFilter} isShared={shared}
+            id="dusa" tagKeys={TAG_KEYS.dusa}
             className="in-tab"
             title="Dusa Labs"
             data={L.dusaCase}
