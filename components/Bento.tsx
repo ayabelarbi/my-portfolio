@@ -7,11 +7,11 @@ import { useShell } from "./Shell";
 import Avatar from "./Avatar";
 import { Folder, IconArrow, IconGitHub, IconLinkedIn, IconMail, Img } from "./ui";
 
-type TileId = "hello" | "folders" | "contact" | "bring" | "work" | "projects" | "clock" | "skills" | "community" | "stickers";
+type TileId = "hello" | "folders" | "contact" | "bring" | "work" | "projects" | "clock" | "skills" | "community";
 type SkillTab = "product" | "tech" | "ai";
 
 /** Default order of the bento. Reloading the page brings it back. */
-const BASE: TileId[] = ["hello", "folders", "contact", "bring", "work", "projects", "clock", "skills", "community", "stickers"];
+const BASE: TileId[] = ["hello", "folders", "contact", "work", "bring", "projects", "clock", "skills", "community"];
 
 /** w/h = desktop span (4 columns), mw/mh = mobile span (2 columns), back = card can flip. */
 const SPANS: Record<TileId, { w: number; h: number; mw: number; mh: number; back: boolean }> = {
@@ -23,8 +23,7 @@ const SPANS: Record<TileId, { w: number; h: number; mw: number; mh: number; back
   projects: { w: 1, h: 1, mw: 1, mh: 1, back: false },
   clock: { w: 1, h: 1, mw: 1, mh: 1, back: false },
   skills: { w: 2, h: 1, mw: 2, mh: 2, back: true },
-  community: { w: 2, h: 1, mw: 2, mh: 2, back: false },
-  stickers: { w: 2, h: 1, mw: 2, mh: 2, back: false },
+  community: { w: 4, h: 1, mw: 2, mh: 2, back: false },
 };
 const TEASE: TileId[] = ["hello", "skills"];
 
@@ -279,31 +278,6 @@ function Front({ id, c, onFlip }: { id: TileId; c: FaceCtx; onFlip: () => void }
             </div>
             <div className="serif comm-title">{L.commTitle}</div>
             <div style={{ fontSize: 13, opacity: 0.85 }}>{L.commMore}</div>
-          </div>
-        </div>
-      );
-    case "stickers":
-      return (
-        <div className="face">
-          <div className="build">
-            <div className="serif build-word">aya <i className="accent">builds</i></div>
-            <div className="build-flow">
-              {L.build.steps.map((step, k) => (
-                <Fragment key={step}>
-                  <span className={`stk build-node n${k}`}>{step}</span>
-                  {k < L.build.legs.length && (
-                    <div className="build-leg">
-                      <span className="build-arrow" aria-hidden="true" />
-                      <div className="build-tools">
-                        {L.build.legs[k].map((t, j) => (
-                          <span key={t} className="stk build-tool" style={{ transform: `rotate(${[-3, 2, -1, 3, -2][j % 5]}deg)` }}>{t}</span>
-                        ))}
-                      </div>
-                    </div>
-                  )}
-                </Fragment>
-              ))}
-            </div>
           </div>
         </div>
       );

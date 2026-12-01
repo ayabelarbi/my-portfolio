@@ -238,13 +238,6 @@ export const T = {
     prod: ["Product discovery", "User research", "User journey redesign", "Onboarding & referral", "UX/UI", "Prioritization & trade-offs", "MVP → production", "Growth & acquisition"],
     tech: ["TypeScript", "React / Next.js", "Svelte 5 / SvelteKit 2", "iOS", "React Native / Expo", "REST APIs & webhooks", "Auth", "Integration patterns", "WebSockets", "CI/CD"],
     ai: [["Ag", "Agents"], ["Pi", "Pipelines"], ["RAG", "RAG & vector DBs"], ["MCP", "MCP"], ["EL", "Audio (ElevenLabs)"]] as [string, string][],
-    build: {
-      steps: ["Idea", "Concept", "Production"],
-      legs: [
-        ["User research", "Figma", "Prototypes", "AI agents"],
-        ["CI/CD", "E2E tests", "QA", "PostHog", "Vercel · App Store"],
-      ],
-    },
     bringLab: "What I bring",
     bring: [
       { title: "Integration engineer", proof: "Protocols: Circles SDK, DeFiLlama", href: "/experience#gnosis" },
@@ -417,13 +410,6 @@ export const T = {
     prod: ["Product discovery", "Recherche utilisateur", "Refonte de parcours", "Onboarding & parrainage", "UX/UI", "Priorisation & arbitrages", "MVP → production", "Growth & acquisition"],
     tech: ["TypeScript", "React / Next.js", "Svelte 5 / SvelteKit 2", "iOS", "React Native / Expo", "APIs REST & webhooks", "Authentification", "Patterns d'intégration", "WebSockets", "CI/CD"],
     ai: [["Ag", "Agents"], ["Pi", "Pipelines"], ["RAG", "RAG & bases vectorielles"], ["MCP", "MCP"], ["EL", "Audio (ElevenLabs)"]] as [string, string][],
-    build: {
-      steps: ["Idée", "Concept", "Production"],
-      legs: [
-        ["Recherche UX", "Figma", "Prototypes", "Agents IA"],
-        ["CI/CD", "Tests E2E", "QA", "PostHog", "Vercel · App Store"],
-      ],
-    },
     bringLab: "Ce que j'apporte",
     bring: [
       { title: "Ingénieure intégration", proof: "Protocoles : SDK Circles, DeFiLlama", href: "/experience#gnosis" },
