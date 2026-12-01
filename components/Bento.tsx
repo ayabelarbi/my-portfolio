@@ -289,7 +289,11 @@ function Back({ id, L, onFlip }: { id: TileId; L: Dict; onFlip: () => void }) {
       {id === "hello" && (
         <>
           <div className="lab">{L.about}</div>
-          <div className="about-text">{L.aboutText}</div>
+          <ul className="insights">
+            {L.insights.map(([icon, text]) => (
+              <li key={text}><span className="ins-ic" aria-hidden="true">{icon}</span>{text}</li>
+            ))}
+          </ul>
           {L.aboutPh && <div style={{ fontSize: 14, opacity: 0.7 }}>{L.aboutPh}</div>}
           <dl className="facts">
             {L.facts.map(([k, v]) => (

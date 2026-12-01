@@ -237,8 +237,13 @@ export const T = {
     tech: ["TypeScript", "React / Next.js", "Svelte 5 / SvelteKit 2", "iOS", "React Native / Expo", "REST APIs & webhooks", "Auth", "Integration patterns", "WebSockets", "CI/CD"],
     ai: [["Ag", "Agents"], ["Pi", "Pipelines"], ["RAG", "RAG & vector DBs"], ["MCP", "MCP"], ["EL", "Audio (ElevenLabs)"]] as [string, string][],
     about: "About",
-    aboutText:
-      "Computer science & philosophy at Sorbonne, then a master's in fintech engineering at ESILV. I've mostly built in fintech and emerging tech like blockchain, but what drives me is impact. I'm mission-driven: the products I build are how I try to make a real difference in people's lives.",
+    aboutText: "",
+    insights: [
+      ["📱", "Shipped an iOS app end to end"],
+      ["🪄", "Pixel-perfect UX/UI"],
+      ["💳", "3+ fintech products, with real users"],
+      ["⚡", "Real-time data, made clear in the UI"],
+    ] as [string, string][],
     aboutPh: "",
     facts: [["Based in", "Paris · Remote"], ["Languages", "French · English"], ["Hobbies", "Hiking · Travel · Gym · Learning languages"], ["Experience", "4+ years"]] as [string, string][],
     vol: "Volunteering & talks",
@@ -278,11 +283,11 @@ export const T = {
     },
     gnoCase: {
       headline: "A money app built on the Circles protocol: the new generation of money.",
-      tags: ["#Fintech", "#Web3", "#SvelteKit"],
+      tags: ["#Fintech", "#Web3", "#SvelteKit", "#Webhooks", "#RealTime"],
       category: "Fintech · Mobile app",
       year: "Year: 2026",
       role: "Role: Frontend & product engineer",
-      roleText: "I worked hand in hand with product and engineering, from the flow to the shipped component — SvelteKit 2, Svelte 5 and the Circles SDK.",
+      roleText: "I worked hand in hand with product and engineering, from the flow to the shipped component — SvelteKit 2, Svelte 5, the Circles SDK, and webhooks so users see their money move instantly.",
       chapters: [
         { title: "Invitation system", line: "A new way to invite friends, end to end.", detail: "Front-end integration of the new invite mechanism: create an invite, confirm it with a passkey, share the link, track who joined. The stake: 3,000+ active users moving from the old invitation system to the new one." },
         { title: "Rewards", line: "gCRC rewards that work like cashback.", detail: "Integration of a new money protocol in the app: users earn gCRC rewards on their activity, on the principle of cashback." },
@@ -394,8 +399,13 @@ export const T = {
     tech: ["TypeScript", "React / Next.js", "Svelte 5 / SvelteKit 2", "iOS", "React Native / Expo", "APIs REST & webhooks", "Authentification", "Patterns d'intégration", "WebSockets", "CI/CD"],
     ai: [["Ag", "Agents"], ["Pi", "Pipelines"], ["RAG", "RAG & bases vectorielles"], ["MCP", "MCP"], ["EL", "Audio (ElevenLabs)"]] as [string, string][],
     about: "À propos",
-    aboutText:
-      "Double licence informatique et philosophie à la Sorbonne, puis un master en ingénierie fintech à l'ESILV. J'ai surtout construit dans la fintech et les nouvelles technologies comme la blockchain, mais ce qui me guide, c'est l'impact. J'avance avec une mission : les produits que je construis sont ma façon d'améliorer concrètement la vie des gens.",
+    aboutText: "",
+    insights: [
+      ["📱", "Une app iOS livrée de A à Z"],
+      ["🪄", "UX/UI au pixel près"],
+      ["💳", "3+ fintechs, avec de vrais utilisateurs"],
+      ["⚡", "Données temps réel, claires à l'écran"],
+    ] as [string, string][],
     aboutPh: "",
     facts: [["Basée à", "Paris · Remote"], ["Langues", "Français · Anglais"], ["Loisirs", "Randonnée · Voyages · Sport · Apprendre des langues"], ["Expérience", "4+ ans"]] as [string, string][],
     vol: "Bénévolat & talks",
@@ -435,11 +445,11 @@ export const T = {
     },
     gnoCase: {
       headline: "Une app de paiement construite sur le protocole Circles : la nouvelle génération de monnaie.",
-      tags: ["#Fintech", "#Web3", "#SvelteKit"],
+      tags: ["#Fintech", "#Web3", "#SvelteKit", "#Webhooks", "#RealTime"],
       category: "Fintech · App mobile",
       year: "Année : 2026",
       role: "Rôle : ingénieure frontend & produit",
-      roleText: "J'ai travaillé main dans la main avec le produit et l'ingénierie, du parcours au composant livré — SvelteKit 2, Svelte 5 et le SDK Circles.",
+      roleText: "J'ai travaillé main dans la main avec le produit et l'ingénierie, du parcours au composant livré — SvelteKit 2, Svelte 5, le SDK Circles, et des webhooks pour que l'utilisateur voie son argent bouger en temps réel.",
       chapters: [
         { title: "Système d'invitation", line: "Une nouvelle façon d'inviter ses proches, de bout en bout.", detail: "Intégration front du nouveau mécanisme d'invitation : créer une invitation, la confirmer avec une passkey, partager le lien, suivre qui a rejoint. L'enjeu : plus de 3 000 utilisateurs actifs à migrer de l'ancien système d'invitation vers le nouveau." },
         { title: "Récompenses", line: "Des récompenses en gCRC, comme du cashback.", detail: "Intégration d'un nouveau protocole monétaire dans l'app : les utilisateurs gagnent des gCRC sur leur activité, sur le principe du cashback." },

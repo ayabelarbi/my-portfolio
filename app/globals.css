@@ -381,3 +381,13 @@ video.case2-shot { z-index: 1; }
 .case2-top { gap: 10px; }
 .case2-kicker { color: var(--accent); margin-bottom: -2px; }
 @media (max-width: 860px) { .case2-kicker:empty, .case2-top .case2-kicker { min-height: 0; } }
+
+/* About: key insights, readable in 5 seconds */
+.insights { list-style: none; margin: 12px 0 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+.insights li { display: flex; align-items: center; gap: 12px; font-size: 20px; font-weight: 600; line-height: 1.25; }
+.ins-ic { flex: 0 0 auto; width: 36px; height: 36px; border-radius: 10px; display: flex; align-items: center; justify-content: center; background: rgba(255, 255, 255, 0.12); font-size: 18px; }
+@media (max-width: 860px) {
+  .insights { gap: 6px; margin-top: 6px; }
+  .insights li { font-size: 14px; gap: 8px; }
+  .ins-ic { width: 26px; height: 26px; border-radius: 8px; font-size: 13px; }
+}
