@@ -2,7 +2,13 @@ import type { Metadata, Viewport } from "next";
 import Shell from "@/components/Shell";
 import "./globals.css";
 
+// Absolute base for the share preview image: the production domain on Vercel, localhost otherwise.
+const site = process.env.VERCEL_PROJECT_PRODUCTION_URL
+  ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
+  : "http://localhost:3000";
+
 export const metadata: Metadata = {
+  metadataBase: new URL(site),
   title: "Aya Belarbi · Full-stack & Product Engineer",
   description:
     "Full-stack & product engineer in Paris. I take products from idea to production: fintech, Web3, mobile and generative AI. Founder of Samara Stories.",
@@ -11,6 +17,7 @@ export const metadata: Metadata = {
     description: "I take products from idea to production: fintech, Web3, mobile and generative AI.",
     type: "website",
   },
+  twitter: { card: "summary_large_image" },
 };
 
 export const viewport: Viewport = {
