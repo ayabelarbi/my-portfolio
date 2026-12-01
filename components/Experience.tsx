@@ -103,15 +103,6 @@ export function Experience() {
   return (
     <>
       <SubHead title={L.exp} count={5} years="2021 — 2026" L={L} />
-      <div className="kpis" aria-label={L.kpiTitle}>
-        {L.kpis.map((k) => (
-          <button key={k.title} className="kpi" onClick={() => { select(k.tab); document.getElementById("xp-panel")?.scrollIntoView({ behavior: "smooth", block: "start" }); }}>
-            <span className="lab">{k.title}</span>
-            <span className="kpi-num"><b className="serif">{k.big}</b> {k.unit}</span>
-            <span className="kpi-proof">{k.proof} →</span>
-          </button>
-        ))}
-      </div>
       <div className="xp-tabs" role="tablist" aria-label={L.xpTabs}>
         {tabs.map((t) => {
           const { role, years } = split(t.lab);

@@ -7,6 +7,7 @@ const ROMAN = ["I", "II", "III", "IV", "V", "VI"];
 
 export type CaseChapter = { title: string; line: string; detail: string };
 export type CaseData = {
+  kpi?: string;
   kicker?: string;
   headline: string;
   tags: string[];
@@ -102,6 +103,7 @@ export default function CaseStudy({
               <div className="case2-title">{title}</div>
               <div className="case2-cat">{data.category}</div>
             </div>
+            {data.kpi && <span className="case2-kpi">{data.kpi}</span>}
           </div>
         </div>
 

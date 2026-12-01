@@ -434,15 +434,6 @@ video.case2-shot { z-index: 1; }
 .learned-pill { font-size: 13px; font-weight: 600; color: var(--ink); background: var(--tile); border: 1px solid color-mix(in srgb, var(--ink) 12%, transparent); padding: 5px 11px; border-radius: 999px; }
 .learned-lab + .learned-pill { background: var(--accent); color: var(--on-accent); border-color: transparent; }
 
-/* Experience: KPIs recruiters can read in 5 seconds */
-.kpis { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-bottom: 14px; }
-.kpi { text-align: left; border: none; cursor: pointer; font: inherit; color: var(--ink); background: var(--tile); border-radius: 22px; padding: 18px 20px; display: flex; flex-direction: column; gap: 6px; transition: transform 0.25s, box-shadow 0.25s; }
-.kpi:hover { transform: translateY(-3px); box-shadow: 0 12px 28px rgba(0, 0, 0, 0.08); }
-.kpi-num { font-size: 15px; font-weight: 600; line-height: 1.25; }
-.kpi-num b { font-size: 46px; font-weight: 400; line-height: 1; color: var(--accent); margin-right: 4px; }
-.kpi-proof { font-size: 13px; color: var(--muted); margin-top: auto; }
-@media (max-width: 860px) {
-  .kpis { grid-template-columns: minmax(0, 1fr); gap: 8px; }
-  .kpi { padding: 14px 16px; }
-  .kpi-num b { font-size: 36px; }
-}
+/* One key number per experience, in the demo's bottom bar */
+.case2-kpi { align-self: flex-end; font-size: 13px; font-weight: 700; padding: 6px 12px; border-radius: 999px; background: #fff; color: #14110f; white-space: nowrap; }
+@media (max-width: 860px) { .case2-kpi { font-size: 12px; white-space: normal; } }
