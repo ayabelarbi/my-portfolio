@@ -47,7 +47,13 @@ export default function CaseStudy({
 }) {
   const [chapter, setChapter] = useState(0);
   const [step, setStep] = useState(0);
-  const screens = slides[chapter] ?? [];
+  // A chapter without its own media reuses the closest earlier one (then the first available),
+  // so every chapter always shows a real image or video.
+  const fallback = () => {
+    for (let k = chapter - 1; k >= 0; k--) if (slides[k]?.length) return slides[k];
+    return Object.values(slides).find((v) => v?.length) ?? [];
+  };
+  const screens = slides[chapter]?.length ? slides[chapter] : fallback();
   const ch = data.chapters[chapter];
 
   useEffect(() => { setStep(0); }, [chapter]);
