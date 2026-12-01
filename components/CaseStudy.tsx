@@ -16,7 +16,7 @@ export type CaseData = {
   roleText: string;
   chapters: CaseChapter[];
 };
-export type CaseSlide = { image?: string; video?: string; caption: string; wide?: boolean };
+export type CaseSlide = { image?: string; video?: string; caption: string; wide?: boolean; device?: boolean };
 
 /**
  * Case study block: a headline, then the demo on the left and the explanation on the right,
@@ -89,9 +89,9 @@ export default function CaseStudy({
                 <div className="case2-screens">
                 {screens.map((s, k) => (
                   s.video ? (
-                    <video key={s.video} src={s.video} className={`case2-shot ${s.wide ? "wide" : ""}`}
+                    <video key={s.video} src={s.video} className={`case2-shot ${s.wide ? "wide" : ""} ${s.device ? "device" : ""}`}
                       style={{ opacity: k === step ? 1 : 0, transform: `translateY(${k === step ? 0 : 10}px)` }}
-                      aria-hidden={k !== step} loop muted playsInline controls />
+                      aria-hidden={k !== step} loop muted playsInline autoPlay {...(s.device ? {} : { controls: true })} />
                   ) : (
                     <img key={s.image} src={s.image} alt={s.caption} className={`case2-shot ${s.wide ? "wide" : ""}`}
                       style={{ opacity: k === step ? 1 : 0, transform: `translateY(${k === step ? 0 : 10}px)` }} aria-hidden={k !== step} />

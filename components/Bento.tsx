@@ -69,15 +69,32 @@ export default function Bento() {
     [n[i], n[j]] = [b, a];
     return n;
   });
-  // Rearrange mode: tap a card, then another one to swap them (works with a finger too).
-  const onTap = (e: React.MouseEvent, id: TileId) => {
-    if (!edit) return;
-    e.preventDefault();
-    e.stopPropagation();
+  // Rearrange mode: tap a card, then another one to swap them.
+  const pick = (id: TileId) => {
     if (!sel) setSel(id);
     else if (sel === id) setSel(null);
     else { swap(sel, id); setSel(null); }
   };
+  const onTap = (e: React.MouseEvent, id: TileId) => {
+    if (!edit) return;
+    e.preventDefault();
+    e.stopPropagation();
+    if (touched.current) { touched.current = false; return; } // already handled by the touch
+    pick(id);
+  };
+  // On phones the tap is handled on touchend (iOS Safari can swallow clicks on draggable cards).
+  const touched = useRef(false);
+  const touchStart = useRef({ x: 0, y: 0 });
+  const onTouchEnd = (e: React.TouchEvent, id: TileId) => {
+    if (!edit) return;
+    const t = e.changedTouches[0];
+    if (Math.hypot(t.clientX - touchStart.current.x, t.clientY - touchStart.current.y) > 10) return; // a scroll
+    e.preventDefault();
+    touched.current = true;
+    pick(id);
+  };
+  const [fine, setFine] = useState(true);
+  useEffect(() => { setFine(window.matchMedia("(pointer: fine)").matches); }, []);
   const onDrop = (e: DragEvent, id: TileId) => {
     e.preventDefault();
     const from = drag.current;
@@ -100,7 +117,9 @@ export default function Bento() {
             key={id}
             className={cls}
             style={style}
-            draggable={edit}
+            draggable={edit && fine}
+            onTouchStart={(e) => { touchStart.current = { x: e.touches[0].clientX, y: e.touches[0].clientY }; }}
+            onTouchEnd={(e) => onTouchEnd(e, id)}
             onDragStart={(e) => { drag.current = id; e.dataTransfer.effectAllowed = "move"; e.dataTransfer.setData("text/plain", id); }}
             onDragOver={(e) => { if (!edit) return; e.preventDefault(); if (over !== id) setOver(id); }}
             onDrop={(e) => onDrop(e, id)}

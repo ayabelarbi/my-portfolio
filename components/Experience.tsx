@@ -156,9 +156,9 @@ export function Experience() {
             title="Samara Stories"
             data={L.samCase}
             slides={{
-              0: [{ video: "/work/onboarding.mp4", caption: "Onboarding" }],
-              1: [{ video: "/work/reading-center.mp4", caption: "Reading Center" }],
-              2: [{ video: "/work/training-center.mp4", caption: "Training Center" }],
+              0: [{ video: "/work/onboarding.mp4", caption: "Onboarding", device: true }],
+              1: [{ video: "/work/reading-center.mp4", caption: "Reading Center", device: true }],
+              2: [{ video: "/work/training-center.mp4", caption: "Training Center", device: true }],
             }}
             cover={IMAGES.samaraScreenshot}
             link={[LINKS.samaraAppStore, L.appStore]}

@@ -461,3 +461,7 @@ video.case2-shot { z-index: 1; }
 .face .bring-pill:hover { transform: rotate(0deg) translateY(-3px) scale(1.04) !important; background: var(--accent); color: var(--on-accent); }
 @media (max-width: 860px) { .face .bring-pill { font-size: 13px; padding: 7px 12px; } .face .bring-pill.p0 { font-size: 14px; } .face .bring-pill.p1 { font-size: 13.5px; } }
 .work-face { touch-action: pan-y; }
+
+/* Screen recordings shown inside an iPhone frame */
+.case2-shot.device { border-radius: 40px; border: 8px solid #0b0b0c; background: #000; box-shadow: 0 0 0 1.5px #3b3a3c, 0 0 0 3px #1a191b, 0 28px 60px rgba(0, 0, 0, 0.5); object-fit: cover; aspect-ratio: 384 / 848; height: calc(100% - 40px); width: auto; max-width: none; }
+@media (max-width: 860px) { .case2-shot.device { border-width: 6px; border-radius: 32px; } }
