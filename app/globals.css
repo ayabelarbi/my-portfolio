@@ -451,3 +451,24 @@ video.case2-shot { z-index: 1; }
 .bring-word { font-size: 40px; line-height: 1; }
 .bring-txt { font-size: 18px; }
 @media (max-width: 860px) { .bring-word { font-size: 30px; } .bring-txt { font-size: 15px; } .xp-filters button { font-size: 13px; padding: 8px 13px; } }
+
+/* What I bring: mini bento (2x2 + one wide) */
+.bring-grid { list-style: none; margin: 12px 0 0; padding: 0; flex: 1; min-height: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: 1fr; gap: 10px; }
+.bring-grid li.wide { grid-column: 1 / -1; }
+.face .bring-card { position: relative; z-index: 2; height: 100%; display: flex; flex-direction: column; justify-content: space-between; gap: 6px; padding: 14px 16px; border-radius: 18px; background: var(--soft); color: inherit; text-decoration: none; transition: background 0.25s, color 0.25s, transform 0.25s; }
+.bring-grid li.wide .bring-card { flex-direction: row; align-items: center; justify-content: flex-start; gap: 14px; }
+.bring-card .bring-n { font-size: 30px; line-height: 1; color: var(--accent); }
+.bring-card .bring-txt { font-size: 16px; line-height: 1.2; padding-right: 30px; }
+.bring-card .bring-go { position: absolute; top: 12px; right: 12px; background: var(--tile); }
+.bring-grid li.wide .bring-go { top: 50%; transform: translateY(-50%); }
+.face .bring-card:hover { background: var(--accent); color: var(--on-accent); transform: translateY(-2px); }
+.face .bring-card:hover .bring-n { color: inherit; }
+.bring-card:hover .bring-go { transform: rotate(45deg); }
+.bring-grid li.wide .bring-card:hover .bring-go { transform: translateY(-50%) rotate(45deg); }
+@media (max-width: 860px) {
+  .bring-grid { gap: 8px; }
+  .face .bring-card { padding: 12px; border-radius: 14px; }
+  .bring-card .bring-n { font-size: 24px; }
+  .bring-card .bring-txt { font-size: 14px; padding-right: 24px; }
+  .bring-card .bring-go { width: 24px; height: 24px; top: 10px; right: 10px; }
+}

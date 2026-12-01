@@ -175,11 +175,11 @@ function Front({ id, c, onFlip }: { id: TileId; c: FaceCtx; onFlip: () => void }
       ];
       return (
         <div className="face bring-face">
-          <div className="serif bring-word">{lang === "fr" ? <>Ce que j&apos;<i className="accent">apporte</i></> : <>What I <i className="accent">bring</i></>}</div>
-          <ol className="bring">
+          <div className="lab">{lang === "fr" ? "Ce que j'apporte" : "What I bring"}</div>
+          <ol className="bring-grid">
             {rows.map(([label, href], k) => (
-              <li key={href}>
-                <Link href={href} className="bring-row">
+              <li key={href} className={k === rows.length - 1 ? "wide" : ""}>
+                <Link href={href} className="bring-card">
                   <span className="serif bring-n">0{k + 1}</span>
                   <b className="bring-txt">{label}</b>
                   <span className="bring-go" aria-hidden="true"><IconArrow /></span>
