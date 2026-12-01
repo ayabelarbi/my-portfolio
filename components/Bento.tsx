@@ -175,7 +175,7 @@ function Front({ id, c, onFlip }: { id: TileId; c: FaceCtx; onFlip: () => void }
       ];
       return (
         <div className="face bring-face">
-          <div className="serif bring-word">aya <i className="accent">builds</i></div>
+          <div className="serif bring-word">{lang === "fr" ? <>Ce que j&apos;<i className="accent">apporte</i></> : <>What I <i className="accent">bring</i></>}</div>
           <ol className="bring">
             {rows.map(([label, href], k) => (
               <li key={href}>
