@@ -36,9 +36,8 @@ function Detail({ title, lab, text, cat, bg, link, visual }: {
   return (
     <section className="case2 in-tab">
       <div className="case2-top">
-        <span className="lab case2-kicker">{"\u00a0"}</span>
         <h2 className="case2-headline">{text}</h2>
-        <div className="case2-tags"><span>{cat}</span></div>
+        <div className="case2-tags learned"><span className="learned-pill">{cat}</span></div>
       </div>
       <div className="case2-row solo">
         <div className="case2-demo" style={{ background: bg }}>
@@ -104,6 +103,15 @@ export function Experience() {
   return (
     <>
       <SubHead title={L.exp} count={5} years="2021 — 2026" L={L} />
+      <div className="kpis" aria-label={L.kpiTitle}>
+        {L.kpis.map((k) => (
+          <button key={k.title} className="kpi" onClick={() => { select(k.tab); document.getElementById("xp-panel")?.scrollIntoView({ behavior: "smooth", block: "start" }); }}>
+            <span className="lab">{k.title}</span>
+            <span className="kpi-num"><b className="serif">{k.big}</b> {k.unit}</span>
+            <span className="kpi-proof">{k.proof} →</span>
+          </button>
+        ))}
+      </div>
       <div className="xp-tabs" role="tablist" aria-label={L.xpTabs}>
         {tabs.map((t) => {
           const { role, years } = split(t.lab);
@@ -120,6 +128,7 @@ export function Experience() {
       <div id="xp-panel" role="tabpanel" aria-labelledby={`tab-${open}`} className="xp-panel" key={open}>
         {open === "samara" && (
           <CaseStudy
+            learnedLabel={L.learned}
             id="samara"
             className="in-tab"
             title="Samara Stories"
@@ -136,6 +145,7 @@ export function Experience() {
         )}
         {open === "gnosis" && (
           <CaseStudy
+            learnedLabel={L.learned}
             id="gnosis"
             className="in-tab"
             title="Gnosis App"
@@ -151,6 +161,7 @@ export function Experience() {
         )}
         {open === "vebetter" && (
           <CaseStudy
+            learnedLabel={L.learned}
             id="vebetter"
             className="in-tab"
             title="VeBetterDAO"
@@ -167,6 +178,7 @@ export function Experience() {
         )}
         {open === "dusa" && (
           <CaseStudy
+            learnedLabel={L.learned}
             id="dusa"
             className="in-tab"
             title="Dusa Labs"

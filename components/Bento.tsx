@@ -172,8 +172,7 @@ function Front({ id, c, onFlip }: { id: TileId; c: FaceCtx; onFlip: () => void }
       return (
         <div className="face contact-face">
           <div className="contact-top">
-            <div className="lab">{L.meLab}</div>
-            <div className="serif contact-title">{L.sayHello}</div>
+            <a className="serif contact-title contact-cal" href={LINKS.cal} target="_blank" rel="noreferrer">{L.sayHello} <span className="accent">↗</span></a>
             <div className="soc-row">
               <a className="soc" href={LINKS.linkedin} target="_blank" rel="noreferrer" aria-label="LinkedIn"><IconLinkedIn /></a>
               <a className="soc" href={LINKS.github} target="_blank" rel="noreferrer" aria-label="GitHub"><IconGitHub /></a>

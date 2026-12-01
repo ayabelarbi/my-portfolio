@@ -25,7 +25,7 @@ export type CaseSlide = { image?: string; video?: string; caption: string; wide?
  * slides shows a presentation slide ("II — Rewards").
  */
 export default function CaseStudy({
-  id, title, data, slides, link, className = "", demoBg, cover, coverWide,
+  id, title, data, slides, link, className = "", demoBg, cover, coverWide, learnedLabel = "",
 }: {
   id: string;
   title: string;
@@ -38,6 +38,8 @@ export default function CaseStudy({
   cover?: string;
   /** When true the cover fills the background instead of showing as a small icon. */
   coverWide?: boolean;
+  /** Label shown before the "what I learned" pills. */
+  learnedLabel?: string;
 }) {
   const [chapter, setChapter] = useState(0);
   const [step, setStep] = useState(0);
@@ -54,9 +56,12 @@ export default function CaseStudy({
   return (
     <section id={id} className={`case2 ${className}`} aria-label={title}>
       <div className="case2-top">
-        <span className="lab case2-kicker">{data.kicker || "\u00a0"}</span>
+        {data.kicker && <span className="lab case2-kicker">{data.kicker}</span>}
         <h2 className="case2-headline">{data.headline}</h2>
-        <div className="case2-tags">{data.tags.map((t) => <span key={t}>{t}</span>)}</div>
+        <div className="case2-tags learned" aria-label={learnedLabel}>
+          <span className="learned-lab">{learnedLabel}</span>
+          {data.tags.map((t) => <span key={t} className="learned-pill">{t}</span>)}
+        </div>
       </div>
 
       <div className="case2-row">

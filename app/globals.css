@@ -334,7 +334,7 @@ video.case2-shot { z-index: 1; }
 
 /* Same frame for every experience: the block keeps its size across tabs and chapters */
 .case2-top { display: flex; flex-direction: column; justify-content: flex-start; gap: 14px; }
-@media (min-width: 861px) { .case2-top { min-height: 166px; } .case2-top .case2-headline { min-height: 2.3em; max-width: 1140px; } }
+@media (min-width: 861px) { .case2-top { min-height: 160px; justify-content: flex-end; } .case2-top .case2-headline { max-width: 1140px; font-size: clamp(24px, 2.4vw, 34px); } }
 @media (min-width: 861px) {
   .case2-row { height: 660px; }
   .case2-demo { min-height: 0; }
@@ -422,4 +422,27 @@ video.case2-shot { z-index: 1; }
   .build-arrow { width: 2px; height: auto; align-self: stretch; margin: 0; background: repeating-linear-gradient(180deg, currentColor 0 6px, transparent 6px 11px); }
   .build-arrow::after { right: -4px; top: auto; bottom: -6px; border: 5px solid transparent; border-top: 7px solid currentColor; }
   .build-tools { justify-content: flex-start; }
+}
+
+/* Contact: "Get in touch" books a call */
+.contact-cal { color: inherit; text-decoration: none; }
+.contact-cal:hover { color: var(--accent); }
+
+/* What I learned: visible pills instead of #hashtags */
+.case2-tags.learned { align-items: center; gap: 8px; }
+.learned-lab { font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); margin-right: 2px; }
+.learned-pill { font-size: 13px; font-weight: 600; color: var(--ink); background: var(--tile); border: 1px solid color-mix(in srgb, var(--ink) 12%, transparent); padding: 5px 11px; border-radius: 999px; }
+.learned-lab + .learned-pill { background: var(--accent); color: var(--on-accent); border-color: transparent; }
+
+/* Experience: KPIs recruiters can read in 5 seconds */
+.kpis { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-bottom: 14px; }
+.kpi { text-align: left; border: none; cursor: pointer; font: inherit; color: var(--ink); background: var(--tile); border-radius: 22px; padding: 18px 20px; display: flex; flex-direction: column; gap: 6px; transition: transform 0.25s, box-shadow 0.25s; }
+.kpi:hover { transform: translateY(-3px); box-shadow: 0 12px 28px rgba(0, 0, 0, 0.08); }
+.kpi-num { font-size: 15px; font-weight: 600; line-height: 1.25; }
+.kpi-num b { font-size: 46px; font-weight: 400; line-height: 1; color: var(--accent); margin-right: 4px; }
+.kpi-proof { font-size: 13px; color: var(--muted); margin-top: auto; }
+@media (max-width: 860px) {
+  .kpis { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+  .kpi { padding: 14px 16px; }
+  .kpi-num b { font-size: 36px; }
 }
