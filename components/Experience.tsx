@@ -99,6 +99,9 @@ export function Experience() {
   const [open, select, filter, setFilter] = useHub();
   const shared = (key: string) => IDS.filter((x) => XP_KEYS[x].includes(key) || TAG_KEYS[x]?.includes(key)).length > 1;
   const matches = (id: ExperienceId) => !filter || XP_KEYS[id].includes(filter);
+  // The filter bar only appears once a filter is used (home links, shared pills), not on a direct visit.
+  const [showFilters, setShowFilters] = useState(false);
+  useEffect(() => { if (filter) setShowFilters(true); }, [filter]);
   const count = (key: string) => IDS.filter((x) => XP_KEYS[x].includes(key)).length;
   const split = (lab: string) => { const parts = lab.split(" · "); return { role: parts[0], years: parts[parts.length - 1] }; };
   const tabs: { id: ExperienceId; title: string; lab: string }[] = [
@@ -124,12 +127,12 @@ export function Experience() {
   return (
     <>
       <SubHead title={L.exp} count={5} years="2021 — 2026" L={L} />
-      <div className="xp-filters" role="group" aria-label={L.learned}>
+      {showFilters && <div className="xp-filters" role="group" aria-label={L.learned}>
         <button aria-pressed={!filter} onClick={() => setFilter(null)}>{L.allXp}<span>{IDS.length}</span></button>
         {Object.keys(FILTERS).map((k) => (
           <button key={k} aria-pressed={filter === k} onClick={() => setFilter(filter === k ? null : k)}>{FILTERS[k][lang]}<span>{count(k)}</span></button>
         ))}
-      </div>
+      </div>}
       <div className="xp-tabs" role="tablist" aria-label={L.xpTabs}>
         {[...tabs.filter((t) => matches(t.id)), ...tabs.filter((t) => !matches(t.id))].map((t) => {
           const { role, years } = split(t.lab);
