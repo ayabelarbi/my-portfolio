@@ -127,10 +127,7 @@ export default function CaseStudy({
           )}
         </div>
       </div>
-      <div className="case2-foot">
-        <span className="lab">{data.role}</span>
-        <p>{data.roleText}</p>
-      </div>
+
     </section>
   );
 }
