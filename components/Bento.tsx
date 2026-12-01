@@ -18,7 +18,7 @@ const SPANS: Record<TileId, { w: number; h: number; mw: number; mh: number; back
   hello: { w: 2, h: 2, mw: 2, mh: 2, back: true },
   folders: { w: 1, h: 2, mw: 2, mh: 1, back: false },
   contact: { w: 1, h: 2, mw: 2, mh: 1, back: false },
-  bring: { w: 2, h: 1, mw: 2, mh: 1, back: false },
+  bring: { w: 2, h: 1, mw: 2, mh: 2, back: false },
   work: { w: 2, h: 2, mw: 2, mh: 2, back: false },
   projects: { w: 1, h: 1, mw: 1, mh: 1, back: false },
   clock: { w: 1, h: 1, mw: 1, mh: 1, back: false },
@@ -136,35 +136,21 @@ function FlipLayer({ L, onFlip, hint = true }: { L: Dict; onFlip: () => void; hi
   );
 }
 
-/** "What I bring": one strength at a time, auto-advancing like the Selected work carousel. */
-function BringCard({ L, lang }: { L: Dict; lang: "en" | "fr" }) {
+/** "What I bring" as a cloud of tilted pills (option B). */
+function BringCloud({ lang }: { lang: "en" | "fr" }) {
   const rows: [string, string][] = [
     ...(["integration", "pixel", "backend", "fast"] as const).map((k) => [FILTERS[k][lang], `/experience?f=${k}`] as [string, string]),
     [lang === "fr" ? "Enseigner le code" : "Teaching code", "/community"],
   ];
-  const [i, setI] = useState(0);
-  const [paused, setPaused] = useState(false);
-  useEffect(() => {
-    if (paused || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const t = setInterval(() => setI((n) => (n + 1) % rows.length), 3200);
-    return () => clearInterval(t);
-  }, [paused, rows.length]);
-  const [label, href] = rows[i];
+  const tilt = [-4, 3, -2, 4, -3];
   return (
-    <div className="face bring-face" onMouseEnter={() => setPaused(true)} onMouseLeave={() => setPaused(false)}>
-      <Link className="tilelink" href={href} aria-label={label} />
-      <div className="bring-top">
-        <span className="lab">{lang === "fr" ? "Ce que j'apporte" : "What I bring"}</span>
-        <span className="lab">{String(i + 1).padStart(2, "0")} / {String(rows.length).padStart(2, "0")}</span>
-      </div>
-      <div className="bring-slide" key={i}>
-        <span className="serif bring-n">{String(i + 1).padStart(2, "0")}</span>
-        <b className="bring-txt">{label}</b>
-        <span className="bring-see">{lang === "fr" ? "Voir" : "See"} ↗</span>
-      </div>
-      <div className="bring-bars">
-        {rows.map(([l], k) => (
-          <button key={l} aria-label={l} aria-current={k === i} className={k === i ? "on" : ""} onClick={() => setI(k)} />
+    <div className="face bring-face">
+      <span className="lab">{lang === "fr" ? "Ce que j'apporte" : "What I bring"}</span>
+      <div className="bring-cloud">
+        {rows.map(([label, href], k) => (
+          <Link key={href} href={href} className={`bring-pill p${k}`} style={{ transform: `rotate(${tilt[k]}deg)` }}>
+            {label} <span aria-hidden="true">↗</span>
+          </Link>
         ))}
       </div>
     </div>
@@ -204,7 +190,7 @@ function Front({ id, c, onFlip }: { id: TileId; c: FaceCtx; onFlip: () => void }
         </div>
       );
     case "bring":
-      return <BringCard L={L} lang={lang} />;
+      return <BringCloud lang={lang} />;
     case "contact":
       return (
         <div className="face contact-face">

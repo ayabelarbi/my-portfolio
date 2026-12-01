@@ -451,18 +451,12 @@ video.case2-shot { z-index: 1; }
 .bring-txt { font-size: 18px; }
 @media (max-width: 860px) { .bring-word { font-size: 30px; } .bring-txt { font-size: 15px; } .xp-filters button { font-size: 13px; padding: 8px 13px; } }
 
-/* What I bring: one strength at a time */
-.bring-face { justify-content: space-between; }
-.bring-top { display: flex; justify-content: space-between; }
-.bring-slide { display: flex; align-items: baseline; gap: 14px; flex-wrap: wrap; animation: pop 0.45s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
-.bring-slide .bring-n { font-size: 46px; line-height: 1; color: var(--accent); }
-.bring-slide .bring-txt { font-size: 24px; line-height: 1.15; }
-.bring-see { font-size: 13px; font-weight: 600; color: var(--muted); }
-.cell:hover .bring-see { color: var(--accent); }
-.bring-bars { display: flex; gap: 6px; position: relative; z-index: 2; }
-.bring-bars button { flex: 1; height: 4px; padding: 0; border: none; border-radius: 3px; background: color-mix(in srgb, var(--ink) 15%, transparent); cursor: pointer; transition: background 0.3s; }
-.bring-bars button.on { background: var(--accent); }
-@media (max-width: 860px) {
-  .bring-slide .bring-n { font-size: 34px; }
-  .bring-slide .bring-txt { font-size: 18px; }
-}
+
+/* What I bring: pill cloud (option B) */
+.bring-cloud { flex: 1; display: flex; flex-wrap: wrap; align-content: center; justify-content: center; gap: 10px 8px; }
+.face .bring-pill { position: relative; z-index: 2; text-decoration: none; font-weight: 700; font-size: 15px; padding: 9px 16px; border-radius: 999px; color: var(--accent); background: var(--panel); box-shadow: 0 2px 0 rgba(0, 0, 0, 0.08); transition: transform 0.25s, background 0.25s, color 0.25s; }
+.face .bring-pill.p0 { background: var(--ink); color: var(--page); font-size: 17px; }
+.face .bring-pill.p1 { background: var(--accent); color: var(--on-accent); font-size: 16px; }
+.face .bring-pill span { opacity: 0.6; }
+.face .bring-pill:hover { transform: rotate(0deg) translateY(-3px) scale(1.04) !important; background: var(--accent); color: var(--on-accent); }
+@media (max-width: 860px) { .face .bring-pill { font-size: 13px; padding: 7px 12px; } .face .bring-pill.p0 { font-size: 14px; } .face .bring-pill.p1 { font-size: 13.5px; } }
