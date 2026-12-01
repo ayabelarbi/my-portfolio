@@ -7,17 +7,18 @@ import { useShell } from "./Shell";
 import Avatar from "./Avatar";
 import { Folder, IconArrow, IconGitHub, IconLinkedIn, IconMail, Img } from "./ui";
 
-type TileId = "hello" | "folders" | "contact" | "work" | "projects" | "clock" | "skills" | "community" | "stickers";
+type TileId = "hello" | "folders" | "contact" | "bring" | "work" | "projects" | "clock" | "skills" | "community" | "stickers";
 type SkillTab = "product" | "tech" | "ai";
 
 /** Default order of the bento. Reloading the page brings it back. */
-const BASE: TileId[] = ["hello", "folders", "contact", "work", "projects", "clock", "skills", "community", "stickers"];
+const BASE: TileId[] = ["hello", "folders", "contact", "bring", "work", "projects", "clock", "skills", "community", "stickers"];
 
 /** w/h = desktop span (4 columns), mw/mh = mobile span (2 columns), back = card can flip. */
 const SPANS: Record<TileId, { w: number; h: number; mw: number; mh: number; back: boolean }> = {
   hello: { w: 2, h: 2, mw: 2, mh: 2, back: true },
   folders: { w: 1, h: 2, mw: 2, mh: 1, back: false },
   contact: { w: 1, h: 2, mw: 2, mh: 1, back: false },
+  bring: { w: 2, h: 2, mw: 2, mh: 2, back: false },
   work: { w: 2, h: 2, mw: 2, mh: 2, back: false },
   projects: { w: 1, h: 1, mw: 1, mh: 1, back: false },
   clock: { w: 1, h: 1, mw: 1, mh: 1, back: false },
@@ -166,6 +167,23 @@ function Front({ id, c, onFlip }: { id: TileId; c: FaceCtx; onFlip: () => void }
           <div className="lab">{L.projTile}</div>
           <div className="serif proj-title accent">{L.projTileTitle}</div>
           <div className="muted" style={{ fontSize: 14 }}>{L.projTileSub}</div>
+        </div>
+      );
+    case "bring":
+      return (
+        <div className="face bring-face">
+          <div className="lab">{L.bringLab}</div>
+          <ol className="bring">
+            {L.bring.map((b, k) => (
+              <li key={b.title}>
+                <Link href={b.href} className="bring-row">
+                  <span className="serif bring-n">0{k + 1}</span>
+                  <span className="bring-txt"><b>{b.title}</b><span>{b.proof}</span></span>
+                  <span className="bring-go" aria-hidden="true"><IconArrow /></span>
+                </Link>
+              </li>
+            ))}
+          </ol>
         </div>
       );
     case "contact":

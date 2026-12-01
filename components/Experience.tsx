@@ -160,7 +160,7 @@ export function Experience() {
             slides={{
               0: [{ video: "/work/vebetterdao-demo.mp4", caption: "App Onboarding" }],
               1: [{ video: "/work/vebetterdao-demo.mp4", caption: "Creator Wallet" }],
-              2: [{ video: "/work/vebetterdao-demo.mp4", caption: "UX & Frontend" }],
+              3: [{ video: "/work/vebetterdao-demo.mp4", caption: "UX & Frontend" }],
             }}
             cover="/work/vebetterdao-logo.png"
             link={[LINKS.vebetterdao, L.veLink]}

@@ -7,7 +7,6 @@ const ROMAN = ["I", "II", "III", "IV", "V", "VI"];
 
 export type CaseChapter = { title: string; line: string; detail: string };
 export type CaseData = {
-  kpi?: string;
   kicker?: string;
   headline: string;
   tags: string[];
@@ -103,7 +102,6 @@ export default function CaseStudy({
               <div className="case2-title">{title}</div>
               <div className="case2-cat">{data.category}</div>
             </div>
-            {data.kpi && <span className="case2-kpi">{data.kpi}</span>}
           </div>
         </div>
 
@@ -120,16 +118,18 @@ export default function CaseStudy({
               </button>
             ))}
           </div>
-          <div className="case2-role">
-            <div className="muted">{data.role}</div>
-            <p>{data.roleText}</p>
-            {link && (
+          {link && (
+            <div className="case2-role">
               <a className="case2-cta" href={link[0]} target="_blank" rel="noreferrer">
                 <span className="case2-cta-icon"><IconArrow /></span>{link[1].replace(" ↗", "")}
               </a>
-            )}
-          </div>
+            </div>
+          )}
         </div>
+      </div>
+      <div className="case2-foot">
+        <span className="lab">{data.role}</span>
+        <p>{data.roleText}</p>
       </div>
     </section>
   );
