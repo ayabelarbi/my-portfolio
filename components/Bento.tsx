@@ -11,7 +11,7 @@ type TileId = "hello" | "folders" | "contact" | "bring" | "work" | "projects" | 
 type SkillTab = "product" | "tech" | "ai";
 
 /** Default order of the bento. Reloading the page brings it back. */
-const BASE: TileId[] = ["hello", "folders", "contact", "work", "projects", "clock", "skills", "community", "bring"];
+const BASE: TileId[] = ["hello", "folders", "contact", "work", "bring", "projects", "clock", "skills", "community"];
 
 /** w/h = desktop span (4 columns), mw/mh = mobile span (2 columns), back = card can flip. */
 const SPANS: Record<TileId, { w: number; h: number; mw: number; mh: number; back: boolean }> = {
