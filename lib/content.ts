@@ -34,10 +34,10 @@ export const IMAGES = {
  * `phone: true` shows a phone screenshot whole, centred, instead of filling the slide.
  */
 export const SLIDES: { id: ExperienceId; label: string; caption: string; bg: string; image?: string; phone?: boolean; icon?: boolean }[] = [
-  { id: "samara", label: "Samara Stories — app icon", caption: "SAMARA STORIES · iOS · 2026", bg: "linear-gradient(160deg, #D9C8B0 0%, #A8957C 60%, #6E604F 100%)", image: "/work/samara-icon.webp", icon: true },
-  { id: "gnosis", label: "Gnosis App — welcome screen", caption: "GNOSIS APP · FINTECH · 2026", bg: "linear-gradient(160deg, #14105A 0%, #3A2BB8 45%, #FF6A2B 100%)", image: "/work/gnosis-welcome.webp", phone: true },
-  { id: "vebetter", label: "VeBetterDAO — marketplace", caption: "VEBETTERDAO · WEB3 · 2024–25", bg: "#1C3320", image: "/work/vebetterdao.webp" },
-  { id: "dusa", label: "Dusa Labs — trading", caption: "DUSA LABS · DEFI · 2023–24", bg: "#251D3A", image: "/work/dusa.webp" },
+  { id: "samara", label: "Samara Stories, app icon", caption: "SAMARA STORIES · iOS · 2026", bg: "linear-gradient(160deg, #D9C8B0 0%, #A8957C 60%, #6E604F 100%)", image: "/work/samara-icon.webp", icon: true },
+  { id: "gnosis", label: "Gnosis App, welcome screen", caption: "GNOSIS APP · FINTECH · 2026", bg: "linear-gradient(160deg, #14105A 0%, #3A2BB8 45%, #FF6A2B 100%)", image: "/work/gnosis-welcome.webp", phone: true },
+  { id: "vebetter", label: "VeBetterDAO, marketplace", caption: "VEBETTERDAO · WEB3 · 2024–25", bg: "#1C3320", image: "/work/vebetterdao.webp" },
+  { id: "dusa", label: "Dusa Labs, trading", caption: "DUSA LABS · DEFI · 2023–24", bg: "#251D3A", image: "/work/dusa.webp" },
 ];
 
 /** Gnosis case study: the invitation flow, one screen per step (shown on /experience). */
@@ -298,7 +298,7 @@ export const T = {
     yearLab: "Year",
     samLab: "Founder & product engineer · iOS · 2026",
     samLong: "Arabic reading & vocabulary app. Built and launched alone: strategy, UX, engineering, App Store, growth.",
-    gnoLab: "Frontend & product engineer · Jan – Jul 2026",
+    gnoLab: "Frontend & product engineer · Jan to Jul 2026",
     gnoText: "A money app built on the Circles protocol: create your own money, join communities, spend with a Visa card.",
     samCase: {
       kicker: "",
@@ -320,7 +320,7 @@ export const T = {
       category: "Fintech · Mobile app",
       year: "Year: 2026",
       role: "Role: Frontend & product engineer",
-      roleText: "I worked hand in hand with product and engineering, from the flow to the shipped component — SvelteKit 2, Svelte 5, the Circles SDK, and webhooks so users see their money move instantly.",
+      roleText: "I worked hand in hand with product and engineering, from the flow to the shipped component: SvelteKit 2, Svelte 5, the Circles SDK, and webhooks so users see their money move instantly.",
       chapters: [
         { title: "Invitation system", line: "A new way to invite friends, end to end.", detail: "Front-end integration of the new invite mechanism: create an invite, confirm it with a passkey, share the link, track who joined. The stake: 3,000+ active users moving from the old invitation system to the new one." },
         { title: "Rewards", line: "gCRC rewards that work like cashback.", detail: "Integration of a new money protocol in the app: users earn gCRC rewards on their activity, on the principle of cashback." },
@@ -340,10 +340,10 @@ export const T = {
       role: "Role: Full-stack & blockchain engineer",
       roleText: "Full-stack development inside a 6-person team: endorsement system, VePassport, creator wallet, treasury integration, UX improvements, and CI/CD quality.",
       chapters: [
-        { title: "App Onboarding", line: "Letting app creators join the marketplace on their own.", detail: "Built the sign-up flow for app creators: they fill a form, get a digital pass, and collect community votes to unlock weekly funding — no admin needed." },
-        { title: "Creator Wallet", line: "Giving app creators control over their funds.", detail: "Built the interface that lets creators split their funding between user rewards and operating costs, pause distributions, or redirect funds — all from a single dashboard." },
+        { title: "App Onboarding", line: "Letting app creators join the marketplace on their own.", detail: "Built the sign-up flow for app creators: they fill a form, get a digital pass, and collect community votes to unlock weekly funding. No admin needed." },
+        { title: "Creator Wallet", line: "Giving app creators control over their funds.", detail: "Built the interface that lets creators split their funding between user rewards and operating costs, pause distributions, or redirect funds, all from a single dashboard." },
         { title: "Milestone-based grants", line: "A secure backend that pays app developers step by step.", detail: "Designed the grant request and tracking flow, and a secure backend that automates staged grant payments to app developers once milestones are validated and eligibility criteria are met." },
-        { title: "UX & Frontend", line: "Dark mode, countdown timer, and polished UI.", detail: "Designed and shipped dark mode, a live countdown for voting deadlines, clearer error messages, and streamlined components — all initiated on my own to improve the daily experience." },
+        { title: "UX & Frontend", line: "Dark mode, countdown timer, and polished UI.", detail: "Designed and shipped dark mode, a live countdown for voting deadlines, clearer error messages, and streamlined components, all initiated on my own to improve the daily experience." },
       ],
     },
     dusaLab: "Full-stack & blockchain engineer · 2023–24",
@@ -357,12 +357,12 @@ export const T = {
       role: "Role: Full-stack & blockchain engineer",
       roleText: "Full-stack development: trading interfaces, points system with Discord integration, DeFiLlama adapter, technical documentation with Algolia search.",
       chapters: [
-        { title: "Trading Interface", line: "A new liquidity UI with live charts and APR estimates.", detail: "Redesigned the add-liquidity page inspired by Osmosis: interactive price charts (Recharts), estimated APR, adjustable price ranges, and real-time pool data — making it easier for users to provide liquidity." },
+        { title: "Trading Interface", line: "A new liquidity UI with live charts and APR estimates.", detail: "Redesigned the add-liquidity page inspired by Osmosis: interactive price charts (Recharts), estimated APR, adjustable price ranges, and real-time pool data, making it easier for users to provide liquidity." },
         { title: "Points & Engagement", line: "A loyalty system connecting Discord roles to on-chain rewards.", detail: "Built a points page where users connect their wallet, link their Discord account, and sign a transaction to verify identity. Discord roles (ambassador, OG Duser…) translate into bonus points, with a leaderboard and referral links to grow the community." },
         { title: "DeFiLlama Integration", line: "Publishing Dusa's metrics on the leading DeFi aggregator.", detail: "Wrote adapter code to extract TVL and transaction volume from the Dusa protocol and push them to DeFiLlama, giving traders and liquidity providers the visibility they need to make informed decisions." },
       ],
     },
-    freeLab: "Freelance & hackathons · 2021 – now",
+    freeLab: "Freelance & hackathons · since 2021",
     freeTitle: "10+ apps in 48 h",
     freeText: "Blockchain, cryptography and data privacy. Prizes at ETHDam, ETHBarcelona, ETHGlobal and WomenHack.",
     esilv: "Master's in Computer Engineering, Fintech & Blockchain",
@@ -464,7 +464,7 @@ export const T = {
     yearLab: "Année",
     samLab: "Fondatrice & ingénieure produit · iOS · 2026",
     samLong: "App de lecture et de vocabulaire arabe. Conçue et lancée seule : stratégie, UX, développement, App Store, croissance.",
-    gnoLab: "Ingénieure frontend & produit · janv. – juil. 2026",
+    gnoLab: "Ingénieure frontend & produit · janv. à juil. 2026",
     gnoText: "Une app de paiement sur le protocole Circles : créer sa propre monnaie, rejoindre des communautés, payer avec une carte Visa.",
     samCase: {
       kicker: "",
@@ -486,7 +486,7 @@ export const T = {
       category: "Fintech · App mobile",
       year: "Année : 2026",
       role: "Rôle : ingénieure frontend & produit",
-      roleText: "J'ai travaillé main dans la main avec le produit et l'ingénierie, du parcours au composant livré — SvelteKit 2, Svelte 5, le SDK Circles, et des webhooks pour que l'utilisateur voie son argent bouger en temps réel.",
+      roleText: "J'ai travaillé main dans la main avec le produit et l'ingénierie, du parcours au composant livré : SvelteKit 2, Svelte 5, le SDK Circles, et des webhooks pour que l'utilisateur voie son argent bouger en temps réel.",
       chapters: [
         { title: "Système d'invitation", line: "Une nouvelle façon d'inviter ses proches, de bout en bout.", detail: "Intégration front du nouveau mécanisme d'invitation : créer une invitation, la confirmer avec une passkey, partager le lien, suivre qui a rejoint. L'enjeu : plus de 3 000 utilisateurs actifs à migrer de l'ancien système d'invitation vers le nouveau." },
         { title: "Récompenses", line: "Des récompenses en gCRC, comme du cashback.", detail: "Intégration d'un nouveau protocole monétaire dans l'app : les utilisateurs gagnent des gCRC sur leur activité, sur le principe du cashback." },
@@ -506,10 +506,10 @@ export const T = {
       role: "Rôle : ingénieure full-stack & blockchain",
       roleText: "Développement full-stack dans une équipe de 6 : système d'endorsement, VePassport, wallet créateur, intégration Treasury, améliorations UX et qualité CI/CD.",
       chapters: [
-        { title: "Onboarding Apps", line: "Permettre aux créateurs d'apps de rejoindre la marketplace.", detail: "Construction du parcours d'inscription pour les créateurs : ils remplissent un formulaire, obtiennent un pass numérique, et collectent des votes de la communauté pour débloquer le financement hebdomadaire — sans intervention d'un admin." },
-        { title: "Wallet Créateur", line: "Donner aux créateurs le contrôle de leurs fonds.", detail: "Construction de l'interface qui permet aux créateurs de répartir leurs fonds entre récompenses utilisateurs et coûts opérationnels, de mettre en pause les distributions ou de rediriger les fonds — le tout depuis un seul tableau de bord." },
+        { title: "Onboarding Apps", line: "Permettre aux créateurs d'apps de rejoindre la marketplace.", detail: "Construction du parcours d'inscription pour les créateurs : ils remplissent un formulaire, obtiennent un pass numérique, et collectent des votes de la communauté pour débloquer le financement hebdomadaire, sans intervention d'un admin." },
+        { title: "Wallet Créateur", line: "Donner aux créateurs le contrôle de leurs fonds.", detail: "Construction de l'interface qui permet aux créateurs de répartir leurs fonds entre récompenses utilisateurs et coûts opérationnels, de mettre en pause les distributions ou de rediriger les fonds, le tout depuis un seul tableau de bord." },
         { title: "Subventions par jalons", line: "Un backend sécurisé qui paie les développeurs étape par étape.", detail: "Conception du parcours de demande et de suivi des subventions, et d'un backend sécurisé qui automatise les versements échelonnés aux développeurs d'apps, une fois les jalons validés et les critères d'éligibilité remplis." },
-        { title: "UX & Frontend", line: "Dark mode, compte à rebours et interface soignée.", detail: "Conception et livraison du dark mode, d'un compte à rebours pour les deadlines de vote, de messages d'erreur plus clairs et de composants rationalisés — le tout initié en autonomie pour améliorer l'expérience au quotidien." },
+        { title: "UX & Frontend", line: "Dark mode, compte à rebours et interface soignée.", detail: "Conception et livraison du dark mode, d'un compte à rebours pour les deadlines de vote, de messages d'erreur plus clairs et de composants rationalisés, le tout initié en autonomie pour améliorer l'expérience au quotidien." },
       ],
     },
     dusaLab: "Ingénieure full-stack & blockchain · 2023–24",
@@ -523,12 +523,12 @@ export const T = {
       role: "Rôle : ingénieure full-stack & blockchain",
       roleText: "Développement full-stack : interfaces de trading, système de points avec intégration Discord, adaptateur DeFiLlama, documentation technique avec recherche Algolia.",
       chapters: [
-        { title: "Interface de Trading", line: "Une nouvelle UI de liquidité avec charts et estimation d'APR.", detail: "Refonte de la page d'ajout de liquidité inspirée d'Osmosis : graphiques de prix interactifs (Recharts), APR estimé, ranges de prix ajustables et données de pool en temps réel — pour faciliter l'ajout de liquidité." },
+        { title: "Interface de Trading", line: "Une nouvelle UI de liquidité avec charts et estimation d'APR.", detail: "Refonte de la page d'ajout de liquidité inspirée d'Osmosis : graphiques de prix interactifs (Recharts), APR estimé, ranges de prix ajustables et données de pool en temps réel, pour faciliter l'ajout de liquidité." },
         { title: "Points & Engagement", line: "Un système de fidélité reliant les rôles Discord aux récompenses on-chain.", detail: "Construction d'une page Points où les utilisateurs connectent leur wallet, lient leur compte Discord et signent une transaction pour vérifier leur identité. Les rôles Discord (ambassador, OG Duser…) se traduisent en points bonus, avec un leaderboard et des liens de parrainage." },
         { title: "Intégration DeFiLlama", line: "Publier les métriques de Dusa sur l'agrégateur DeFi de référence.", detail: "Écriture d'adaptateurs pour extraire la TVL et le volume de transactions du protocole Dusa et les pousser vers DeFiLlama, donnant aux traders et fournisseurs de liquidité la visibilité nécessaire pour leurs décisions." },
       ],
     },
-    freeLab: "Freelance & hackathons · 2021 – auj.",
+    freeLab: "Freelance & hackathons · depuis 2021",
     freeTitle: "10+ apps en 48 h",
     freeText: "Blockchain, cryptographie et confidentialité. Primée à ETHDam, ETHBarcelona, ETHGlobal et WomenHack.",
     esilv: "Master Ingénierie informatique, Fintech & Blockchain",

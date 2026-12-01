@@ -236,7 +236,7 @@ function Front({ id, c, onFlip }: { id: TileId; c: FaceCtx; onFlip: () => void }
       return (
         <div className="face strong">
           <div className="lab">{L.clock}</div>
-          <div className="clock-time" suppressHydrationWarning>{c.time || "—"}</div>
+          <div className="clock-time" suppressHydrationWarning>{c.time || "·"}</div>
           <div style={{ fontSize: 13, opacity: 0.8 }}>{L.clockSub}</div>
         </div>
       );
@@ -312,8 +312,8 @@ function Back({ id, L, onFlip }: { id: TileId; L: Dict; onFlip: () => void }) {
       )}
       {id === "skills" && (
         <div className="skills-back" style={{ paddingRight: 36 }}>
-          <div><b>{L.skP}</b> — {L.skPText}</div>
-          <div><b>{L.skT}</b> — {L.skTText}</div>
+          <div><b>{L.skP}.</b> {L.skPText}</div>
+          <div><b>{L.skT}.</b> {L.skTText}</div>
         </div>
       )}
     </div>

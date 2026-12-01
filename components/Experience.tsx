@@ -126,7 +126,7 @@ export function Experience() {
 
   return (
     <>
-      <SubHead title={L.exp} count={5} years="2021 — 2026" L={L} />
+      <SubHead title={L.exp} count={5} years="2021 · 2026" L={L} />
       {showFilters && <div className="xp-filters" role="group" aria-label={L.learned}>
         <button aria-pressed={!filter} onClick={() => setFilter(null)}>{L.allXp}<span>{IDS.length}</span></button>
         {Object.keys(FILTERS).map((k) => (
@@ -229,12 +229,12 @@ export function Experience() {
 export function Education() {
   const { L } = useShell();
   const items = [
-    { lab: "2023 — 2025 · La Défense", title: L.esilv, school: "ESILV — Léonard de Vinci", chips: L.esilvChips, url: "" },
-    { lab: "2019 — 2023 · Paris", title: L.sorb, school: L.sorbSchool, chips: L.sorbChips, url: LINKS.sorbonne },
+    { lab: "2023 · 2025 · La Défense", title: L.esilv, school: "ESILV, Léonard de Vinci", chips: L.esilvChips, url: "" },
+    { lab: "2019 · 2023 · Paris", title: L.sorb, school: L.sorbSchool, chips: L.sorbChips, url: LINKS.sorbonne },
   ];
   return (
     <>
-      <SubHead title={L.edu} count={2} years="2019 — 2025" L={L} />
+      <SubHead title={L.edu} count={2} years="2019 · 2025" L={L} />
       <div className="sub-grid">
         {items.map((it, j) => (
           <div key={it.title} className="sub" style={{ minHeight: 300, animationDelay: `${j * 0.08}s` }}>

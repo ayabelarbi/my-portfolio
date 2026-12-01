@@ -3,12 +3,12 @@ import Shell from "@/components/Shell";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Aya Belarbi — Full-stack & Product Engineer",
+  title: "Aya Belarbi · Full-stack & Product Engineer",
   description:
-    "Full-stack & product engineer in Paris. I take products from idea to production — fintech, Web3, mobile and generative AI. Founder of Samara Stories.",
+    "Full-stack & product engineer in Paris. I take products from idea to production: fintech, Web3, mobile and generative AI. Founder of Samara Stories.",
   openGraph: {
-    title: "Aya Belarbi — Full-stack & Product Engineer",
-    description: "I take products from idea to production — fintech, Web3, mobile and generative AI.",
+    title: "Aya Belarbi · Full-stack & Product Engineer",
+    description: "I take products from idea to production: fintech, Web3, mobile and generative AI.",
     type: "website",
   },
 };
