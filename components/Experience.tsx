@@ -190,7 +190,7 @@ export function Experience() {
             data={L.veCase}
             slides={{
               0: [{ video: "/work/vebetterdao-demo.mp4", caption: "App Onboarding" }],
-              1: [{ video: "/work/vebetterdao-demo.mp4", caption: "Creator Wallet" }],
+              1: [{ video: "/work/vebetterdao-demo.mp4", caption: "Reward distribution" }],
               2: [{ video: "/work/vebetterdao-demo.mp4", caption: "Milestone-based grants" }],
               3: [{ video: "/work/vebetterdao-demo.mp4", caption: "UX & Frontend" }],
             }}

@@ -14,6 +14,7 @@ export const LINKS = {
   gnosis: "https://app.gnosis.io/welcome",
   dusa: "https://dusa.io/",
   cal: "https://cal.com/aya-l6frwo",
+  vbdRewards: "https://docs.vebetterdao.org/developer-guides/reward-distribution/manage-distributors-funds",
   esilvFintech: "https://esilv.fr/en/programmes/fintech/",
   vebetterdao: "https://governance.vebetterdao.org/",
   refugeePost: "https://www.linkedin.com/posts/aya-be_this-month-thanks-to-rachel-man-i-have-been-ugcPost-7003081618277957632-P91O/",
@@ -343,7 +344,7 @@ export const T = {
       roleText: "Full-stack development inside a 6-person team: endorsement system, VePassport, creator wallet, treasury integration, UX improvements, and CI/CD quality.",
       chapters: [
         { title: "App Onboarding", line: "Letting app creators join the marketplace on their own.", detail: "Built the sign-up flow for app creators: they fill a form, get a digital pass, and collect community votes to unlock weekly funding. No admin needed." },
-        { title: "Creator Wallet", line: "Giving app creators control over their funds.", detail: "Built the interface that lets creators split their funding between user rewards and operating costs, pause distributions, or redirect funds, all from a single dashboard." },
+        { title: "Reward distribution", line: "Giving app creators control over their funds.", detail: "Each week, apps receive B3TR and split it between a rewards pool for their users and a treasury for operations. From one dashboard, creators refill the pool, withdraw, or pause distribution.", link: [LINKS.vbdRewards, "Read the docs ↗"] as [string, string] },
         { title: "Milestone-based grants", line: "A secure backend that pays app developers step by step.", detail: "Designed the grant request and tracking flow, and a secure backend that automates staged grant payments to app developers once milestones are validated and eligibility criteria are met." },
         { title: "UX & Frontend", line: "Dark mode, countdown timer, and polished UI.", detail: "Designed and shipped dark mode, a live countdown for voting deadlines, clearer error messages, and streamlined components, all initiated on my own to improve the daily experience." },
       ],
@@ -510,7 +511,7 @@ export const T = {
       roleText: "Développement full-stack dans une équipe de 6 : système d'endorsement, VePassport, wallet créateur, intégration Treasury, améliorations UX et qualité CI/CD.",
       chapters: [
         { title: "Onboarding Apps", line: "Permettre aux créateurs d'apps de rejoindre la marketplace.", detail: "Construction du parcours d'inscription pour les créateurs : ils remplissent un formulaire, obtiennent un pass numérique, et collectent des votes de la communauté pour débloquer le financement hebdomadaire, sans intervention d'un admin." },
-        { title: "Wallet Créateur", line: "Donner aux créateurs le contrôle de leurs fonds.", detail: "Construction de l'interface qui permet aux créateurs de répartir leurs fonds entre récompenses utilisateurs et coûts opérationnels, de mettre en pause les distributions ou de rediriger les fonds, le tout depuis un seul tableau de bord." },
+        { title: "Distribution des récompenses", line: "Donner aux créateurs le contrôle de leurs fonds.", detail: "Chaque semaine, les apps reçoivent des B3TR et les répartissent entre un pool de récompenses et une trésorerie. Depuis un tableau de bord, les créateurs rechargent le pool, retirent des fonds ou mettent en pause.", link: [LINKS.vbdRewards, "Lire la doc ↗"] as [string, string] },
         { title: "Subventions par jalons", line: "Un backend sécurisé qui paie les développeurs étape par étape.", detail: "Conception du parcours de demande et de suivi des subventions, et d'un backend sécurisé qui automatise les versements échelonnés aux développeurs d'apps, une fois les jalons validés et les critères d'éligibilité remplis." },
         { title: "UX & Frontend", line: "Dark mode, compte à rebours et interface soignée.", detail: "Conception et livraison du dark mode, d'un compte à rebours pour les deadlines de vote, de messages d'erreur plus clairs et de composants rationalisés, le tout initié en autonomie pour améliorer l'expérience au quotidien." },
       ],

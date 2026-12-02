@@ -5,7 +5,7 @@ import { IconArrow } from "./ui";
 
 const ROMAN = ["I", "II", "III", "IV", "V", "VI"];
 
-export type CaseChapter = { title: string; line: string; detail: string };
+export type CaseChapter = { title: string; line: string; detail: string; link?: [string, string] };
 export type CaseData = {
   kicker?: string;
   headline: string;
@@ -131,7 +131,14 @@ export default function CaseStudy({
                   <span className="serif case2-chroman">{ROMAN[k]}.</span>
                   <span className="case2-chtext"><b>{c.title}</b><span>{c.line}</span></span>
                 </span>
-                {k === chapter && <span className="case2-chdetail">{c.detail}</span>}
+                {k === chapter && (
+                  <span className="case2-chdetail">
+                    {c.detail}
+                    {c.link && (
+                      <a className="case2-chlink" href={c.link[0]} target="_blank" rel="noreferrer" onClick={(e) => e.stopPropagation()}>{c.link[1]}</a>
+                    )}
+                  </span>
+                )}
               </button>
             ))}
           </div>
