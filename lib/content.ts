@@ -74,7 +74,7 @@ export const XP_KEYS: Record<ExperienceId, string[]> = {
 /** Filter key of each "What I learned" pill, in the same order as the case's tags (null = not a filter). */
 export const TAG_KEYS: Partial<Record<ExperienceId, (string | null)[]>> = {
   samara: [null, null, null, null, null],
-  gnosis: ["integration", null, "pixel", null, null],
+  gnosis: ["integration", null, "pixel", null, null, null],
   vebetter: [null, null, null, "react", "blockchain"],
   dusa: ["integration", null, "react", "blockchain", null],
 };
@@ -317,7 +317,7 @@ export const T = {
     },
     gnoCase: {
       headline: "A money app built on the Circles protocol: the new generation of money.",
-      tags: ["Protocol integration (Circles SDK)", "Webhooks & real-time data", "Pixel-perfect UI", "SvelteKit 2 · Svelte 5", "Fintech"],
+      tags: ["Protocol integration (Circles SDK)", "Webhooks & real-time data", "Pixel-perfect UI", "User interviews · PMF", "SvelteKit 2 · Svelte 5", "Fintech"],
       category: "Fintech · Mobile app",
       year: "Year: 2026",
       role: "Role: Frontend & product engineer",
@@ -326,6 +326,7 @@ export const T = {
         { title: "Invitation system", line: "A new way to invite friends, end to end.", detail: "Front-end integration of the new invite mechanism: create an invite, confirm it with a passkey, share the link, track who joined. The stake: 3,000+ active users moving from the old invitation system to the new one." },
         { title: "Rewards", line: "gCRC rewards that work like cashback.", detail: "Integration of a new money protocol in the app: users earn gCRC rewards on their activity, on the principle of cashback." },
         { title: "Card conversion", line: "More users becoming card holders.", detail: "Paired with product on the key components that turn app users into Visa card holders, to raise the card-holder conversion rate." },
+        { title: "User interviews", line: "Calling users to understand who they are.", detail: "Ran user call interviews to discover who Gnosis App users are, why they come and what holds them back. What we learned fed straight into product decisions, to shape product-market fit." },
       ],
     },
     gnoFlow: "The invitation flow I built",
@@ -483,7 +484,7 @@ export const T = {
     },
     gnoCase: {
       headline: "Une app de paiement construite sur le protocole Circles : la monnaie nouvelle génération.",
-      tags: ["Intégration de protocole (SDK Circles)", "Webhooks & données temps réel", "UI au pixel près", "SvelteKit 2 · Svelte 5", "Fintech"],
+      tags: ["Intégration de protocole (SDK Circles)", "Webhooks & données temps réel", "UI au pixel près", "Entretiens utilisateurs · PMF", "SvelteKit 2 · Svelte 5", "Fintech"],
       category: "Fintech · App mobile",
       year: "Année : 2026",
       role: "Rôle : ingénieure frontend & produit",
@@ -492,6 +493,7 @@ export const T = {
         { title: "Système d'invitation", line: "Une nouvelle façon d'inviter ses proches, de bout en bout.", detail: "Intégration front du nouveau mécanisme d'invitation : créer une invitation, la confirmer avec une passkey, partager le lien, suivre qui a rejoint. L'enjeu : plus de 3 000 utilisateurs actifs à migrer de l'ancien système d'invitation vers le nouveau." },
         { title: "Récompenses", line: "Des récompenses en gCRC, comme du cashback.", detail: "Intégration d'un nouveau protocole monétaire dans l'app : les utilisateurs gagnent des gCRC sur leur activité, sur le principe du cashback." },
         { title: "Conversion carte", line: "Plus d'utilisateurs détenteurs de carte.", detail: "En binôme avec le produit sur les composants clés qui transforment les utilisateurs de l'app en détenteurs de carte Visa, pour augmenter le taux de conversion." },
+        { title: "Entretiens utilisateurs", line: "Appeler les utilisateurs pour comprendre qui ils sont.", detail: "Conduite d'entretiens utilisateurs par appel pour découvrir qui sont les utilisateurs de Gnosis App, pourquoi ils viennent et ce qui les freine. Les enseignements ont nourri directement les décisions produit, pour façonner le product-market fit." },
       ],
     },
     gnoFlow: "Le parcours d'invitation que j'ai construit",
