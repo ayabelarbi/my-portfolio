@@ -5,7 +5,7 @@ import Link from "next/link";
 import { FILTERS, IMAGES, LINKS, SLIDES, THEMES, type Dict } from "@/lib/content";
 import { useShell } from "./Shell";
 import Avatar from "./Avatar";
-import { Folder, IconArrow, IconGitHub, IconLinkedIn, IconMail, Img } from "./ui";
+import { Folder, IconArrow, IconGitHub, IconLinkedIn, IconMail, IconCalendar, Img } from "./ui";
 
 type TileId = "hello" | "folders" | "contact" | "bring" | "work" | "projects" | "clock" | "skills" | "community";
 type SkillTab = "product" | "tech" | "ai";
@@ -159,10 +159,10 @@ function FlipLayer({ L, onFlip, hint = true }: { L: Dict; onFlip: () => void; hi
 /** "What I bring" as a cloud of tilted pills (option B). */
 function BringCloud({ lang }: { lang: "en" | "fr" }) {
   const rows: [string, string][] = [
-    ...(["integration", "pixel", "backend", "fast"] as const).map((k) => [FILTERS[k][lang], `/experience?f=${k}`] as [string, string]),
+    ...(["product", "integration", "pixel", "backend", "fast"] as const).map((k) => [FILTERS[k][lang], `/experience?f=${k}`] as [string, string]),
     [lang === "fr" ? "Enseigner le code" : "Teaching code", "/community"],
   ];
-  const tilt = [-4, 3, -2, 4, -3];
+  const tilt = [-3, 4, -2, 3, -4, 2];
   return (
     <div className="face bring-face">
       <span className="lab">{lang === "fr" ? "Ce que j'apporte" : "What I bring"}</span>
@@ -219,6 +219,7 @@ function Front({ id, c, onFlip }: { id: TileId; c: FaceCtx; onFlip: () => void }
         <div className="face contact-face">
           <div className="contact-top">
             <a className="serif contact-title contact-cal" href={LINKS.cal} target="_blank" rel="noreferrer">{L.sayHello}</a>
+            <a className="cal-btn" href={LINKS.cal} target="_blank" rel="noreferrer"><IconCalendar />{L.bookCall}</a>
             <div className="soc-row">
               <a className="soc" href={LINKS.linkedin} target="_blank" rel="noreferrer" aria-label="LinkedIn"><IconLinkedIn /></a>
               <a className="soc" href={LINKS.github} target="_blank" rel="noreferrer" aria-label="GitHub"><IconGitHub /></a>

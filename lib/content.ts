@@ -57,6 +57,7 @@ export type ExperienceId = "samara" | "gnosis" | "vebetter" | "dusa" | "freelanc
  * and the "What I learned" pills shared by 2+ experiences, open /experience?f=<key>.
  */
 export const FILTERS: Record<string, { en: string; fr: string }> = {
+  product: { en: "Product engineering", fr: "Ingénierie produit" },
   integration: { en: "Integration engineer", fr: "Ingénieure intégration" },
   pixel: { en: "Pixel-perfect UX/UI", fr: "UX/UI au pixel près" },
   backend: { en: "Secure backends", fr: "Backends sécurisés" },
@@ -66,9 +67,9 @@ export const FILTERS: Record<string, { en: string; fr: string }> = {
 };
 /** Which filters each experience matches. */
 export const XP_KEYS: Record<ExperienceId, string[]> = {
-  samara: ["pixel", "fast"],
-  gnosis: ["integration", "pixel", "fast", "blockchain"],
-  vebetter: ["backend", "pixel", "react", "blockchain"],
+  samara: ["product", "pixel", "fast"],
+  gnosis: ["product", "integration", "pixel", "fast", "blockchain"],
+  vebetter: ["product", "backend", "pixel", "react", "blockchain"],
   dusa: ["integration", "react", "blockchain"],
   freelance: ["integration", "blockchain"],
 };
@@ -245,6 +246,7 @@ export const T = {
     workB: "work",
     workCta: "See the experience",
     sayHello: "Get in touch",
+    bookCall: "Book a call",
     learned: "What I learned",
     clock: "Local time · Paris",
     clockSub: "GMT+1 · quick replies",
@@ -412,6 +414,7 @@ export const T = {
     workB: "choisis",
     workCta: "Voir l'expérience",
     sayHello: "Écrivez-moi",
+    bookCall: "Réserver un appel",
     learned: "Ce que j'ai appris",
     clock: "Heure locale · Paris",
     clockSub: "GMT+1 · réponse rapide",

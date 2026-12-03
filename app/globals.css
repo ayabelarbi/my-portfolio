@@ -467,3 +467,14 @@ video.case2-shot { z-index: 1; }
 @media (max-width: 860px) { .case2-shot.device { border-width: 6px; border-radius: 32px; } }
 .case2-chlink { display: inline-block; margin-top: 8px; font-size: 14px; font-weight: 600; color: inherit; text-decoration: underline; text-underline-offset: 3px; opacity: 0.85; }
 .case2-chlink:hover { opacity: 1; }
+
+/* Contact: book a call (cal.com) */
+.face a.cal-btn { position: relative; z-index: 2; align-self: flex-start; display: inline-flex; align-items: center; gap: 8px; padding: 9px 15px; border-radius: 999px; background: var(--accent); color: var(--on-accent); font-size: 14px; font-weight: 700; text-decoration: none; transition: transform 0.2s, box-shadow 0.2s; }
+.face a.cal-btn:hover { transform: translateY(-2px); box-shadow: 0 8px 18px color-mix(in srgb, var(--accent) 35%, transparent); }
+@media (max-width: 860px) { .face a.cal-btn { font-size: 12.5px; padding: 7px 12px; gap: 6px; } }
+@media (min-width: 861px) and (max-width: 1200px) {
+  .bring-cloud { gap: 6px 5px; }
+  .face .bring-pill { font-size: 12.5px; padding: 6px 11px; }
+  .face .bring-pill.p0 { font-size: 13.5px; }
+  .face .bring-pill.p1 { font-size: 13px; }
+}
