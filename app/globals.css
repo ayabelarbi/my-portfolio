@@ -478,3 +478,38 @@ video.case2-shot { z-index: 1; }
   .face .bring-pill.p0 { font-size: 13.5px; }
   .face .bring-pill.p1 { font-size: 13px; }
 }
+
+/* Case study v4: read the chapters first, open a demo on demand */
+.case3-bar { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-top: 18px; padding: 16px 20px; border-radius: 22px; background: var(--tile); }
+.case3-title { font-size: 20px; font-weight: 700; }
+.case3-cat { font-size: 14px; color: var(--muted); }
+.case3-grid { list-style: none; margin: 12px 0 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.case3-card { display: flex; flex-direction: column; gap: 8px; padding: 22px 24px; border-radius: 22px; background: var(--tile); animation: pop 0.45s ease both; }
+.case3-roman { font-size: 30px; line-height: 1; color: var(--accent); }
+.case3-h { margin: 4px 0 0; font-size: 22px; line-height: 1.2; }
+.case3-line { margin: 0; font-size: 16px; font-weight: 600; color: var(--muted); }
+.case3-detail { margin: 0; font-size: 16px; line-height: 1.6; }
+.case3-foot { margin-top: auto; padding-top: 8px; display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+.case3-foot .case2-chlink { margin-top: 0; }
+.case3-demo { display: inline-flex; align-items: center; gap: 8px; border: none; cursor: pointer; font: inherit; font-size: 14px; font-weight: 700; padding: 9px 15px; border-radius: 999px; background: var(--ink); color: var(--page); transition: transform 0.2s, background 0.2s; }
+.case3-demo:hover { transform: translateY(-2px); background: var(--accent); color: var(--on-accent); }
+.case3-play { font-size: 10px; }
+.case3-lightbox { position: fixed; inset: 0; z-index: 100; background: rgba(12, 10, 9, 0.72); backdrop-filter: blur(6px); display: flex; align-items: center; justify-content: center; padding: 24px; animation: pop 0.25s ease both; }
+.case3-panel { position: relative; border-radius: 28px; padding: 58px 28px 18px; display: flex; flex-direction: column; gap: 14px; max-width: min(1100px, 100%); max-height: 100%; color: #fff; box-shadow: 0 30px 80px rgba(0, 0, 0, 0.5); }
+.case3-stage { display: flex; justify-content: center; align-items: center; min-height: 0; }
+.case3-media { display: block; max-height: min(72vh, 848px); max-width: 100%; height: auto; width: auto; border-radius: 18px; }
+.case3-media.wide { max-height: 70vh; max-width: min(1000px, 86vw); }
+.case3-media.device { border-radius: 40px; border: 8px solid #0b0b0c; background: #000; box-shadow: 0 0 0 1.5px #3b3a3c, 0 28px 60px rgba(0, 0, 0, 0.5); max-height: min(72vh, 848px); }
+.case3-cap { display: flex; align-items: center; justify-content: space-between; gap: 12px; font-size: 14px; }
+.case3-close { position: absolute; top: 10px; right: 12px; width: 36px; height: 36px; border-radius: 50%; border: none; cursor: pointer; font-size: 22px; line-height: 1; background: rgba(255, 255, 255, 0.18); color: #fff; }
+.case3-close:hover { background: rgba(255, 255, 255, 0.32); }
+@media (max-width: 860px) {
+  .case3-grid { grid-template-columns: minmax(0, 1fr); }
+  .case3-card { padding: 18px; }
+  .case3-h { font-size: 19px; }
+  .case3-detail, .case3-line { font-size: 15px; }
+  .case3-bar { flex-wrap: wrap; }
+  .case3-lightbox { padding: 12px; }
+  .case3-panel { padding: 54px 14px 12px; border-radius: 22px; }
+  .case3-media, .case3-media.device { max-height: 72vh; }
+}

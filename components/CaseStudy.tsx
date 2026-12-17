@@ -19,13 +19,12 @@ export type CaseData = {
 export type CaseSlide = { image?: string; video?: string; caption: string; wide?: boolean; device?: boolean };
 
 /**
- * Case study block: a headline, then the demo on the left and the explanation on the right,
- * then one card per chapter. Clicking a chapter changes the demo.
- * A chapter with `slides` shows its screens one after the other; a chapter without
- * slides shows a presentation slide ("II — Rewards").
+ * Case study block: a headline and "what I learned" pills, a bar with the product and its link,
+ * then one readable card per chapter. A chapter with `slides` gets a "See the demo" button that
+ * opens its screens or video in a lightbox, at a size where they stay sharp.
  */
 export default function CaseStudy({
-  id, title, data, slides, link, className = "", demoBg, cover, coverWide, learnedLabel = "", tagKeys = [], onTag, isShared,
+  id, title, data, slides, link, className = "", demoBg, learnedLabel = "", tagKeys = [], onTag, isShared, demoLabel = "See the demo", closeLabel = "Close",
 }: {
   id: string;
   title: string;
@@ -44,24 +43,26 @@ export default function CaseStudy({
   tagKeys?: (string | null)[];
   onTag?: (key: string) => void;
   isShared?: (key: string) => boolean;
+  demoLabel?: string;
+  closeLabel?: string;
 }) {
-  const [chapter, setChapter] = useState(0);
+  // Reading first: every chapter is a readable card; its demo opens on demand in a lightbox.
+  const [open, setOpen] = useState<number | null>(null);
   const [step, setStep] = useState(0);
-  // A chapter without its own media reuses the closest earlier one (then the first available),
-  // so every chapter always shows a real image or video.
-  const fallback = () => {
-    for (let k = chapter - 1; k >= 0; k--) if (slides[k]?.length) return slides[k];
-    return Object.values(slides).find((v) => v?.length) ?? [];
-  };
-  const screens = slides[chapter]?.length ? slides[chapter] : fallback();
-  const ch = data.chapters[chapter];
+  const screens = open === null ? [] : slides[open] ?? [];
 
-  useEffect(() => { setStep(0); }, [chapter]);
+  useEffect(() => { setStep(0); }, [open]);
   useEffect(() => {
-    if (screens.length < 2 || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const t = setInterval(() => setStep((s) => (s + 1) % screens.length), 3200);
-    return () => clearInterval(t);
-  }, [screens.length, chapter]);
+    if (open === null) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setOpen(null);
+      if (e.key === "ArrowRight" && screens.length > 1) setStep((s) => (s + 1) % screens.length);
+      if (e.key === "ArrowLeft" && screens.length > 1) setStep((s) => (s - 1 + screens.length) % screens.length);
+    };
+    document.addEventListener("keydown", onKey);
+    document.body.style.overflow = "hidden";
+    return () => { document.removeEventListener("keydown", onKey); document.body.style.overflow = ""; };
+  }, [open, screens.length]);
 
   return (
     <section id={id} className={`case2 ${className}`} aria-label={title}>
@@ -81,77 +82,65 @@ export default function CaseStudy({
         </div>
       </div>
 
-      <div className="case2-row">
-        <div className="case2-demo" style={{ background: demoBg }}>
-          <div className="case2-stage">
-            {screens.length > 0 ? (
-              <>
-                <div className="case2-screens">
-                {screens.map((s, k) => (
-                  s.video ? (
-                    <video key={s.video} src={s.video} className={`case2-shot ${s.wide ? "wide" : ""} ${s.device ? "device" : ""}`}
-                      style={{ opacity: k === step ? 1 : 0, transform: `translateY(${k === step ? 0 : 10}px)` }}
-                      aria-hidden={k !== step} loop muted playsInline autoPlay {...(s.device ? {} : { controls: true })} />
-                  ) : (
-                    <img key={s.image} src={s.image} alt={s.caption} className={`case2-shot ${s.wide ? "wide" : ""}`}
-                      style={{ opacity: k === step ? 1 : 0, transform: `translateY(${k === step ? 0 : 10}px)` }} aria-hidden={k !== step} />
-                  )
-                ))}
-                </div>
-                {screens.length > 1 && <div className="case2-steps">
-                  <span className="case2-stepnum">{step + 1}/{screens.length}</span>
-                  <span className="case2-steplabel">{screens[step]?.caption}</span>
-                  <span className="case2-stepbtns">
-                    <button aria-label="Previous screen" onClick={() => setStep((step - 1 + screens.length) % screens.length)}>‹</button>
-                    <button aria-label="Next screen" onClick={() => setStep((step + 1) % screens.length)}>›</button>
-                  </span>
-                </div>}
-              </>
-            ) : (
-              <div className={`case2-slide ${cover ? "has-cover" : ""} ${coverWide ? "has-cover-wide" : ""}`} key={chapter}>
-                {cover && <img src={cover} alt="" className={coverWide ? "case2-cover-wide" : "case2-cover"} />}
-                <span className="serif case2-roman">{ROMAN[chapter]}</span>
-              </div>
-            )}
-          </div>
-          <div className="case2-meta">
-            <div>
-              <div className="case2-title">{title}</div>
-              <div className="case2-cat">{data.category}</div>
-            </div>
-          </div>
+      <div className="case3-bar">
+        <div>
+          <div className="case3-title">{title}</div>
+          <div className="case3-cat">{data.category}</div>
         </div>
-
-        <div className="case2-side">
-          {/* Chapters live next to the demo they control: pick one, the demo on the left follows. */}
-          <div className="case2-chapters" role="tablist" aria-label={title}>
-            {data.chapters.map((c, k) => (
-              <button key={c.title} role="tab" aria-selected={k === chapter} className="case2-chapter" onClick={() => setChapter(k)}>
-                <span className="case2-chhead">
-                  <span className="serif case2-chroman">{ROMAN[k]}.</span>
-                  <span className="case2-chtext"><b>{c.title}</b><span>{c.line}</span></span>
-                </span>
-                {k === chapter && (
-                  <span className="case2-chdetail">
-                    {c.detail}
-                    {c.link && (
-                      <a className="case2-chlink" href={c.link[0]} target="_blank" rel="noreferrer" onClick={(e) => e.stopPropagation()}>{c.link[1]}</a>
-                    )}
-                  </span>
-                )}
-              </button>
-            ))}
-          </div>
-          {link && (
-            <div className="case2-role">
-              <a className="case2-cta" href={link[0]} target="_blank" rel="noreferrer">
-                <span className="case2-cta-icon"><IconArrow /></span>{link[1].replace(" ↗", "")}
-              </a>
-            </div>
-          )}
-        </div>
+        {link && (
+          <a className="case2-cta" href={link[0]} target="_blank" rel="noreferrer">
+            <span className="case2-cta-icon"><IconArrow /></span>{link[1].replace(" ↗", "")}
+          </a>
+        )}
       </div>
 
+      <ol className="case3-grid">
+        {data.chapters.map((c, k) => (
+          <li key={c.title} className="case3-card">
+            <span className="serif case3-roman">{ROMAN[k]}.</span>
+            <h3 className="case3-h">{c.title}</h3>
+            <p className="case3-line">{c.line}</p>
+            <p className="case3-detail">{c.detail}</p>
+            <div className="case3-foot">
+              {slides[k]?.length ? (
+                <button className="case3-demo" onClick={() => setOpen(k)}>
+                  <span className="case3-play" aria-hidden="true">▶</span>{demoLabel}
+                </button>
+              ) : null}
+              {c.link && <a className="case2-chlink" href={c.link[0]} target="_blank" rel="noreferrer">{c.link[1]}</a>}
+            </div>
+          </li>
+        ))}
+      </ol>
+
+      {open !== null && screens.length > 0 && (
+        <div className="case3-lightbox" role="dialog" aria-modal="true" aria-label={`${title} · ${data.chapters[open].title}`} onClick={() => setOpen(null)}>
+          <div className="case3-panel" style={{ background: demoBg }} onClick={(e) => e.stopPropagation()}>
+            <button className="case3-close" aria-label={closeLabel} onClick={() => setOpen(null)}>×</button>
+            <div className="case3-stage">
+              {screens.map((s, k) => (
+                s.video ? (
+                  <video key={s.video + k} src={s.video} className={`case3-media ${s.wide ? "wide" : ""} ${s.device ? "device" : ""}`}
+                    style={{ display: k === step ? "block" : "none" }} loop muted playsInline autoPlay
+                    {...(s.device ? {} : { controls: true })} />
+                ) : (
+                  <img key={s.image! + k} src={s.image} alt={s.caption} className={`case3-media ${s.wide ? "wide" : ""}`}
+                    style={{ display: k === step ? "block" : "none" }} />
+                )
+              ))}
+            </div>
+            <div className="case3-cap">
+              <span><b>{ROMAN[open]}. {data.chapters[open].title}</b>{screens.length > 1 && <> · {step + 1}/{screens.length} {screens[step]?.caption}</>}</span>
+              {screens.length > 1 && (
+                <span className="case2-stepbtns">
+                  <button aria-label="Previous screen" onClick={() => setStep((step - 1 + screens.length) % screens.length)}>‹</button>
+                  <button aria-label="Next screen" onClick={() => setStep((step + 1) % screens.length)}>›</button>
+                </span>
+              )}
+            </div>
+          </div>
+        </div>
+      )}
     </section>
   );
 }

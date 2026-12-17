@@ -151,6 +151,7 @@ export function Experience() {
         {open === "samara" && (
           <CaseStudy
             learnedLabel={L.learned} onTag={setFilter} isShared={shared}
+            demoLabel={lang === "fr" ? "Voir la démo" : "See the demo"} closeLabel={lang === "fr" ? "Fermer" : "Close"}
             id="samara" tagKeys={TAG_KEYS.samara}
             className="in-tab"
             title="Samara Stories"
@@ -160,7 +161,6 @@ export function Experience() {
               1: [{ video: "/work/reading-center.mp4", caption: "Reading Center", device: true }],
               2: [{ video: "/work/training-center.mp4", caption: "Training Center", device: true }],
             }}
-            cover={IMAGES.samaraScreenshot}
             link={[LINKS.samaraAppStore, L.appStore]}
             demoBg="linear-gradient(160deg, #D9C8B0 0%, #A8957C 60%, #6E604F 100%)"
           />
@@ -168,6 +168,7 @@ export function Experience() {
         {open === "gnosis" && (
           <CaseStudy
             learnedLabel={L.learned} onTag={setFilter} isShared={shared}
+            demoLabel={lang === "fr" ? "Voir la démo" : "See the demo"} closeLabel={lang === "fr" ? "Fermer" : "Close"}
             id="gnosis" tagKeys={TAG_KEYS.gnosis}
             className="in-tab"
             title="Gnosis App"
@@ -184,6 +185,7 @@ export function Experience() {
         {open === "vebetter" && (
           <CaseStudy
             learnedLabel={L.learned} onTag={setFilter} isShared={shared}
+            demoLabel={lang === "fr" ? "Voir la démo" : "See the demo"} closeLabel={lang === "fr" ? "Fermer" : "Close"}
             id="vebetter" tagKeys={TAG_KEYS.vebetter}
             className="in-tab"
             title="VeBetterDAO"
@@ -194,7 +196,6 @@ export function Experience() {
               2: [{ video: "/work/vebetterdao-demo.mp4", caption: "Milestone-based grants" }],
               3: [{ video: "/work/vebetterdao-demo.mp4", caption: "UX & Frontend" }],
             }}
-            cover="/work/vebetterdao-logo.png"
             link={[LINKS.vebetterdao, L.veLink]}
             demoBg="linear-gradient(160deg, #0B2A1C 0%, #145C3A 55%, #3FAE6A 100%)"
           />
@@ -202,6 +203,7 @@ export function Experience() {
         {open === "dusa" && (
           <CaseStudy
             learnedLabel={L.learned} onTag={setFilter} isShared={shared}
+            demoLabel={lang === "fr" ? "Voir la démo" : "See the demo"} closeLabel={lang === "fr" ? "Fermer" : "Close"}
             id="dusa" tagKeys={TAG_KEYS.dusa}
             className="in-tab"
             title="Dusa Labs"
@@ -211,7 +213,6 @@ export function Experience() {
               1: [{ video: "/work/dusa-demo.mp4", caption: "Points & Engagement" }],
               2: [{ video: "/work/dusa-demo.mp4", caption: "DeFiLlama" }],
             }}
-            cover="/work/dusa-logo.png"
             link={[LINKS.dusa, L.dusaLink]}
             demoBg="linear-gradient(160deg, #120C26 0%, #2E1F66 55%, #6B4BD8 100%)"
           />
