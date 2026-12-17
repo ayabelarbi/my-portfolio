@@ -175,8 +175,6 @@ export function Experience() {
             data={L.gnoCase}
             slides={{
               0: GNOSIS_FLOW.map((g) => ({ image: g.image, caption: g[lang], wide: g.wide })),
-              1: [{ video: "/work/gnosis-demo.mp4", caption: "Rewards" }],
-              2: [{ video: "/work/gnosis-demo2.mp4", caption: "Card conversion" }],
             }}
             link={[LINKS.gnosis, L.gnoLink]}
             demoBg="linear-gradient(160deg, #14105A 0%, #3A2BB8 45%, #FF6A2B 100%)"
@@ -191,10 +189,6 @@ export function Experience() {
             title="VeBetterDAO"
             data={L.veCase}
             slides={{
-              0: [{ video: "/work/vebetterdao-demo.mp4", caption: "App Onboarding" }],
-              1: [{ video: "/work/vebetterdao-demo.mp4", caption: "Reward distribution" }],
-              2: [{ video: "/work/vebetterdao-demo.mp4", caption: "Milestone-based grants" }],
-              3: [{ video: "/work/vebetterdao-demo.mp4", caption: "UX & Frontend" }],
             }}
             link={[LINKS.vebetterdao, L.veLink]}
             demoBg="linear-gradient(160deg, #0B2A1C 0%, #145C3A 55%, #3FAE6A 100%)"
@@ -209,9 +203,6 @@ export function Experience() {
             title="Dusa Labs"
             data={L.dusaCase}
             slides={{
-              0: [{ video: "/work/dusa-demo.mp4", caption: "Trading Interface" }],
-              1: [{ video: "/work/dusa-demo.mp4", caption: "Points & Engagement" }],
-              2: [{ video: "/work/dusa-demo.mp4", caption: "DeFiLlama" }],
             }}
             link={[LINKS.dusa, L.dusaLink]}
             demoBg="linear-gradient(160deg, #120C26 0%, #2E1F66 55%, #6B4BD8 100%)"
