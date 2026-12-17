@@ -513,3 +513,8 @@ video.case2-shot { z-index: 1; }
   .case3-panel { padding: 54px 14px 12px; border-radius: 22px; }
   .case3-media, .case3-media.device { max-height: 72vh; }
 }
+/* Freelance-style panel on phones: the link sits under the title, on one line */
+@media (max-width: 860px) {
+  .case2-row.solo .case2-meta { flex-direction: column; align-items: flex-start; gap: 12px; }
+  .case2-row.solo .case2-meta .case2-cta.light { align-self: flex-start; white-space: nowrap; }
+}
