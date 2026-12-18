@@ -55,10 +55,6 @@ function Detail({ title, lab, text, cat, bg, link, visual }: {
         <div className="case2-demo" style={{ background: bg }}>
           <div className="case2-stage">{visual}</div>
           <div className="case2-meta">
-            <div>
-              <div className="case2-title">{title}</div>
-              <div className="case2-cat">{role}</div>
-            </div>
             {link && (link[0].startsWith("/") ? (
               <Link className="case2-cta light" href={link[0]}>
                 <span className="case2-cta-icon"><IconArrow /></span>{link[1]}
