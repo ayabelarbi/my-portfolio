@@ -76,7 +76,7 @@ export default function Shell({ children }: { children: React.ReactNode }) {
     <ShellCtx.Provider value={{ theme, lang, L, edit, setEdit }}>
       <div className="page" data-theme={theme}>
         <div className="wrap">
-          <header className="bar">
+          <header className={`bar ${pathname === "/" ? "" : "hidden-sub"}`}>
             <div className="brand-row">
               <Link href="/" className="serif brand">Aya Belarbi<span className="accent">.</span></Link>
               <span className="open-pill">

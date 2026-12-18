@@ -528,3 +528,6 @@ video.case2-shot { z-index: 1; }
 /* Sub pages sit directly on the page background: no light panel behind them */
 .panel.bare { background: transparent; padding-left: 0; padding-right: 0; }
 @media (min-width: 861px) { .case2-top { min-height: 0; margin-top: 8px; } }
+/* Sub pages: no site header, the "← Home" breadcrumb is the only navigation */
+.bar.hidden-sub { display: none; }
+.panel.bare { padding-top: 22px; }
