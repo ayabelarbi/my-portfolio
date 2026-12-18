@@ -338,7 +338,7 @@ export const T = {
     veText: "Interfaces for 5M cumulative users, a secure backend for staged grant payments, 98% test coverage.",
     veLink: "VeBetterDAO ↗",
     veCase: {
-      headline: "A platform that rewards eco-friendly actions: users vote every week for the best apps, which receive funding to redistribute to their communities.",
+      headline: "A Web3 marketplace of apps that turn positive actions into rewards.",
       tags: ["Building for 5M users", "Solidity", "98% test coverage", "React · TypeScript", "Blockchain · VeChain"],
       category: "Web3 · Governance platform",
       year: "Year: 2024–25",
@@ -506,7 +506,7 @@ export const T = {
     veText: "Interfaces pour 5M d'utilisateurs cumulés, backend sécurisé pour des paiements de subventions par étapes, 98 % de couverture de tests.",
     veLink: "VeBetterDAO ↗",
     veCase: {
-      headline: "Une plateforme qui récompense les actions éco-responsables : chaque semaine, les utilisateurs votent pour les meilleures apps, qui reçoivent des fonds à redistribuer à leur communauté.",
+      headline: "Une marketplace Web3 d'apps qui transforment les actions positives en récompenses.",
       tags: ["Construire pour 5M d'utilisateurs", "Solidity", "98 % de couverture de tests", "React · TypeScript", "Blockchain · VeChain"],
       category: "Web3 · Plateforme de gouvernance",
       year: "Année : 2024–25",
