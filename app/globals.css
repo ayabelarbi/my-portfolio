@@ -518,3 +518,10 @@ video.case2-shot { z-index: 1; }
   .case2-row.solo .case2-meta { flex-direction: column; align-items: flex-start; gap: 12px; }
   .case2-row.solo .case2-meta .case2-cta.light { align-self: flex-start; white-space: nowrap; }
 }
+
+/* Sub pages: a slim breadcrumb instead of the big header card */
+.crumb { display: flex; align-items: center; gap: 8px; margin: 2px 4px 14px; font-size: 14px; }
+.crumb a { color: var(--muted); text-decoration: none; font-weight: 600; transition: color 0.2s; }
+.crumb a:hover { color: var(--accent); }
+.crumb span { color: var(--muted); opacity: 0.6; }
+.crumb h1 { margin: 0; font-size: 14px; font-weight: 700; font-family: inherit; }

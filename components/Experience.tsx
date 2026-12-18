@@ -86,11 +86,11 @@ function Presentation({ big, line }: { big: string; line: string }) {
 
 function SubHead({ title, count, years, L }: { title: string; count: number; years: string; L: Dict }) {
   return (
-    <div className="sub-head">
-      <Link className="tb" style={{ background: "var(--soft)" }} href="/">{L.home}</Link>
-      <h1 className="serif" style={{ fontSize: 32, margin: 0, fontWeight: 400 }}>{title} <span className="accent">· {count}</span></h1>
-      <span className="muted" style={{ fontSize: 13 }}>{years}</span>
-    </div>
+    <nav className="crumb" aria-label="Breadcrumb">
+      <Link href="/">{L.home}</Link>
+      <span aria-hidden="true">/</span>
+      <h1>{title}</h1>
+    </nav>
   );
 }
 

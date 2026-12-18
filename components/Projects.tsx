@@ -18,11 +18,11 @@ export default function Projects() {
 
   return (
     <>
-      <div className="sub-head">
-        <Link className="tb" style={{ background: "var(--soft)" }} href="/">{L.home}</Link>
-        <h1 className="serif" style={{ fontSize: 32, margin: 0, fontWeight: 400 }}>{L.projects} <span className="accent">· {PROJECTS.length}</span></h1>
-        <span className="muted" style={{ fontSize: 13 }}>{L.projYears}</span>
-      </div>
+      <nav className="crumb" aria-label="Breadcrumb">
+        <Link href="/">{L.home}</Link>
+        <span aria-hidden="true">/</span>
+        <h1>{L.projects}</h1>
+      </nav>
       <div className="p-filters" role="group" aria-label={L.projects}>
         {filters.filter(([f]) => count(f) > 0).map(([f, label]) => (
           <button key={f} aria-pressed={filter === f} onClick={() => setFilter(f)}>{label}<span>{count(f)}</span></button>

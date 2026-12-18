@@ -8,11 +8,11 @@ export default function Community() {
   const { L, lang } = useShell();
   return (
     <>
-      <div className="sub-head">
-        <Link className="tb" style={{ background: "var(--soft)" }} href="/">{L.home}</Link>
-        <h1 className="serif" style={{ fontSize: 32, margin: 0, fontWeight: 400 }}>{L.comm} <span className="accent">· {COMMUNITY.length}</span></h1>
-        <span className="muted" style={{ fontSize: 13 }}>{L.commYears}</span>
-      </div>
+      <nav className="crumb" aria-label="Breadcrumb">
+        <Link href="/">{L.home}</Link>
+        <span aria-hidden="true">/</span>
+        <h1>{L.comm}</h1>
+      </nav>
       <div className="sub-grid">
         {COMMUNITY.map((c, j) => { const org = typeof c.org === "string" ? c.org : c.org[lang]; return (
           <div key={c.id} className={`sub c-card c-${c.id} ${c.big ? "big" : ""} ${c.image ? "has-img" : ""}`} style={{ animationDelay: `${j * 0.06}s` }}>
