@@ -49,6 +49,11 @@ export default function Shell({ children }: { children: React.ReactNode }) {
   }, [lang]);
   useEffect(() => {
     try { localStorage.setItem("theme", theme); } catch {}
+    // The page colour also goes on <html>, so pulling past the top or bottom (iOS bounce)
+    // and the browser bar show the theme colour instead of white.
+    document.documentElement.dataset.theme = theme;
+    const page = getComputedStyle(document.documentElement).getPropertyValue("--page").trim();
+    document.querySelectorAll('meta[name="theme-color"]').forEach((m) => m.setAttribute("content", page));
   }, [theme]);
   useEffect(() => { setEdit(false); }, [pathname]);
 

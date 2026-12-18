@@ -20,6 +20,8 @@
 /* ---------- Base ---------- */
 * { box-sizing: border-box; }
 html, body { margin: 0; }
+html { background: var(--page); transition: background-color 0.5s; }
+body { background: var(--page); }
 body { font-family: "Inter Tight", system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
 a { color: inherit; }
 button { font-family: inherit; }
