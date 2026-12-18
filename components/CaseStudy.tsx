@@ -67,38 +67,17 @@ export default function CaseStudy({
   return (
     <section id={id} className={`case2 ${className}`} aria-label={title}>
       <div className="case2-top">
-        {data.kicker && <span className="lab case2-kicker">{data.kicker}</span>}
+        <div className="case4-meta">
+          <span className="lab accent">{data.category}</span>
+          {link && <a className="case4-link" href={link[0]} target="_blank" rel="noreferrer">{link[1].replace(" ↗", "")} ↗</a>}
+        </div>
         <h2 className="case2-headline">{data.headline}</h2>
-        <div className="case2-tags learned" aria-label={learnedLabel}>
-          <span className="learned-lab">{learnedLabel}</span>
-          {data.tags.map((t, k) => {
-            const key = tagKeys[k];
-            return key && onTag && isShared?.(key) ? (
-              <button key={t} className="learned-pill link" onClick={() => onTag(key)} title={t}>{t} <span aria-hidden="true">→</span></button>
-            ) : (
-              <span key={t} className="learned-pill">{t}</span>
-            );
-          })}
-        </div>
-      </div>
-
-      <div className="case3-bar">
-        <div>
-          <div className="case3-title">{title}</div>
-          <div className="case3-cat">{data.category}</div>
-        </div>
-        {link && (
-          <a className="case2-cta" href={link[0]} target="_blank" rel="noreferrer">
-            <span className="case2-cta-icon"><IconArrow /></span>{link[1].replace(" ↗", "")}
-          </a>
-        )}
       </div>
 
       <ol className="case3-grid">
         {data.chapters.map((c, k) => (
           <li key={c.title} className="case3-card">
-            <span className="serif case3-roman">{ROMAN[k]}.</span>
-            <h3 className="case3-h">{c.title}</h3>
+            <h3 className="case3-h"><span className="serif case3-roman">{ROMAN[k]}.</span> {c.title}</h3>
             <p className="case3-line">{c.line}</p>
             <p className="case3-detail">{c.detail}</p>
             <div className="case3-foot">
@@ -112,6 +91,18 @@ export default function CaseStudy({
           </li>
         ))}
       </ol>
+
+      <div className="case2-tags learned case4-learned" aria-label={learnedLabel}>
+        <span className="learned-lab">{learnedLabel}</span>
+        {data.tags.map((t, k) => {
+          const key = tagKeys[k];
+          return key && onTag && isShared?.(key) ? (
+            <button key={t} className="learned-pill link" onClick={() => onTag(key)} title={t}>{t} <span aria-hidden="true">→</span></button>
+          ) : (
+            <span key={t} className="learned-pill">{t}</span>
+          );
+        })}
+      </div>
 
       {open !== null && screens.length > 0 && (
         <div className="case3-lightbox" role="dialog" aria-modal="true" aria-label={`${title} · ${data.chapters[open].title}`} onClick={() => setOpen(null)}>
