@@ -113,7 +113,7 @@ export default function Shell({ children }: { children: React.ReactNode }) {
               <a className="tb ink" href={LINKS.cv[lang]} target="_blank" rel="noreferrer">CV ↓</a>
             </div>
           </header>
-          <main className="panel">{children}</main>
+          <main className={`panel ${pathname === "/" ? "" : "bare"}`}>{children}</main>
         </div>
       </div>
     </ShellCtx.Provider>
