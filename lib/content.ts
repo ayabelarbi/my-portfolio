@@ -306,7 +306,7 @@ export const T = {
     gnoText: "A money app built on the Circles protocol: create your own money, join communities, spend with a Visa card.",
     samCase: {
       kicker: "",
-      headline: "Learn 1,000 words through reading and spaced repetition, and become fluent in any language.",
+      headline: "Finally understand what you read in the language you're learning.",
       tags: ["Shipping an iOS app end to end", "React Native", "Supabase", "GEO / SEO", "App Store"],
       category: "EdTech · iOS app",
       year: "Year: 2026",
@@ -474,7 +474,7 @@ export const T = {
     gnoText: "Une app de paiement sur le protocole Circles : créer sa propre monnaie, rejoindre des communautés, payer avec une carte Visa.",
     samCase: {
       kicker: "",
-      headline: "Acquérir 1 000 mots de vocabulaire par la lecture et la répétition espacée, pour devenir fluide dans n'importe quelle langue.",
+      headline: "Enfin comprendre ce qu'on lit dans la langue qu'on apprend.",
       tags: ["Livrer une app iOS de A à Z", "React Native", "Supabase", "GEO / SEO", "App Store"],
       category: "EdTech · App iOS",
       year: "Année : 2026",
