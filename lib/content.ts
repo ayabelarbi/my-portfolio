@@ -355,7 +355,7 @@ export const T = {
     dusaText: "Trading interfaces and engagement features for a decentralised exchange, DeFiLlama integration, user docs.",
     dusaLink: "dusa.io ↗",
     dusaCase: {
-      headline: "A decentralised exchange (AMM) on the Massa blockchain, built to make DeFi more accessible and secure.",
+      headline: "A decentralized exchange.",
       tags: ["Protocol integration (DeFiLlama)", "DeFi · AMM", "React · TypeScript", "Blockchain · Massa", "Docs with Algolia"],
       category: "DeFi · Web app",
       year: "Year: 2023–24",
@@ -523,7 +523,7 @@ export const T = {
     dusaText: "Interfaces de trading et fonctionnalités d'engagement pour un exchange décentralisé, intégration DeFiLlama, documentation utilisateur.",
     dusaLink: "dusa.io ↗",
     dusaCase: {
-      headline: "Un exchange décentralisé (AMM) sur la blockchain Massa, conçu pour rendre la DeFi plus accessible et sécurisée.",
+      headline: "Un exchange décentralisé.",
       tags: ["Intégration de protocole (DeFiLlama)", "DeFi · AMM", "React · TypeScript", "Blockchain · Massa", "Docs avec Algolia"],
       category: "DeFi · App web",
       year: "Année : 2023–24",
