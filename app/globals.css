@@ -531,3 +531,4 @@ video.case2-shot { z-index: 1; }
 /* Sub pages: no site header, the "← Home" breadcrumb is the only navigation */
 .bar.hidden-sub { display: none; }
 .panel.bare { padding-top: 22px; }
+.xp-tab-years { margin-top: auto; padding-top: 8px; }
